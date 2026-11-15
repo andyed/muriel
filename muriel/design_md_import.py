@@ -11,6 +11,10 @@ gradients, semantic state trios, viz palettes, or typed iconography. Those
 fields stay absent after import and can be hand-augmented. Prose sections
 ("Components", "Do's and Don'ts") are preserved as free-form rules strings.
 
+Files without frontmatter (the earlier Stitch shape, still written by the
+stitch-skills ``design-md`` and ``taste-design`` skills) fall back to the
+``**Name** (#hex) — role`` colour bullets; see ``_frontmatter_from_prose``.
+
 Round-trip note: this module is the IMPORT half. Export (toml → design.md)
 is in TODO.md as a follow-up; round-trip preservation of Stitch-native fields
 should be tested when both halves exist.
@@ -979,6 +983,110 @@ def _emit_toml(data: dict[str, Any], header: Optional[str] = None) -> str:
     return "\n".join(lines).rstrip() + "\n"
 
 
+# ─── Prose-only design.md ─────────────────────────────────────────────────
+#
+# Stitch's design-md and taste-design skills (google-labs-code/stitch-skills)
+# still emit the earlier DESIGN.md shape: no frontmatter, a `# Design System:
+# <name>` title, and colours as bullets like
+#
+#     - **Charcoal Ink** (#18181B) — Primary text. Zinc-950 depth
+#
+# The role text is free prose, so roles are inferred from it and every
+# inference is named in a WARN: the brand author should confirm them.
+
+PROSE_FALLBACK_WARNING = (
+    "no YAML frontmatter — colours read from prose `**Name** (#hex) — role` "
+    "lines; background, foreground and accent inferred from the role text"
+)
+
+_PROSE_TITLE_RE = re.compile(r"^#\s+(?:Design System:\s*)?(.+?)\s*$", flags=re.MULTILINE)
+
+# Bold name, then the value in parentheses, then a dash (hyphen, en or em)
+# and the role. Values that are not hex (rgba shadows, borders) are matched
+# so they can be reported as skipped rather than silently dropped.
+_PROSE_COLOR_RE = re.compile(
+    r"^\s*[-*]\s+\*\*(?P<name>[^*]+?)\*\*\s*"
+    r"\((?P<value>#[0-9A-Fa-f]{3,8}|rgba?\([^)]*\))\)\s*"
+    r"[-–—:]\s*(?P<role>.+?)\s*$",
+    flags=re.MULTILINE,
+)
+
+# Role-text patterns, checked in order; the first colour whose role matches
+# claims the slot. "Primary background" before any "background" so a card
+# colour described as "card backgrounds" doesn't win the page surface.
+_PROSE_ROLE_PATTERNS: list[tuple[str, list[re.Pattern[str]]]] = [
+    ("background", [re.compile(r"\bprimary background\b", re.IGNORECASE),
+                    re.compile(r"\b(?:page|canvas) background\b", re.IGNORECASE)]),
+    ("foreground", [re.compile(r"\bprimary text\b", re.IGNORECASE),
+                    re.compile(r"\bbody text\b", re.IGNORECASE)]),
+    ("accent",     [re.compile(r"\b(?:sole|primary|single)\b[^.]*\baccent\b", re.IGNORECASE),
+                    re.compile(r"\bprimary (?:cta|action)s?\b", re.IGNORECASE)]),
+]
+
+
+def _prose_slug(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
+def _frontmatter_from_prose(body: str) -> tuple[dict[str, Any] | None, list[str]]:
+    """
+    Build a frontmatter-shaped dict from a prose-only design.md.
+
+    Returns ``(None, [])`` when the body has no colour bullets, so the caller
+    can raise the usual no-frontmatter error. Otherwise returns
+    ``({"name": ..., "colors": {...}}, warnings)``. Colours are keyed by their
+    slugged prose name; the inferred roles are added under the Stitch keys
+    ``background`` / ``foreground`` / ``accent`` so the normal priority
+    mapping picks them up. Typography, radii and the rest stay in the prose
+    sections — their prose is too varied to read reliably.
+    """
+    # Prefer the Color section when the document has one: other sections
+    # repeat palette names in prompts and examples.
+    sections = _parse_prose_sections(body)
+    color_text = next(
+        (content for title, content in sections.items() if re.search(r"colou?r", title, re.IGNORECASE)),
+        body,
+    )
+    entries = [m.groupdict() for m in _PROSE_COLOR_RE.finditer(color_text)]
+    if not entries:
+        return None, []
+
+    warnings = [PROSE_FALLBACK_WARNING]
+    colors: dict[str, str] = {}
+    hex_entries: list[dict[str, str]] = []
+    for e in entries:
+        if not e["value"].startswith("#"):
+            warnings.append(
+                f"prose colour {e['name']!r} skipped: {e['value']} is not a hex "
+                f"value (muriel brand colours are opaque hex)"
+            )
+            continue
+        key = _prose_slug(e["name"])
+        if key in colors:
+            continue
+        colors[key] = e["value"].lower()
+        hex_entries.append(e)
+
+    for slot, patterns in _PROSE_ROLE_PATTERNS:
+        winner = next(
+            (e for pat in patterns for e in hex_entries if pat.search(e["role"])),
+            None,
+        )
+        if winner is None:
+            continue
+        colors[slot] = winner["value"].lower()
+        warnings.append(
+            f"prose role inferred: {slot} = {winner['name']} ({winner['value']}) "
+            f"from {winner['role'][:60]!r}"
+        )
+
+    title = _PROSE_TITLE_RE.search(body)
+    frontmatter: dict[str, Any] = {"colors": colors}
+    if title:
+        frontmatter["name"] = title.group(1)
+    return frontmatter, warnings
+
+
 # ─── Public API ───────────────────────────────────────────────────────────
 
 
@@ -991,15 +1099,27 @@ def parse_design_md(
 
     Non-IO counterpart of :func:`import_design_md` — for in-memory work
     (corpus audits, batch ingest, tests). Returns ``(toml_dict, warnings)``.
-    Raises ``ValueError`` if frontmatter is missing.
+    Without frontmatter, falls back to the prose colour bullets of Stitch's
+    earlier shape (see :func:`_frontmatter_from_prose`); raises
+    ``ValueError`` when there is neither.
     """
     fm_text, body = _split_frontmatter(text)
     if not fm_text:
-        suffix = f" in {source}" if source else ""
-        raise ValueError(
-            f"no YAML frontmatter found between --- markers{suffix}; "
-            "design.md import requires the Stitch frontmatter shape."
+        # Stitch's earlier, prose-only shape: no frontmatter, colours written
+        # as `**Name** (#hex) — role` bullets. Read those before giving up.
+        frontmatter, prose_warnings = _frontmatter_from_prose(body)
+        if frontmatter is None:
+            suffix = f" in {source}" if source else ""
+            raise ValueError(
+                f"no YAML frontmatter found between --- markers{suffix}, and no "
+                "`**Name** (#hex) — role` colour lines to read instead; "
+                "design.md import requires the Stitch frontmatter shape."
+            )
+        prose = _parse_prose_sections(body)
+        toml_dict, warnings = _stitch_to_muriel_dict(
+            frontmatter, prose, source or Path("<memory>")
         )
+        return toml_dict, prose_warnings + warnings
     frontmatter = _parse_yaml_frontmatter(fm_text)
     prose = _parse_prose_sections(body)
     return _stitch_to_muriel_dict(frontmatter, prose, source or Path("<memory>"))
