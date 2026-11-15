@@ -224,7 +224,26 @@ RULES: tuple[Rule, ...] = (
          "hype words.",
          (r"\bTransform your\b", r"\bSupercharge\b", r"\bUnleash\b",
           r"\bEffortlessly\b", r"\breimagined\b",
-          r"take your [^.]{0,30}to the next level", r"\bGame-?changer\b")),
+          r"take your [^.]{0,30}to the next level", r"\bGame-?changer\b",
+          # From stitch-skills' taste-design list. "Seamless" is left out:
+          # muriel itself uses it as a term ("seamless loop").
+          r"\bElevate your\b", r"\bNext-gen\b")),
+    Rule("filler-ui-copy",
+         "Filler UI copy: scroll cues, LABEL // YEAR eyebrows, sample names", "info",
+         "Let the layout show that more content follows; write labels that "
+         "name the content; use real or clearly marked sample data.",
+         (r"\bScroll (down )?to (explore|discover|begin|learn more)\b",
+          r"\bSwipe (down|up) to\b",
+          r"\b[A-Z]{2,}(?: [A-Z]{2,})*\s*//\s*(?:19|20)\d\d\b",
+          r"\bJohn Doe\b",
+          r"\bAcme (?:Inc|Corp|Co)\b")),
+    Rule("stat-block-filler",
+         "Headline stat block or suspiciously round metric", "warn",
+         "Every figure needs a source. Until it has one, show a visible "
+         "placeholder ([metric]) or cut the block; generated stat tiles are "
+         "usually invented.",
+         (r"\b(By the numbers|Key statistics|Key stats|Key metrics)\b",
+          r"\b99\.9+\s*%")),
     Rule("stock-illustration",
          "Generic blob / stock illustration source", "info",
          "Use real screenshots or commissioned art instead of undraw-style blobs.",

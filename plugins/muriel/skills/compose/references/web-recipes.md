@@ -311,7 +311,7 @@ Base64 inflates by ~33%. Stay under ~200 KB per image inside HTML; above that, p
 
 ## Absolute bans
 
-Five escalated anti-patterns — channel-spanning but most visible in web work. Named so the [`muriel-critique`](../../../agents/muriel-critique.md) agent can cite them directly and so a human reviewer has a finite list of "stop, don't ship this."
+Seven escalated anti-patterns — channel-spanning but most visible in web work. Named so the [`muriel-critique`](../../../agents/muriel-critique.md) agent can cite them directly and so a human reviewer has a finite list of "stop, don't ship this."
 
 - **`gradient-text`** — `background-clip: text` with a gradient fill. Unreadable at body sizes (the gradient traverses low-contrast hues by construction, failing 8:1 across its span) and telegraphs *designer reached for the default Figma preset*. Vary weight/size for hierarchy; keep text one color.
 
@@ -323,4 +323,10 @@ Five escalated anti-patterns — channel-spanning but most visible in web work. 
 
 - **`reflex-fonts`** — defaulting to the overused web stack without a reason: **Inter**, **DM Sans**, **Instrument Sans**, **Geist**, **Satoshi**, or `system-ui` chosen because it's safe. Fine tools, but everyone reaches for them because Vercel's starters do, which means the artifact looks like every other 2024–2026 landing page. Choose deliberately; if your brand doesn't have a display typeface, consider Helvetica Neue (restrained), Söhne (licensed), Work Sans, IBM Plex, or a serif/slab your brand is willing to commit to. muriel's `brand.toml` has a `[typography]` block — use it.
 
+- **`fabricated-metrics`** — numbers the brief never supplied: an uptime percentage, an average latency in ms, "18.5k deploys", a `BY THE NUMBERS` or `KEY STATISTICS` block of stat tiles, a suspiciously round `99.99%`. Generated layouts fill empty stat slots with invented figures because a stat tile looks finished, and a reader cannot tell them from real data. Use a visible placeholder (`[metric]`) until the real value and its source exist, or cut the block.
+
+- **`filler-copy`** — text that occupies space without saying anything: "Elevate", "Seamless", "Unleash", "Next-gen"; "Scroll to explore" with a bouncing chevron; `SYSTEM // 2024` eyebrow labels; "John Doe", "Acme", "Nexus" as sample names. Each marks the artifact as template output before the reader reaches its content. Write the claim the section exists to make, use real or clearly marked sample data, and let the page's own structure show that more content follows.
+
 *The "absolute bans" escalation and the reflex-fonts concept are borrowed with permission from [pbakaus/impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0, **Skill 3.1.1** as of May 2026), rephrased in muriel's voice. The underlying insight that a short named-ban list is a stronger instrument than a long positive-rule list is theirs. Impeccable now ships twenty-seven deterministic anti-pattern rules plus twelve LLM-critique rules (a much broader register than what's encoded here) and a standalone `npx impeccable detect <path-or-url>` CLI that runs regex + headless-Chrome scans with no API key required — a deterministic complement to muriel's vision-model `muriel-critique` agent. The shortest pipeline for a web artifact: `muriel capture` → `npx impeccable detect` → `muriel-critique`. See [`HARNESSES.md`](../../../../../HARNESSES.md) for cross-harness packaging that mirrors impeccable's eleven-harness matrix.*
+
+*`fabricated-metrics` and `filler-copy` are condensed from the anti-pattern list in the `taste-design` skill of [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) (Apache-2.0, `0337446`, August 2026), rephrased in muriel's voice. That list's font, serif and perpetual-motion bans were not adopted: the first two are taste rather than evidence, and perpetual micro-interactions conflict with muriel's motion rules.*

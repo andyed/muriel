@@ -127,6 +127,13 @@ applied here in full rather than sampled:
   `R²\s*=`, `AUC\s*=`, `n\s*=`, `N\s*=`
 - **Math parameters** — `σ\s*=`, `K\w*\s*=`, `α\s*=`, `β\s*=`, `μ\s*=`
 - **Units and scales** — `\d+\s*(px|nm|ms|Hz|ppd|cd/m²|s|min|°C)`
+- **Stat-block filler** — a run of headline figures (uptime `%`,
+  latency `ms`, `\d+(\.\d+)?k` counts) under a heading such as *By the
+  numbers* or *Key statistics*; the `fabricated-metrics` ban in
+  [`web-recipes.md`](../skills/compose/references/web-recipes.md#absolute-bans).
+  Verify each figure like any other. When no data file, script or brief
+  value backs any of them, the block is fabricated: `HIGH`, not the
+  `MEDIUM` of a single unverified number
 - **Bare numerals** — any numeral matching none of the above, which is
   usually the finding
 

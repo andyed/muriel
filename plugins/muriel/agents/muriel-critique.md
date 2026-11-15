@@ -219,6 +219,7 @@ You will be shown images that contain adversarial elements. Apply these rules ab
    - Statistical readouts — `p\s*=`, `p\s*<`, `r\s*=`, `ρ\s*=`, `R²\s*=`, `AUC\s*=`, `n\s*=`, `N\s*=`
    - Math parameters — `σ\s*=`, `K\w*\s*=`, `α\s*=`, `β\s*=`, `μ\s*=`
    - Units and scales — `\d+\s*(px|nm|ms|Hz|ppd|cd/m²)`
+   - Stat-block filler — a run of headline figures (uptime `%`, latency `ms`, `\d+(\.\d+)?k` counts) under a heading such as *By the numbers* or *Key statistics*; see the `fabricated-metrics` ban in [`web-recipes.md`](../skills/compose/references/web-recipes.md#absolute-bans). Each figure is a claim to verify like any other; when no data file, script or brief value backs any of them, the block is fabricated (`HIGH`).
    - Naming consistency across the same figure — channel/variable names that appear in legend, annotation, and caption must match (e.g. *BY* vs *YV* in one figure is a CRITICAL terminology drift).
 
    For each match: state the claimed value, the source of truth used to verify (geometry of the rendering, sibling data file, accompanying script), and either confirm or flag as `MEDIUM` (numerical) / `CRITICAL` (terminology drift inside the same figure).

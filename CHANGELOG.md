@@ -8,6 +8,22 @@ version numbers follow [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **`muriel import` reads prose-only DESIGN.md files.** Stitch's own
+  `design-md` and `taste-design` skills still write DESIGN.md with no
+  frontmatter, colours given as `**Name** (#hex) — role` bullets, and the
+  importer rejected both of the examples they ship. It now reads those
+  bullets from the Color section, infers background, foreground and accent
+  from the role text, and names every inference in a WARN. A palette that
+  states no single accent gets none. `import-corpus` counts these imports
+  separately. Non-hex values (rgba borders and shadows) are skipped with a
+  WARN.
+- **Two absolute bans: `fabricated-metrics` and `filler-copy`.** Stat tiles
+  and "By the numbers" blocks filled with figures the brief never supplied,
+  and copy that holds space without saying anything (scroll cues,
+  `SYSTEM // 2024` eyebrows, "John Doe"). `devibe` gains `stat-block-filler`
+  (warn) and `filler-ui-copy` (info) and two `hype-copy` patterns; the
+  critique and Pedant probe lists gain a stat-block probe that grades an
+  unbacked block `HIGH`. Condensed from stitch-skills' `taste-design` list.
 - **`muriel control-map`: every control's home, in every state, as fact.**
   Reads a JSON census of a UI's settled states and each state's controls,
   and reports each control's distinct screen homes, the states that put a
