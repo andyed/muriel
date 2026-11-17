@@ -6,6 +6,16 @@ version numbers follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- **Impeccable bridge pins 4.9.2 and reports incomplete scans honestly.**
+  Exit 1 with valid JSON no longer becomes a clean report. Partial findings,
+  diagnostics, upstream status and version remain available; advisories are
+  separate, and finding IDs, line numbers and snippets survive presentation.
+  Unknown JSON shapes fail explicitly. Removed hard-coded rule-count claims.
+  Legacy `--fast` is rejected before launch because upstream now ignores it;
+  local targets select static analysis and URL targets require a browser.
+
 ### Added
 
 - **`muriel import` reads prose-only DESIGN.md files.** Stitch's own
