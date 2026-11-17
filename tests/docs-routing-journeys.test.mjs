@@ -8,6 +8,14 @@ import { ROOT, SCOPES } from '../scripts/docs-list.mjs';
 const catalog = buildCatalog(ROOT, SCOPES);
 const canonical = 'plugins/muriel/skills/compose/';
 
+test('both harness entry guides are readable identical regular files', () => {
+  const owner = path.join(ROOT, 'CLAUDE.md');
+  const alternate = path.join(ROOT, 'AGENTS.md');
+  assert.ok(fs.lstatSync(owner).isFile());
+  assert.ok(fs.lstatSync(alternate).isFile());
+  assert.equal(fs.readFileSync(alternate, 'utf8'), fs.readFileSync(owner, 'utf8'));
+});
+
 test('canonical source catalog is useful, curated and free of generated/mirrored paths', () => {
   assert.deepEqual(catalog.errors, []);
   assert.ok(catalog.records.length >= 20);

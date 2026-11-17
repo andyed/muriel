@@ -1,7 +1,9 @@
 # Muriel repository guide
 
-`AGENTS.md` points to this file. Keep repository invariants immediately visible;
-load task-specific material from the canonical sources below.
+`CLAUDE.md` is the canonical repository guide. `AGENTS.md` is an identical
+regular-file copy so both harnesses can read the invariants on hosts that cannot
+open checkout symlinks. Edit this file, copy it to `AGENTS.md`, and run the parity
+test. Load task-specific material from the canonical sources below.
 
 ## Choose the necessary context
 

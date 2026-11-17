@@ -23,6 +23,15 @@ convenience; Muriel's Python runtime and skill do not acquire a Node requirement
 Open the returned source before making a claim or editing it. No match is a
 reason to broaden source search, not proof that the guidance does not exist.
 
+## Repository guide portability
+
+`CLAUDE.md` owns the standing repository guidance; `AGENTS.md` carries an
+identical regular-file copy. Some checkout hosts cannot open Git symlinks, so
+these two entry files use explicit parity instead. Edit `CLAUDE.md`, copy its
+bytes to `AGENTS.md`, and run the journey tests; they read both files and fail
+if either is unreadable or different. Existing skill and site-build symlinks
+retain their original roles and are outside this change.
+
 ## Sources and ownership
 
 Metadata lives alongside the owning Markdown text as a single-line `summary`
