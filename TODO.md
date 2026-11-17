@@ -93,6 +93,8 @@ Multi-channel narrative artifacts that compose several queued channels into one 
 
 ## Policy & process
 
+- [x] **Repository documentation routing (2026-11-16).** Compact `CLAUDE.md` / `AGENTS.md` keeps the invocation gate, ownership and evidence distinctions visible. `scripts/docs-list.mjs` reads source-owned summaries and read triggers from canonical references/channels and selected maintenance docs. The skill body, channel gates, harness symlinks and generated site remain unchanged. Contract: [CONTEXT_ROUTING.md](CONTEXT_ROUTING.md). Retrieval correctness is checked by focused tests; agent adoption and task benefit remain unmeasured.
+
 Surfaced by the independent review of the v0.9.0 cut (2026-05-17). Meta-items about how to ship features, not features themselves. Acting on these *before* the next minor bump keeps the project coherent as channel + vocabulary count grows.
 
 - [ ] **Write down the doc-convention contract.** Add `CONTRIBUTING.md` (or a section in `SKILL.md`) that specifies the boundaries between `channels/*.md` (output substrates with selftest + CLI), `vocabularies/*.md` (aesthetic grammars, no shipped code), `RELEASE_NOTES_v*.md` (public-prose voice), `CHANGELOG.md` (diff log), and per-module docstrings. The boundaries are felt right now, not specified — a new contributor would invent a fifth doc kind without realizing they were drifting. ~1 page.

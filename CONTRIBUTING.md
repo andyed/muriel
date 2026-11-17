@@ -1,3 +1,8 @@
+---
+summary: "Repository layout, contribution rules, optional dependencies and channel maintenance."
+read_when:
+  - "Changing Python helpers, adding channels or maintaining contributor documentation"
+---
 # Contributing to muriel
 
 Thanks for looking. muriel is a multi-constraint solver for visual
@@ -7,11 +12,13 @@ Contributions are welcome; below is how to make yours land cleanly.
 
 ## Before you start
 
-1. **Read the top-level [`README.md`](README.md) and [`SKILL.md`](plugins/muriel/skills/compose/SKILL.md).** Its universal
-   constraints (8:1 text contrast, 16 px and weight-500 floors, measure
-   before drawing, reproducible output) apply to every
-   contribution. Anti-patterns sections in each channel doc spell out
-   what to avoid.
+1. **Read the compact [repository guide](CLAUDE.md).** It keeps universal
+   invariants visible and routes to the context needed for the task. Before
+   changing design guidance or producing a human-facing artifact, read the
+   canonical [`SKILL.md`](plugins/muriel/skills/compose/SKILL.md) and the applicable
+   channel. The [`README.md`](README.md) is the product overview.
+   `node scripts/docs-list.mjs "<task words>"` finds source-owned summaries and
+   read triggers; [routing maintenance](CONTEXT_ROUTING.md) explains the contract.
 2. **Skim the channel and vocabulary you're touching.** Every channel
    subfile under [`channels/`](plugins/muriel/skills/compose/channels/) and every vocabulary under
    [`vocabularies/`](plugins/muriel/skills/compose/vocabularies/) has a distinct voice and scope.
@@ -96,8 +103,9 @@ Also add it to the Vocabularies nav in
   (we support Python 3.9+).
 - **CLIs use exit codes.** 0 = success, 1 = soft failure (contrast
   rule violated, etc.), 2 = usage error / missing dep.
-- **Tests are welcome.** `pytest` planned; patterns to follow will
-  land once the first test suite is in.
+- **Tests cover behavior and provenance.** The current CI runs
+  `python -m pytest tests -v` and `node --test tests/*.test.mjs`; send CPU suites
+  through BIGFU in the shared workspace. Use focused existing tests before broadening.
 
 ## Commit style
 

@@ -1,4 +1,8 @@
 ---
+summary: "Choose and evaluate collection representations using the host state and the Wunderkammer contract."
+read_when:
+  - "Browsing or comparing image collections with Wunderkammer"
+  - "Designing collection loading, grouping and exploration quality"
 title: Collections and Wunderkammer
 description: Build an explorable image collection with Wunderkammer 0.3.0. Collection documents, facets, comparisons, spatial views, and exact selections for people and agents.
 reference: collections

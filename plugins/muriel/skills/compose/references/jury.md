@@ -1,4 +1,7 @@
 ---
+summary: "Choose isolated jury lenses, preserve ballot disagreement and report findings with explicit evidence limits."
+read_when:
+  - "Convening a design jury or interpreting critique ballot disagreement"
 reference: jury
 status: experimental
 requires:

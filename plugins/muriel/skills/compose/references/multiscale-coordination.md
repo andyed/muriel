@@ -1,3 +1,9 @@
+---
+summary: "Coordinate semantic zoom, brushing and linked views around stable identity and canonical selection."
+read_when:
+  - "Designing semantic zoom, brushing or linked displays"
+  - "Preserving entity identity, query semantics and selection across representations"
+---
 # Semantic zoom, linked displays, and brushing
 
 Use this reference when the task needs people to move between scales, select a

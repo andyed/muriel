@@ -1,3 +1,8 @@
+---
+summary: "Check that controls retain stable homes across the complete set of interface states."
+read_when:
+  - "Auditing controls that move between workflow states or task journeys"
+---
 # Control map — every control's home, in every state, before anyone judges
 
 A control map lists every settled state an interactive UI can reach and,

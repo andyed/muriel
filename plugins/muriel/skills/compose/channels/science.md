@@ -1,4 +1,7 @@
 ---
+summary: "Produce scientific figures with explicit units, reproducible inputs and qualified evidence."
+read_when:
+  - "Authoring scientific figures, paper graphics or notebook editorial"
 channel: science
 status: active
 requires:

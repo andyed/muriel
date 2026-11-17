@@ -1,3 +1,8 @@
+---
+summary: "Design recoverable camera navigation, landmarks and detail changes for a zooming interface."
+read_when:
+  - "Designing zoom navigation, landmarks, Fit and Back recovery"
+---
 # Zooming interfaces — navigation across scale
 
 Use when a collection, document space, map, timeline, or workspace is navigated

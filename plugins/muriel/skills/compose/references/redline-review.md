@@ -1,3 +1,8 @@
+---
+summary: "Package exact revision captures and evidence-backed findings into an inspectable offline review."
+read_when:
+  - "Comparing rendered revisions or creating redline review evidence"
+---
 # Redline critique presentation
 
 Use when a critique or revision needs an inspectable visual handoff. The calling

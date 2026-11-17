@@ -1,4 +1,7 @@
 ---
+summary: "Choose and implement quantitative chart forms with readable axes, units and interaction."
+read_when:
+  - "Building quantitative charts with ECharts, D3, Plotly or related libraries"
 channel: charts
 status: active
 requires:

@@ -1,3 +1,8 @@
+---
+summary: "Reason about small information-access costs and the routines an interface encourages."
+read_when:
+  - "Evaluating information access costs, repeated actions and interaction microstrategies"
+---
 # Milliseconds matter — design the routines people can adopt
 
 Use for repeated interactions, information access, direct manipulation, or a

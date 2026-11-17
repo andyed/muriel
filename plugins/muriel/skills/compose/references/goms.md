@@ -1,3 +1,8 @@
+---
+summary: "Choose and qualify GOMS procedure and timing models for an interaction decision."
+read_when:
+  - "Modeling GOMS KLM timing, procedure structure or expert task performance"
+---
 # GOMS — make procedural assumptions inspectable
 
 Load after [task analysis](task-analysis.md) when explicit methods, procedural
