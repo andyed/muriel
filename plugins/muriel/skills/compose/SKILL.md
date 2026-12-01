@@ -295,6 +295,10 @@ Optional deep references:
   interaction events into evidence about methods and outcomes (Hilbert and
   Redmiles, Uzilla, dynamic-web instrumentation) without reading intent into
   logs.
+- [`references/ghosted-multiples.md`](references/ghosted-multiples.md) — a
+  review sheet for hand-authored variants: each cell draws the variant over a
+  thin grey copy of the reference. One sheet per variant and state, one per run
+  of instances; use before judging variants from product frames.
 - [`references/sparklines.md`](references/sparklines.md) — 48 ways to put
   trajectories beside words, values, rows, places, and controls, with reasons
   to choose each. Consider these when history, variation, or a preview changes
