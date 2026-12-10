@@ -27,6 +27,40 @@ Contributions are welcome; below is how to make yours land cleanly.
    SVG, run `python -m muriel.contrast <file>` before pushing. Exit 0
    means you cleared 8:1.
 
+## Set up and run the tests
+
+You need Python 3.9 or newer, and Node 22 for the JavaScript tests.
+
+```bash
+git clone https://github.com/andyed/muriel.git
+cd muriel
+python -m venv .venv && source .venv/bin/activate
+pip install -e '.[raster]' pytest
+python -m pytest tests -v
+node --test tests/*.test.mjs
+```
+
+The `raster` extra installs Pillow and numpy, which the tests use. The other
+extras in [`pyproject.toml`](pyproject.toml) are optional backends; tests that
+need one skip when it is missing.
+
+## Where help is wanted
+
+Issues labelled `help wanted` or `good first issue` are scoped for someone
+outside the project: they can be checked from a fresh clone. The most useful
+contributions come from setups the maintainer does not run day to day:
+
+- **Other agent harnesses.** [`HARNESSES.md`](HARNESSES.md) lists where the
+  skill is expected to load. A report of what happened in Codex, Cursor,
+  Gemini CLI, Copilot or another harness, with the version, is a contribution.
+- **Linux and Windows.** Font lookup, `install.sh` and symlinks were written
+  on macOS.
+- **Tests for the helpers** that have none yet.
+
+Found a bug? Open an issue with the command you ran, what you expected and
+what you got. Planned work is tracked in [`TODO.md`](TODO.md), not in GitHub
+issues; an issue is the right place for a bug report or a proposal.
+
 ## What belongs where
 
 | You're adding… | Land it at… |
@@ -103,9 +137,9 @@ Also add it to the Vocabularies nav in
   (we support Python 3.9+).
 - **CLIs use exit codes.** 0 = success, 1 = soft failure (contrast
   rule violated, etc.), 2 = usage error / missing dep.
-- **Tests cover behavior and provenance.** The current CI runs
-  `python -m pytest tests -v` and `node --test tests/*.test.mjs`; send CPU suites
-  through BIGFU in the shared workspace. Use focused existing tests before broadening.
+- **Tests cover behavior and provenance.** CI runs `python -m pytest tests -v`
+  on Python 3.9 and 3.13 and `node --test tests/*.test.mjs` on Node 22. Use
+  focused existing tests before broadening.
 
 ## Commit style
 
