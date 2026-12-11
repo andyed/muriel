@@ -2512,8 +2512,10 @@ tooling and enter as stipulated evidence, never as motions:</p>
   frames, computed from the journey manifest's bounding boxes (arithmetic the
   chair does);</li>
 <li><strong>conditional, may return nothing</strong> —
-  <code>python -m muriel.tools.impeccable_bridge &lt;path&gt;</code> is a no-op when Node, npx,
-  or the third-party <code>impeccable</code> CLI is absent, and degrades silently; the
+  <code>python -m muriel.tools.impeccable_bridge &lt;path&gt;</code> is quiet when npx is
+  unavailable. Otherwise it invokes the pinned <code>impeccable@4.9.2</code> package
+  (npx may download it); failed/incomplete scans are explicit and partial
+  findings stay partial. Advisories are non-blocking. The
   polish-rule regex checks (hit-area minimum, <code>transition: all</code>,
   <code>will-change: all</code>, missing <code>tabular-nums</code>, <code>scale &lt; 0.95</code> press) are <strong>not
   built</strong> — they are a queued TODO item. A source that produced no output is

@@ -2168,6 +2168,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#stitch-skills-prose-designmd-fixtures-two-named-bans" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stitch-skills (prose DESIGN.md fixtures, two named bans)
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2687,6 +2698,33 @@ it.</p>
 <a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a>OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 <a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a>SOFTWARE.
 </code></pre></div>
+<hr />
+<h2 id="stitch-skills-prose-designmd-fixtures-two-named-bans">stitch-skills (prose DESIGN.md fixtures, two named bans)<a class="headerlink" href="#stitch-skills-prose-designmd-fixtures-two-named-bans" title="Permanent link">&para;</a></h2>
+<p>Two test fixtures are <strong>verbatim copies</strong> of example DESIGN.md files from
+Google Labs' Stitch skills, unmodified:</p>
+<ul>
+<li><code>tests/fixtures/design_md/stitch-prose-furniture.DESIGN.md</code> ←
+  <code>plugins/stitch-utilities/skills/design-md/examples/DESIGN.md</code></li>
+<li><code>tests/fixtures/design_md/stitch-prose-taste.DESIGN.md</code> ←
+  <code>plugins/stitch-utilities/skills/taste-design/resources/DESIGN.md</code></li>
+</ul>
+<p>They exercise the prose-only fallback in <code>muriel/design_md_import.py</code>: no
+frontmatter, colours as <code>**Name** (#hex) — role</code> bullets. The fallback itself
+is muriel's code.</p>
+<p>The <code>fabricated-metrics</code> and <code>filler-copy</code> absolute bans in
+<code>plugins/muriel/skills/compose/references/web-recipes.md</code>, the matching
+<code>stat-block-filler</code> and <code>filler-ui-copy</code> rules and two <code>hype-copy</code> patterns in
+<code>muriel/devibe.py</code>, and the stat-block probe in the critique and Pedant agents
+are <strong>condensed and rephrased</strong> from the anti-pattern list in the
+<code>taste-design</code> skill. No text is copied. Its font, serif and
+perpetual-motion bans were not adopted.</p>
+<ul>
+<li>Source: https://github.com/google-labs-code/stitch-skills</li>
+<li>Version: commit <code>0337446</code> (2026-08-17)</li>
+<li>License: Apache-2.0 — full text at
+  <a href="https://github.com/andyed/muriel/blob/main/tests/fixtures/design_md/LICENSE-stitch-skills"><code>tests/fixtures/design_md/LICENSE-stitch-skills</code></a>,
+  shipped beside the copied files</li>
+</ul>
 
 
 

@@ -2177,6 +2177,13 @@ applied here in full rather than sampled:</p>
   <code>R²\s*=</code>, <code>AUC\s*=</code>, <code>n\s*=</code>, <code>N\s*=</code></li>
 <li><strong>Math parameters</strong> — <code>σ\s*=</code>, <code>K\w*\s*=</code>, <code>α\s*=</code>, <code>β\s*=</code>, <code>μ\s*=</code></li>
 <li><strong>Units and scales</strong> — <code>\d+\s*(px|nm|ms|Hz|ppd|cd/m²|s|min|°C)</code></li>
+<li><strong>Stat-block filler</strong> — a run of headline figures (uptime <code>%</code>,
+  latency <code>ms</code>, <code>\d+(\.\d+)?k</code> counts) under a heading such as <em>By the
+  numbers</em> or <em>Key statistics</em>; the <code>fabricated-metrics</code> ban in
+  <a href="../../references/web-recipes/#absolute-bans"><code>web-recipes.md</code></a>.
+  Verify each figure like any other. When no data file, script or brief
+  value backs any of them, the block is fabricated: <code>HIGH</code>, not the
+  <code>MEDIUM</code> of a single unverified number</li>
 <li><strong>Bare numerals</strong> — any numeral matching none of the above, which is
   usually the finding</li>
 </ul>
