@@ -57,6 +57,20 @@ version numbers follow [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- **`muriel.collection` follows Wunderkammer 0.5.0.** `validate()` and
+  `muriel collection validate` now check for 0.5.0 by default, so a clip's
+  `video` passes without `--release`. The release that was called `next` is
+  0.4.0, and `--release next` is gone; `--release 0.3.0` still refuses
+  `video`, as that wall does. The collections reference pins every link to
+  the `v0.5.0` tag, gives the example's size as 301, and records the
+  jsDelivr content types as re-checked on 2026-11-15.
+
+- **The zooming reference says details on zoom is off by default in
+  Wunderkammer.** `references/zooming-interfaces.md` described the flat
+  wall's scale-driven detail rule as it stood at 0.3.0. Since 0.4.0 the rule
+  runs only with `?zoomdetail=on`, and the reference now says so, says why,
+  and links the open questions.
+
 - **The jury stipulates the control map before seating on interactive UI.**
   `jury.md` replaces the "no muriel tool yet" displacement note with the
   census, gains [What no seat holds](plugins/muriel/skills/compose/references/jury.md#what-no-seat-holds)
@@ -78,6 +92,13 @@ version numbers follow [Semantic Versioning](https://semver.org/).
   returns to that sits somewhere new is at least HIGH, however few pixels
   it moved. The Walker now tests the control map's declared-move reasons,
   the one piece of design rationale it is given.
+
+### Fixed
+
+- **One bad cover no longer stops a tile field.** `TileAtlas.draw` refuses
+  an image that would taint the atlas canvas, such as an SVG holding a
+  `<foreignObject>`, and the loader fails that one tile like a broken image
+  (`tests/spatial-atlas-taint.test.mjs`).
 
 ## [0.15.0] — 2026-10-30
 
