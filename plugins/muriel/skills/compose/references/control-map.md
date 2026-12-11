@@ -1,3 +1,8 @@
+---
+summary: "Check that controls retain stable homes across the complete set of interface states."
+read_when:
+  - "Auditing controls that move between workflow states or task journeys"
+---
 # Control map — every control's home, in every state, before anyone judges
 
 A control map lists every settled state an interactive UI can reach and,
@@ -48,6 +53,10 @@ Skip it for a single static screen; there is nothing to compare.
 3. **Harvest.** Drive each state with the host's own harness and record
    every `[data-control]` box (snippet in the module docstring). One
    viewport per map; run the shipping phone viewport first.
+   Record each control's liveness with its box: `disabled`,
+   `aria-disabled`, or inert when exercised. A control on screen that does
+   nothing in a state is a defect even if it never moves; see
+   [flow patterns P14](flow-patterns.md#p14-shown-but-inert).
 4. **Declare intended moves.** A control meant to move — a readout that
    follows the finger, a handle that rides the rim — goes under `moves`
    with a one-line reason. The reason is what the Walker later judges.
@@ -74,6 +83,9 @@ Tolerance defaults to 4% of the shorter viewport side, at least 12 px
 record why.
 
 ## What it does not judge
+
+- Whether a control works. The census reads boxes, not behaviour; the
+  liveness note in step 3 and the P14 exercise cover that.
 
 - Whether a declared move carries meaning. That is the Walker's.
 - Whether covering the subject is worth it. That is the owner's call,

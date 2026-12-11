@@ -68,6 +68,30 @@ class TestRuleFiring(unittest.TestCase):
         findings = audit_source('body { font-family: Inter, sans-serif; }')
         self.assertIn("generic-sans-font", _rules(findings))
 
+    def test_hype_copy_from_stitch_list(self):
+        self.assertIn("hype-copy", _rules(audit_source("<h1>Elevate your workflow</h1>")))
+        self.assertIn("hype-copy", _rules(audit_source("<p>Next-gen search</p>")))
+
+    def test_seamless_alone_is_not_hype(self):
+        # muriel's own vocabulary ("seamless loop") must not fire.
+        self.assertNotIn("hype-copy", _rules(audit_source("<p>a seamless loop</p>")))
+
+    def test_filler_ui_copy(self):
+        for src in ("<span>Scroll to explore</span>",
+                    "<p class=eyebrow>SYSTEM // 2024</p>",
+                    "<td>John Doe</td>"):
+            with self.subTest(src=src):
+                self.assertIn("filler-ui-copy", _rules(audit_source(src)))
+
+    def test_lowercase_slash_comment_is_not_an_eyebrow(self):
+        self.assertNotIn("filler-ui-copy", _rules(audit_source("// updated 2024")))
+
+    def test_stat_block_filler(self):
+        findings = audit_source("<h2>By the numbers</h2><b>99.99%</b> uptime")
+        stat = [f for f in findings if f.rule == "stat-block-filler"]
+        self.assertEqual(len(stat), 1)  # one finding per line per rule
+        self.assertEqual(stat[0].severity, "warn")
+
     def test_clean_source_no_findings(self):
         clean = (
             "body { font-family: 'Sentinel', Georgia, serif; "

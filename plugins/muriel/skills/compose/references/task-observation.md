@@ -1,3 +1,9 @@
+---
+summary: "Interpret interaction traces through task context, preserving uncertainty and outcome evidence."
+read_when:
+  - "Evaluating task outcomes from interaction logs or agent workflow traces"
+  - "Separating observed actions from inferred intent and successful application"
+---
 # Task observation — connect methods to evidence
 
 Use when evaluating a workflow, interpreting an interaction trace, specifying

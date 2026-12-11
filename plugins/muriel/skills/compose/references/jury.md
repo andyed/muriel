@@ -1,4 +1,7 @@
 ---
+summary: "Choose isolated jury lenses, preserve ballot disagreement and report findings with explicit evidence limits."
+read_when:
+  - "Convening a design jury or interpreting critique ballot disagreement"
 reference: jury
 status: experimental
 requires:
@@ -103,8 +106,10 @@ tooling and enter as stipulated evidence, never as motions:
   frames, computed from the journey manifest's bounding boxes (arithmetic the
   chair does);
 - **conditional, may return nothing** —
-  `python -m muriel.tools.impeccable_bridge <path>` is a no-op when Node, npx,
-  or the third-party `impeccable` CLI is absent, and degrades silently; the
+  `python -m muriel.tools.impeccable_bridge <path>` is quiet when npx is
+  unavailable. Otherwise it invokes the pinned `impeccable@4.9.2` package
+  (npx may download it); failed/incomplete scans are explicit and partial
+  findings stay partial. Advisories are non-blocking. The
   polish-rule regex checks (hit-area minimum, `transition: all`,
   `will-change: all`, missing `tabular-nums`, `scale < 0.95` press) are **not
   built** — they are a queued TODO item. A source that produced no output is

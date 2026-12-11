@@ -1,3 +1,8 @@
+---
+summary: "Evaluate multiscale designs through task briefs, adversarial fixtures and appropriately scoped evidence."
+read_when:
+  - "Evaluating semantic zoom or linked-view task transfer and human claims"
+---
 # Evaluating semantic zoom, linked displays, and brushing
 
 Use this battery when changing Muriel's multiscale guidance or building an

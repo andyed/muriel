@@ -1,3 +1,9 @@
+---
+summary: "Turn a human goal into methods, selection rules, knowledge demands and acceptance journeys."
+read_when:
+  - "Designing a multi-step workflow or task flow before arranging controls"
+  - "Comparing alternative methods and recovery paths"
+---
 # Task analysis — design the work before arranging the controls
 
 Use before designing or changing a multi-step flow: several stages serve one

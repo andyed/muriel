@@ -1,4 +1,8 @@
 ---
+summary: "Define canonical state, transitions, async feedback and recovery before visual polish."
+read_when:
+  - "Designing asynchronous feedback, error recovery or interaction state contracts"
+  - "Checking save, publish, cancel, retry and multi-modal behavior"
 reference: interaction-contracts
 status: active
 requires:

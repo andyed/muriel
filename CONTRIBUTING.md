@@ -1,3 +1,8 @@
+---
+summary: "Repository layout, contribution rules, optional dependencies and channel maintenance."
+read_when:
+  - "Changing Python helpers, adding channels or maintaining contributor documentation"
+---
 # Contributing to muriel
 
 Thanks for looking. muriel is a multi-constraint solver for visual
@@ -7,11 +12,13 @@ Contributions are welcome; below is how to make yours land cleanly.
 
 ## Before you start
 
-1. **Read the top-level [`README.md`](README.md) and [`SKILL.md`](plugins/muriel/skills/compose/SKILL.md).** Its universal
-   constraints (8:1 text contrast, 16 px and weight-500 floors, measure
-   before drawing, reproducible output) apply to every
-   contribution. Anti-patterns sections in each channel doc spell out
-   what to avoid.
+1. **Read the compact [repository guide](CLAUDE.md).** It keeps universal
+   invariants visible and routes to the context needed for the task. Before
+   changing design guidance or producing a human-facing artifact, read the
+   canonical [`SKILL.md`](plugins/muriel/skills/compose/SKILL.md) and the applicable
+   channel. The [`README.md`](README.md) is the product overview.
+   `node scripts/docs-list.mjs "<task words>"` finds source-owned summaries and
+   read triggers; [routing maintenance](CONTEXT_ROUTING.md) explains the contract.
 2. **Skim the channel and vocabulary you're touching.** Every channel
    subfile under [`channels/`](plugins/muriel/skills/compose/channels/) and every vocabulary under
    [`vocabularies/`](plugins/muriel/skills/compose/vocabularies/) has a distinct voice and scope.
@@ -19,6 +26,40 @@ Contributions are welcome; below is how to make yours land cleanly.
 3. **Run the contrast audit.** If your change touches any text color or
    SVG, run `python -m muriel.contrast <file>` before pushing. Exit 0
    means you cleared 8:1.
+
+## Set up and run the tests
+
+You need Python 3.9 or newer, and Node 22 for the JavaScript tests.
+
+```bash
+git clone https://github.com/andyed/muriel.git
+cd muriel
+python -m venv .venv && source .venv/bin/activate
+pip install -e '.[raster]' pytest
+python -m pytest tests -v
+node --test tests/*.test.mjs
+```
+
+The `raster` extra installs Pillow and numpy, which the tests use. The other
+extras in [`pyproject.toml`](pyproject.toml) are optional backends; tests that
+need one skip when it is missing.
+
+## Where help is wanted
+
+Issues labelled `help wanted` or `good first issue` are scoped for someone
+outside the project: they can be checked from a fresh clone. The most useful
+contributions come from setups the maintainer does not run day to day:
+
+- **Other agent harnesses.** [`HARNESSES.md`](HARNESSES.md) lists where the
+  skill is expected to load. A report of what happened in Codex, Cursor,
+  Gemini CLI, Copilot or another harness, with the version, is a contribution.
+- **Linux and Windows.** Font lookup, `install.sh` and symlinks were written
+  on macOS.
+- **Tests for the helpers** that have none yet.
+
+Found a bug? Open an issue with the command you ran, what you expected and
+what you got. Planned work is tracked in [`TODO.md`](TODO.md), not in GitHub
+issues; an issue is the right place for a bug report or a proposal.
 
 ## What belongs where
 
@@ -96,8 +137,9 @@ Also add it to the Vocabularies nav in
   (we support Python 3.9+).
 - **CLIs use exit codes.** 0 = success, 1 = soft failure (contrast
   rule violated, etc.), 2 = usage error / missing dep.
-- **Tests are welcome.** `pytest` planned; patterns to follow will
-  land once the first test suite is in.
+- **Tests cover behavior and provenance.** CI runs `python -m pytest tests -v`
+  on Python 3.9 and 3.13 and `node --test tests/*.test.mjs` on Node 22. Use
+  focused existing tests before broadening.
 
 ## Commit style
 

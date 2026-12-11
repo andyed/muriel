@@ -1,3 +1,8 @@
+---
+summary: "Harness distribution paths, canonical skill ownership and verified versus proposed integrations."
+read_when:
+  - "Changing harness packaging, skill discovery paths or installation support"
+---
 # muriel across AI agent harnesses
 
 Plan for shipping muriel as a skill on every major AI coding harness, not just Claude Code. Mirrors [pbakaus/impeccable](https://github.com/pbakaus/impeccable)'s eleven-harness packaging matrix — that repo has already done the discovery work and proven that a single canonical `SKILL.md` can land in every ecosystem with thin per-harness shims.

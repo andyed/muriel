@@ -1,4 +1,7 @@
 ---
+summary: "Write reader-specific prose with a deliberate register and substantive claim checks."
+read_when:
+  - "Writing prose, release notes, store listings or UI strings"
 channel: prose
 status: active
 requires:

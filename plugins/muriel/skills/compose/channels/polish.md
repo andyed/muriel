@@ -1,4 +1,7 @@
 ---
+summary: "Improve application UI hierarchy, typography and responsive detail through the host design system."
+read_when:
+  - "Polishing application UI hierarchy, typography and responsive controls"
 channel: polish
 status: active
 requires:

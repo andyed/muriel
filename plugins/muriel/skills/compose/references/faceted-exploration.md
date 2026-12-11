@@ -1,3 +1,8 @@
+---
+summary: "Design filters, contextual counts, active-value retention and recoverable collection refinement."
+read_when:
+  - "Designing faceted filters, contextual counts or collection refinement"
+---
 # Faceted exploration
 
 Use facets when people need to discover or refine a collection through named

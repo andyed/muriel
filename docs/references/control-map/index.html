@@ -2116,7 +2116,11 @@ defect.</p>
    the list is a state the census cannot see.</li>
 <li><strong>Harvest.</strong> Drive each state with the host's own harness and record
    every <code>[data-control]</code> box (snippet in the module docstring). One
-   viewport per map; run the shipping phone viewport first.</li>
+   viewport per map; run the shipping phone viewport first.
+   Record each control's liveness with its box: <code>disabled</code>,
+   <code>aria-disabled</code>, or inert when exercised. A control on screen that does
+   nothing in a state is a defect even if it never moves; see
+   <a href="../flow-patterns/#p14-shown-but-inert">flow patterns P14</a>.</li>
 <li><strong>Declare intended moves.</strong> A control meant to move — a readout that
    follows the finger, a handle that rides the rim — goes under <code>moves</code>
    with a one-line reason. The reason is what the Walker later judges.</li>
@@ -2168,7 +2172,13 @@ defect.</p>
 record why.</p>
 <h2 id="what-it-does-not-judge">What it does not judge<a class="headerlink" href="#what-it-does-not-judge" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Whether a declared move carries meaning. That is the Walker's.</li>
+<li>
+<p>Whether a control works. The census reads boxes, not behaviour; the
+  liveness note in step 3 and the P14 exercise cover that.</p>
+</li>
+<li>
+<p>Whether a declared move carries meaning. That is the Walker's.</p>
+</li>
 <li>Whether covering the subject is worth it. That is the owner's call,
   helped by the coverage number; see
   <a href="../jury/#what-no-seat-holds">jury.md § What no seat holds</a>.</li>
@@ -2182,6 +2192,9 @@ record why.</p>
 
 
 
+
+  
+  
 
 
 

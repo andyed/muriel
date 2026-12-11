@@ -65,7 +65,7 @@ from pathlib import Path
 from typing import Any, Optional, Sequence
 
 from muriel.contrast import contrast_ratio, repair_text_pair
-from muriel.design_md_import import parse_design_md
+from muriel.design_md_import import PROSE_FALLBACK_WARNING, parse_design_md
 
 __all__ = [
     "BrandResult",
@@ -98,6 +98,9 @@ class BrandResult:
     # claim or the marketing artifact becomes dishonest.
     bg_defaulted: bool = False
     fg_defaulted: bool = False
+    # True when the source had no frontmatter and the importer read colours
+    # from Stitch's prose bullets instead; its roles are inferred, not stated.
+    from_prose: bool = False
     contrast: Optional[float] = None
     passes_8_1: Optional[bool] = None
     # Nearest same-hue fg that clears 8:1, filled when passes_8_1 is False.
@@ -161,6 +164,8 @@ def audit_file(path: Path, brand: Optional[str] = None) -> BrandResult:
     # "(background) missing in source — defaulted to ..." when it can't
     # find a usable surface key; same for foreground.
     for w in warnings:
+        if w == PROSE_FALLBACK_WARNING:
+            result.from_prose = True
         if "(background) missing in source" in w:
             result.bg_defaulted = True
         if "(foreground) missing in source" in w:
@@ -257,6 +262,7 @@ def _format_summary(results: list[BrandResult]) -> str:
     n_parse_error = sum(1 for r in results if r.status == "parse-error")
     n_no_fm = sum(1 for r in results if r.status == "no-frontmatter")
     n_skipped = sum(1 for r in results if r.status == "skipped")
+    n_from_prose = sum(1 for r in results if r.from_prose)
     n_pass_contrast = sum(1 for r in results if r.passes_8_1 is True)
     n_fail_contrast = sum(1 for r in results if r.passes_8_1 is False)
     n_both_defaulted = sum(
@@ -286,6 +292,7 @@ def _format_summary(results: list[BrandResult]) -> str:
         f"muriel DESIGN.md corpus audit — {n} brands",
         "",
         f"  Parsed cleanly:      {n_ok:>3}  ({n_ok * 100 // max(n, 1)}%)",
+        f"    read from prose:   {n_from_prose:>3}  (no frontmatter; roles inferred from prose)",
         f"  No frontmatter:      {n_no_fm:>3}",
         f"  Parse errors:        {n_parse_error:>3}",
         f"  Skipped:             {n_skipped:>3}",

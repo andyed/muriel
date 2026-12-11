@@ -1,4 +1,8 @@
 ---
+summary: "Frame a design decision, compare alternatives and choose a reversible probe with observable rationale."
+read_when:
+  - "Deciding what or why to build before selecting a production channel"
+  - "Comparing design directions, uncertainty, leverage and prototype scope"
 reference: design-synthesis
 status: active
 requires:

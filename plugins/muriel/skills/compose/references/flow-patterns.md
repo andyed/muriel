@@ -203,12 +203,54 @@ nothing the walk did not already find, cut it.
   moving 14 to 78 px and the dial's 0 px at 1280 × 800, 390 × 844 and
   844 × 390.
 
+### P14 Shown but inert
+
+- **Across frames:** a control stays on screen in a state where it does
+  nothing. It is `disabled` but looks the same as a live control, or its
+  handler returns early (`if (busy) return`), or the loop that reads its
+  input is skipped in that state. The person taps, nothing happens, and they
+  cannot tell a broken control from a missed tap or a forbidden state.
+- **Fix:** in every state, every visible control works there. First try to
+  make it work in that state. If it cannot, hide it in place
+  (`visibility: hidden`, or its reserved slot left empty) so nothing moves
+  (P1, P13). If its slot has a job in that state, give the slot that state's
+  control (a speed slot becomes TURBO while a clip renders). Do not rely on
+  disabled styling: the 8:1 text floor rules out opacity dimming (uipromax
+  row 31), so disabled controls here usually look live.
+- **Gate:** for each state, harvest the visible controls and flag any that
+  are `disabled` or `aria-disabled`. Then exercise each remaining control
+  once and assert an observable change (state, frame, focus, a note). A
+  handler guard or a skipped input loop is invisible to the harvest; only the
+  exercise finds it. Run it on the device too: a tap that works in headless
+  Chromium can do nothing on a phone (the 2026-12-07 case below).
+- **Basis:** Norman's feedback principle: every action needs a perceivable
+  result. P1 and P13 supply the hide-in-place constraint.
+- **Evidence:** El Niño Surfer (mavericks), iOS TestFlight 1.4, 2026-12-09.
+  While SHARE CLIP rendered the replay to video, the four camera shots, pause,
+  speed and ride card stayed on screen. `setVideoButton` disabled all of them,
+  and the frame loop skipped the replay's input, so drag-to-orbit and pinch
+  did nothing as well. The owner: "camera controls still dont work during
+  recording -- if we cant make them work we should hide them", and then
+  "ideally, we make the camera controlks work". A second instance in the
+  same app, 2026-12-07: the DIRECT CUTS button passed its headless playtest,
+  but "on device the button did nothing". It had reached the build untapped
+  and was then hidden. Fix (mavericks, 2026-12-09): the camera is live while
+  the clip renders, which is paced to real time so steering lands at video
+  speed. TURBO takes the speed slot, and while it is on the camera row is
+  hidden. Pause and the ride card are hidden in place. A 390 × 844 census of
+  idle, rendering and turbo found 0 px movement, and the playtest asserts that
+  a shot tap, a drag and a zoom land in the clip from the next frame.
+- **Status:** candidate. Seen, fixed and verified on the artifact. Not yet
+  re-observed by the owner on the device.
+
 ## Sources
 
 - W3C (2023). *Web Content Accessibility Guidelines (WCAG) 2.2*. Success
   criteria 2.4.3, 2.5.2, 4.1.3. https://www.w3.org/TR/WCAG22/
 - Apple. *Human Interface Guidelines: Progress indicators*.
   https://developer.apple.com/design/human-interface-guidelines/progress-indicators
+- Norman, D. A. (2013). *The Design of Everyday Things* (revised ed.). Basic
+  Books. Feedback.
 - Tidwell, J., Brewer, C., and Valencia, A. (2020). *Designing Interfaces*
   (3rd ed.). O'Reilly. Patterns: Preview, Cancelability.
 - Wharton, C., Rieman, J., Lewis, C., and Polson, P. (1994). The cognitive

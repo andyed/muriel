@@ -1,3 +1,9 @@
+---
+summary: "Ground design in human capabilities while separating mechanism, model predictions and human evidence."
+read_when:
+  - "Choosing cognitive or perceptual mechanisms and allocating work between humans and AI"
+  - "Checking claims about comprehension, workload, learning or attention"
+---
 # Human capabilities — academic grounding in the craft
 
 Use when an interaction or representation needs deeper cognitive grounding

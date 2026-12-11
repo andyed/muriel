@@ -1,4 +1,7 @@
 ---
+summary: "Produce editorial HTML and reproducible web captures using the owning brand and composition."
+read_when:
+  - "Building editorial HTML, printable pages or static web captures"
 channel: web
 status: active
 requires:

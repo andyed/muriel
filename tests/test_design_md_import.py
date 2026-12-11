@@ -17,7 +17,12 @@ import sys
 import unittest
 from pathlib import Path
 
-from muriel.design_md_import import _css_length_to_px, _per_font_size, parse_design_md
+from muriel.design_md_import import (
+    PROSE_FALLBACK_WARNING,
+    _css_length_to_px,
+    _per_font_size,
+    parse_design_md,
+)
 
 
 FIXTURES = Path(__file__).parent / "fixtures" / "design_md"
@@ -319,6 +324,69 @@ class FamilySlots(unittest.TestCase):
             "keeping typography.label-caps",
             warnings,
         )
+
+
+class ProseOnlyDesignMd(unittest.TestCase):
+    """Stitch's earlier shape: no frontmatter, `**Name** (#hex) — role` bullets.
+
+    Fixtures are verbatim examples from google-labs-code/stitch-skills
+    (Apache-2.0; see THIRD_PARTY_NOTICES.md).
+    """
+
+    def test_furniture_example_infers_all_three_roles(self):
+        data, warnings = _import("stitch-prose-furniture.DESIGN.md")
+        self.assertEqual(data["meta"]["name"], "Furniture Collections List")
+        colors = data["colors"]
+        self.assertEqual(colors["background"], "#fcfafa")
+        self.assertEqual(colors["foreground"], "#2c2c2c")
+        self.assertEqual(colors["accent"], "#294056")
+        # Every prose colour stays reachable by its own name.
+        self.assertEqual(colors["named"]["alert-terracotta"], "#ef4444")
+        self.assertIn(PROSE_FALLBACK_WARNING, warnings)
+        self.assertEqual(
+            sum(w.startswith("prose role inferred:") for w in warnings), 3
+        )
+        # Card "backgrounds" and "Secondary text" must not win the slots.
+        self.assertNotIn("#f5f5f5", (colors["background"], colors["foreground"]))
+
+    def test_taste_example_skips_rgba_and_leaves_accent_unset(self):
+        data, warnings = _import("stitch-prose-taste.DESIGN.md")
+        colors = data["colors"]
+        self.assertEqual(colors["background"], "#f9fafb")
+        self.assertEqual(colors["foreground"], "#18181b")
+        # Four candidate accents and no "sole accent" claim: no guess.
+        self.assertNotIn("accent", colors)
+        skipped = [w for w in warnings if w.startswith("prose colour")]
+        self.assertEqual(len(skipped), 2)
+        self.assertNotIn("whisper-border", colors.get("named", {}))
+
+    def test_prose_names_outside_the_color_section_are_ignored(self):
+        text = (
+            "# Design System: Probe\n\n"
+            "## 2. Color Palette & Roles\n\n"
+            "- **Paper** (#FFFFFF) — Primary background\n"
+            "- **Ink** (#111111) — Primary text\n\n"
+            "## 6. Prompts\n\n"
+            "- **Decoy** (#FF0000) — Primary text in an example prompt\n"
+        )
+        data, _ = parse_design_md(text)
+        self.assertEqual(data["colors"]["foreground"], "#111111")
+        self.assertNotIn("decoy", data["colors"].get("named", {}))
+
+    def test_low_contrast_prose_pair_still_warns(self):
+        text = (
+            "# Design System: Faint\n\n## Colors\n\n"
+            "- **Paper** (#FFFFFF) — Primary background\n"
+            "- **Grey** (#999999) — Primary text\n"
+        )
+        _, warnings = parse_design_md(text)
+        self.assertTrue(
+            any(w.startswith("text pair below muriel's contrast floor") for w in warnings)
+        )
+
+    def test_no_frontmatter_and_no_colour_bullets_still_raises(self):
+        with self.assertRaisesRegex(ValueError, "no YAML frontmatter"):
+            parse_design_md("# Just a title\n\nSome prose, no palette.\n")
 
 
 if __name__ == "__main__":

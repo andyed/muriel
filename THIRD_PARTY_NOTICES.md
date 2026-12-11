@@ -494,3 +494,33 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+---
+
+## stitch-skills (prose DESIGN.md fixtures, two named bans)
+
+Two test fixtures are **verbatim copies** of example DESIGN.md files from
+Google Labs' Stitch skills, unmodified:
+
+- `tests/fixtures/design_md/stitch-prose-furniture.DESIGN.md` ←
+  `plugins/stitch-utilities/skills/design-md/examples/DESIGN.md`
+- `tests/fixtures/design_md/stitch-prose-taste.DESIGN.md` ←
+  `plugins/stitch-utilities/skills/taste-design/resources/DESIGN.md`
+
+They exercise the prose-only fallback in `muriel/design_md_import.py`: no
+frontmatter, colours as `**Name** (#hex) — role` bullets. The fallback itself
+is muriel's code.
+
+The `fabricated-metrics` and `filler-copy` absolute bans in
+`plugins/muriel/skills/compose/references/web-recipes.md`, the matching
+`stat-block-filler` and `filler-ui-copy` rules and two `hype-copy` patterns in
+`muriel/devibe.py`, and the stat-block probe in the critique and Pedant agents
+are **condensed and rephrased** from the anti-pattern list in the
+`taste-design` skill. No text is copied. Its font, serif and
+perpetual-motion bans were not adopted.
+
+- Source: https://github.com/google-labs-code/stitch-skills
+- Version: commit `0337446` (2026-08-17)
+- License: Apache-2.0 — full text at
+  [`tests/fixtures/design_md/LICENSE-stitch-skills`](tests/fixtures/design_md/LICENSE-stitch-skills),
+  shipped beside the copied files

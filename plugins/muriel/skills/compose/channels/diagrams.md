@@ -1,4 +1,7 @@
 ---
+summary: "Choose and generate a named diagram form, checking labels, geometry and contrast."
+read_when:
+  - "Drawing diagrams, Sankey flows, trees, DAGs, matrices or process cycles"
 channel: diagrams
 status: partial-mvp
 requires:

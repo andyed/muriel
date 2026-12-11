@@ -1,4 +1,7 @@
 ---
+summary: "Construct spatial representations, perspective and layered compositions with measured geometry."
+read_when:
+  - "Designing spatial composition, perspective layers or three-dimensional representations"
 channel: spatial
 status: partial-mvp
 requires:

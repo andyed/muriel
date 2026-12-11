@@ -6,6 +6,16 @@ version numbers follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- **Impeccable bridge pins 4.9.2 and reports incomplete scans honestly.**
+  Exit 1 with valid JSON no longer becomes a clean report. Partial findings,
+  diagnostics, upstream status and version remain available; advisories are
+  separate, and finding IDs, line numbers and snippets survive presentation.
+  Unknown JSON shapes fail explicitly. Removed hard-coded rule-count claims.
+  Legacy `--fast` is rejected before launch because upstream now ignores it;
+  local targets select static analysis and URL targets require a browser.
+
 ### Added
 
 - **`muriel rasterize` — SVG to PNG without Cairo.** The critique agent's
@@ -23,6 +33,22 @@ version numbers follow [Semantic Versioning](https://semver.org/).
   ImageMagick's librsvg drops them. The critique agent and the repo's
   permission allowlist now point at it.
 
+- **`muriel import` reads prose-only DESIGN.md files.** Stitch's own
+  `design-md` and `taste-design` skills still write DESIGN.md with no
+  frontmatter, colours given as `**Name** (#hex) — role` bullets, and the
+  importer rejected both of the examples they ship. It now reads those
+  bullets from the Color section, infers background, foreground and accent
+  from the role text, and names every inference in a WARN. A palette that
+  states no single accent gets none. `import-corpus` counts these imports
+  separately. Non-hex values (rgba borders and shadows) are skipped with a
+  WARN.
+- **Two absolute bans: `fabricated-metrics` and `filler-copy`.** Stat tiles
+  and "By the numbers" blocks filled with figures the brief never supplied,
+  and copy that holds space without saying anything (scroll cues,
+  `SYSTEM // 2024` eyebrows, "John Doe"). `devibe` gains `stat-block-filler`
+  (warn) and `filler-ui-copy` (info) and two `hype-copy` patterns; the
+  critique and Pedant probe lists gain a stat-block probe that grades an
+  unbacked block `HIGH`. Condensed from stitch-skills' `taste-design` list.
 - **`muriel control-map`: every control's home, in every state, as fact.**
   Reads a JSON census of a UI's settled states and each state's controls,
   and reports each control's distinct screen homes, the states that put a
@@ -45,6 +71,20 @@ version numbers follow [Semantic Versioning](https://semver.org/).
   sitting cleared 36 findings before the owner cut sound as "too pinbally".
 
 ### Changed
+
+- **`muriel.collection` follows Wunderkammer 0.5.0.** `validate()` and
+  `muriel collection validate` now check for 0.5.0 by default, so a clip's
+  `video` passes without `--release`. The release that was called `next` is
+  0.4.0, and `--release next` is gone; `--release 0.3.0` still refuses
+  `video`, as that wall does. The collections reference pins every link to
+  the `v0.5.0` tag, gives the example's size as 301, and records the
+  jsDelivr content types as re-checked on 2026-11-15.
+
+- **The zooming reference says details on zoom is off by default in
+  Wunderkammer.** `references/zooming-interfaces.md` described the flat
+  wall's scale-driven detail rule as it stood at 0.3.0. Since 0.4.0 the rule
+  runs only with `?zoomdetail=on`, and the reference now says so, says why,
+  and links the open questions.
 
 - **The jury stipulates the control map before seating on interactive UI.**
   `jury.md` replaces the "no muriel tool yet" displacement note with the

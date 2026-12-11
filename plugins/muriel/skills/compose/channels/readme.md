@@ -1,4 +1,7 @@
 ---
+summary: "Build and verify a repository front page as rendered by GitHub."
+read_when:
+  - "Designing a GitHub README or repository front-page presentation"
 channel: readme
 status: partial-mvp
 requires:
