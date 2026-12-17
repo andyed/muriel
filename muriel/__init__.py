@@ -25,8 +25,12 @@ checks can import them instead of copy-pasting.
   - geo                — map and terrain frames (WGS84 metres per
                          degree, rotated local frames), grids with
                          explicit nodata / edge / provenance rules,
-                         hillshade, Int16 heightfields. Pure stdlib;
+                         hillshade. Pure stdlib;
                          geo.mjs beside it is the JS half
+  - geo_heightfield    — muriel.heightfield/2: raw Int16 / Uint16 /
+                         Uint8 rasters, linear or square transfer,
+                         bands, all described by a JSON header (JS twin:
+                         geo_heightfield.mjs)
   - geo_layers         — slope, aspect, stitched contour lines,
                          priority-flood depression fill, D8 / MFD flow
                          accumulation over a geo Grid (JS twin:
@@ -256,4 +260,5 @@ __all__ = [
     "provenance",
     "geo",
     "geo_layers",
+    "geo_heightfield",
 ]

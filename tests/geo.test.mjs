@@ -117,21 +117,6 @@ test('hillshade lights a known plane and leaves holes as holes', () => {
   for (const i of [1, 3, 5, 7]) assert.ok(Number.isNaN(out[i]), `edge ${i} has no gradient`);
 });
 
-test('heightfield bytes match the fixture and round-trip', () => {
-  const h = fx.heightfield;
-  const g = gridOf(h.spec);
-  const { header, bytes } = geo.encodeHeightfield(g, { scale: h.scale, offset: h.offset });
-  assert.equal(Buffer.from(bytes).toString('hex'), h.hex);
-  assert.equal(header.format, geo.HEIGHTFIELD_FORMAT);
-  const back = geo.decodeHeightfield(JSON.parse(JSON.stringify(header)), bytes);
-  assert.equal(back.datum, 'NAVD88');
-  for (let i = 0; i < 4; i++) close(back.data[i], h.spec.data[i], 1e-6, `value ${i}`);
-  assert.throws(() => geo.encodeHeightfield(geo.makeGrid({ ...h.spec, data: [1e6, 0, 0, 0] }), { scale: 0.01, offset: 0 }), RangeError);
-  // default offset centres the range so a 600 m span still fits at cm steps
-  const tall = geo.makeGrid({ ...h.spec, data: [-100, 500, 200, null] });
-  close(geo.decodeHeightfield(...Object.values(geo.encodeHeightfield(tall))).data[1], 500, 0.006, 'tall');
-});
-
 test('polyline measure helpers', () => {
   const line = [[-122, 37], [-121.99, 37], [-121.99, 37.01]];
   const cum = geo.cumulativeDistance(line);

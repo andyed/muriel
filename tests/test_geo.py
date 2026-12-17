@@ -107,21 +107,6 @@ def test_hillshade_plane_flat_and_holes():
         assert math.isnan(out[i])
 
 
-def test_heightfield_bytes_and_round_trip():
-    h = FX["heightfield"]
-    g = grid_of(h["spec"])
-    header, data = geo.encode_heightfield(g, scale=h["scale"], offset=h["offset"])
-    assert data.hex() == h["hex"]
-    back = geo.decode_heightfield(json.loads(json.dumps(header)), data)
-    assert back.datum == "NAVD88"
-    for got, want in zip(back.data, h["spec"]["data"]):
-        close(got, want, 1e-9)
-    with pytest.raises(ValueError):
-        geo.encode_heightfield(grid_of(h["spec"], data=[1e6, 0, 0, 0]), scale=0.01, offset=0)
-    tall = grid_of(h["spec"], data=[-100, 500, 200, None])
-    close(geo.decode_heightfield(*geo.encode_heightfield(tall)).data[1], 500, 0.006)
-
-
 def test_polylines():
     line = [(-122, 37), (-121.99, 37), (-121.99, 37.01)]
     cum = geo.cumulative_distance(line)

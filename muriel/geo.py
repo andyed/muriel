@@ -20,9 +20,8 @@ What it gives a map or terrain pipeline
   provenance (measured / inferred / generated), with one bilinear
   ``sample`` whose edge and nodata rules are arguments, not accidents.
 - ``hillshade`` — nodata stays nodata. It is never read as 0 m.
-- ``encode_heightfield`` / ``decode_heightfield`` — one Int16 on-disk form
-  whose header carries scale, offset and sentinel, so no reader hardcodes a
-  divisor.
+- On-disk grids: see ``muriel.geo_heightfield`` (one raw form plus a JSON
+  header, so no reader hardcodes a divisor).
 
 Seeded from snowmelt's ``scripts/atlas/geo.mjs`` and ``src/map/map-geo.js``
 (andyed/snowmelt @ 0042cbc). The JS module's header lists what changed.
@@ -40,17 +39,16 @@ Usage::
 from __future__ import annotations
 
 import math
-import struct
 from dataclasses import dataclass, field
 from typing import Any, List, Optional, Sequence, Tuple
 
 __all__ = [
     "WGS84_A", "WGS84_F", "WGS84_E2", "EARTH_R", "M_PER_MILE", "M_PER_FOOT", "M_PER_NMI",
-    "PROVENANCE", "HEIGHTFIELD_FORMAT", "INT16_NODATA",
+    "PROVENANCE",
     "metres_per_degree", "haversine", "lon_delta",
     "Frame", "fit_projection", "nice_scale_length",
     "cumulative_distance", "point_at", "slice_line", "snap_to_line", "simplify",
-    "Grid", "gradient", "hillshade", "encode_heightfield", "decode_heightfield",
+    "Grid", "gradient", "hillshade",
 ]
 
 RAD = math.pi / 180
@@ -65,8 +63,6 @@ M_PER_FOOT = 0.3048
 M_PER_NMI = 1852.0
 
 PROVENANCE = ("measured", "inferred", "generated")
-HEIGHTFIELD_FORMAT = "muriel.heightfield/1"
-INT16_NODATA = -32768
 
 LonLat = Tuple[float, float]
 
@@ -450,47 +446,4 @@ def hillshade(grid: Grid, azimuth: float = 315.0, altitude: float = 45.0, exagge
     return out
 
 
-# ── Heightfield encoding ─────────────────────────────────────────────────
-def encode_heightfield(grid: Grid, scale: float = 0.01, offset: Optional[float] = None) -> Tuple[dict, bytes]:
-    """Encode as (header, bytes): little-endian Int16, row 0 north,
-    value = raw·scale + offset, raw −32768 = nodata. Raises when a value does
-    not fit rather than clamping it. Gzip is the caller's business."""
-    if not scale > 0:
-        raise ValueError("scale must be positive")
-    finite = [v for v in grid.data if math.isfinite(v)]
-    lo, hi = (min(finite), max(finite)) if finite else (None, None)
-    if offset is None:
-        # mirror geo.mjs: Math.round((lo + hi) / 2 / scale) * scale, with JS half-up rounding
-        off = math.floor((lo + hi) / 2 / scale + 0.5) * scale if finite else 0.0
-    else:
-        off = offset
-    raws = []
-    for i, v in enumerate(grid.data):
-        if not math.isfinite(v):
-            raws.append(INT16_NODATA)
-            continue
-        raw = math.floor((v - off) / scale + 0.5)
-        if raw <= INT16_NODATA or raw > 32767:
-            raise ValueError(f"value {v} at index {i} does not fit Int16 with scale {scale}, offset {off}; use a coarser scale")
-        raws.append(raw)
-    header = {
-        "format": HEIGHTFIELD_FORMAT, "dtype": "int16le", "nx": grid.nx, "ny": grid.ny,
-        "scale": scale, "offset": off, "nodata": INT16_NODATA, "transform": dict(grid.transform),
-        "registration": grid.registration, "crs": grid.crs, "unit": grid.unit, "datum": grid.datum,
-        "provenance": grid.provenance, "source": grid.source, "range": [lo, hi] if finite else None,
-    }
-    return header, struct.pack(f"<{len(raws)}h", *raws)
-
-
-def decode_heightfield(header: dict, data: bytes) -> Grid:
-    if header.get("format") != HEIGHTFIELD_FORMAT:
-        raise ValueError(f"not a {HEIGHTFIELD_FORMAT} header")
-    n = header["nx"] * header["ny"]
-    if len(data) != n * 2:
-        raise ValueError(f"expected {n * 2} bytes, got {len(data)}")
-    sc, off, nd = header["scale"], header["offset"], header["nodata"]
-    values = [math.nan if raw == nd else raw * sc + off for raw in struct.unpack(f"<{n}h", data)]
-    return Grid(nx=header["nx"], ny=header["ny"], transform=header["transform"], data=values,
-                registration=header.get("registration", "area"), crs=header.get("crs"),
-                unit=header.get("unit", "m"), datum=header.get("datum"),
-                provenance=header.get("provenance", "measured"), source=header.get("source"))
+# Heightfield encoding lives in muriel.geo_heightfield.

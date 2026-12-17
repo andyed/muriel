@@ -18,6 +18,22 @@ version numbers follow [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **`muriel.geo_heightfield` — `muriel.heightfield/2`** (`geo_heightfield.py`
+  / `geo_heightfield.mjs`, zero dependencies). The on-disk grid moves out of
+  `geo` into its own module and now covers what glacier-futures writes:
+  `int16le`, `uint16le` and `uint8` samples; a `linear` transfer
+  (raw × scale + offset) or a `square` one ((raw / rawMax)² × scale, which
+  spends the codes on thin ice); several bands in one file, with optional
+  named `axes` such as scenario × year; and `nodata: null` for files with no
+  sentinel, where a writer refuses NaN. `decodeTable` gives a viewer the
+  256- or 65536-entry lookup it keeps beside the raw bytes. `/1` headers still
+  decode. Every bundle file of all ten glacier-futures glaciers (bed, ice
+  frames, GLO-30 surface, consensus thickness) decodes and re-encodes
+  byte-identically in JS, and on Grinnell in Python; the ice table equals
+  the viewer's own Float32 decode at all 256 codes. Values that do not fit,
+  or land on the sentinel, throw instead of clamping. Breaking: `encodeHeightfield`,
+  `decodeHeightfield`, `HEIGHTFIELD_FORMAT` and `INT16_NODATA` are no longer
+  exported from `geo` (no consumer had adopted them yet).
 - **`muriel.geo_layers` — slope, aspect, contours, depression fill, flow
   accumulation** (`geo_layers.py` / `geo_layers.mjs`, zero dependencies).
   Contours come back as stitched polylines in grid coordinates, flagged

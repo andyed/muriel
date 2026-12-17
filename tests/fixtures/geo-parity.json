@@ -3,77 +3,513 @@
   "metresPerDegree": {
     "tolerance_m": 0.05,
     "wgs84": [
-      { "lat": 0, "lat_m": 110574.276, "lon_m": 111319.491 },
-      { "lat": 15, "lat_m": 110648.696, "lon_m": 107550.489 },
-      { "lat": 30, "lat_m": 110852.443, "lon_m": 96486.28 },
-      { "lat": 37, "lat_m": 110977.642, "lon_m": 89011.672 },
-      { "lat": 45, "lat_m": 111131.777, "lon_m": 78846.835 },
-      { "lat": 60, "lat_m": 111412.287, "lon_m": 55800.002 },
-      { "lat": -37, "lat_m": 110977.642, "lon_m": 89011.672 }
+      {
+        "lat": 0,
+        "lat_m": 110574.276,
+        "lon_m": 111319.491
+      },
+      {
+        "lat": 15,
+        "lat_m": 110648.696,
+        "lon_m": 107550.489
+      },
+      {
+        "lat": 30,
+        "lat_m": 110852.443,
+        "lon_m": 96486.28
+      },
+      {
+        "lat": 37,
+        "lat_m": 110977.642,
+        "lon_m": 89011.672
+      },
+      {
+        "lat": 45,
+        "lat_m": 111131.777,
+        "lon_m": 78846.835
+      },
+      {
+        "lat": 60,
+        "lat_m": 111412.287,
+        "lon_m": 55800.002
+      },
+      {
+        "lat": -37,
+        "lat_m": 110977.642,
+        "lon_m": 89011.672
+      }
     ],
     "sphere": [
-      { "lat": 0, "lat_m": 111195.080, "lon_m": 111195.080 },
-      { "lat": 60, "lat_m": 111195.080, "lon_m": 55597.540 }
+      {
+        "lat": 0,
+        "lat_m": 111195.08,
+        "lon_m": 111195.08
+      },
+      {
+        "lat": 60,
+        "lat_m": 111195.08,
+        "lon_m": 55597.54
+      }
     ]
   },
   "lonDelta": [
-    { "a": 179, "b": -179, "d": 2 },
-    { "a": -179, "b": 179, "d": -2 },
-    { "a": 10, "b": 20, "d": 10 },
-    { "a": 0, "b": 180, "d": 180 },
-    { "a": 0, "b": -180, "d": 180 }
+    {
+      "a": 179,
+      "b": -179,
+      "d": 2
+    },
+    {
+      "a": -179,
+      "b": 179,
+      "d": -2
+    },
+    {
+      "a": 10,
+      "b": 20,
+      "d": 10
+    },
+    {
+      "a": 0,
+      "b": 180,
+      "d": 180
+    },
+    {
+      "a": 0,
+      "b": -180,
+      "d": 180
+    }
   ],
   "frames": {
     "_about": "local [east, north] -> frame [across, forward]. heading is the compass bearing of forward; across is to the right of forward unless xAxis is left. mavericks toGame(e, n, travel) equals heading=travel, xAxis=right; flint3d reach frames are xAxis=left.",
-    "tolerance_m": 1e-9,
+    "tolerance_m": 1e-09,
     "cases": [
-      { "frame": { "origin": [0, 0], "heading": 0 }, "local": [100, 50], "expect": [100, 50] },
-      { "frame": { "origin": [0, 0], "heading": 90 }, "local": [100, 0], "expect": [0, 100] },
-      { "frame": { "origin": [0, 0], "heading": 90 }, "local": [0, 100], "expect": [-100, 0] },
-      { "frame": { "origin": [0, 0], "heading": 180 }, "local": [30, 40], "expect": [-30, -40] },
-      { "frame": { "origin": [0, 0], "heading": 90, "xAxis": "left" }, "local": [0, 100], "expect": [100, 0] },
-      { "frame": { "origin": [0, 0], "heading": 0, "anchor": [10, 20] }, "local": [10, 20], "expect": [0, 0] },
-      { "frame": { "origin": [0, 0], "heading": 270, "anchor": [5, 5] }, "local": [5, 15], "expect": [10, 0] }
+      {
+        "frame": {
+          "origin": [
+            0,
+            0
+          ],
+          "heading": 0
+        },
+        "local": [
+          100,
+          50
+        ],
+        "expect": [
+          100,
+          50
+        ]
+      },
+      {
+        "frame": {
+          "origin": [
+            0,
+            0
+          ],
+          "heading": 90
+        },
+        "local": [
+          100,
+          0
+        ],
+        "expect": [
+          0,
+          100
+        ]
+      },
+      {
+        "frame": {
+          "origin": [
+            0,
+            0
+          ],
+          "heading": 90
+        },
+        "local": [
+          0,
+          100
+        ],
+        "expect": [
+          -100,
+          0
+        ]
+      },
+      {
+        "frame": {
+          "origin": [
+            0,
+            0
+          ],
+          "heading": 180
+        },
+        "local": [
+          30,
+          40
+        ],
+        "expect": [
+          -30,
+          -40
+        ]
+      },
+      {
+        "frame": {
+          "origin": [
+            0,
+            0
+          ],
+          "heading": 90,
+          "xAxis": "left"
+        },
+        "local": [
+          0,
+          100
+        ],
+        "expect": [
+          100,
+          0
+        ]
+      },
+      {
+        "frame": {
+          "origin": [
+            0,
+            0
+          ],
+          "heading": 0,
+          "anchor": [
+            10,
+            20
+          ]
+        },
+        "local": [
+          10,
+          20
+        ],
+        "expect": [
+          0,
+          0
+        ]
+      },
+      {
+        "frame": {
+          "origin": [
+            0,
+            0
+          ],
+          "heading": 270,
+          "anchor": [
+            5,
+            5
+          ]
+        },
+        "local": [
+          5,
+          15
+        ],
+        "expect": [
+          10,
+          0
+        ]
+      }
     ]
   },
   "grid": {
     "_about": "3x3 area-registered grid, 10 m cells, top-left corner at (0, 30). Cell centres are x = 5, 15, 25 and y = 25, 15, 5. The centre-right cell (c=2, r=1) is nodata.",
-    "spec": { "nx": 3, "ny": 3, "transform": { "x0": 0, "y0": 30, "dx": 10, "dy": 10 },
-      "data": [0, 10, 20, 30, 40, null, 60, 70, 80] },
-    "tolerance": 1e-5,
+    "spec": {
+      "nx": 3,
+      "ny": 3,
+      "transform": {
+        "x0": 0,
+        "y0": 30,
+        "dx": 10,
+        "dy": 10
+      },
+      "data": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        null,
+        60,
+        70,
+        80
+      ]
+    },
+    "tolerance": 1e-05,
     "samples": [
-      { "xy": [5, 25], "expect": 0, "why": "centre of cell (0,0)" },
-      { "xy": [10, 20], "expect": 20, "why": "midpoint of 0, 10, 30, 40" },
-      { "xy": [10, 25], "expect": 5, "why": "halfway along the top row" },
-      { "xy": [20, 20], "expect": null, "why": "a weighted neighbour is nodata; propagate" },
-      { "xy": [20, 20], "opts": { "nodata": "renormalize" }, "expect": 23.333333, "why": "mean of 10, 20, 40" },
-      { "xy": [25, 15], "opts": { "nodata": "renormalize" }, "expect": null, "why": "only the nodata cell has weight" },
-      { "xy": [2, 25], "expect": null, "why": "outside the outermost centres; edge nan" },
-      { "xy": [2, 25], "opts": { "edge": "clamp" }, "expect": 0, "why": "clamped to cell (0,0)" },
-      { "xy": [-100, -100], "opts": { "edge": "clamp" }, "expect": 60, "why": "clamped to the bottom-left cell" },
-      { "xy": [25, 5], "expect": 80, "why": "exactly the last centre" }
+      {
+        "xy": [
+          5,
+          25
+        ],
+        "expect": 0,
+        "why": "centre of cell (0,0)"
+      },
+      {
+        "xy": [
+          10,
+          20
+        ],
+        "expect": 20,
+        "why": "midpoint of 0, 10, 30, 40"
+      },
+      {
+        "xy": [
+          10,
+          25
+        ],
+        "expect": 5,
+        "why": "halfway along the top row"
+      },
+      {
+        "xy": [
+          20,
+          20
+        ],
+        "expect": null,
+        "why": "a weighted neighbour is nodata; propagate"
+      },
+      {
+        "xy": [
+          20,
+          20
+        ],
+        "opts": {
+          "nodata": "renormalize"
+        },
+        "expect": 23.333333,
+        "why": "mean of 10, 20, 40"
+      },
+      {
+        "xy": [
+          25,
+          15
+        ],
+        "opts": {
+          "nodata": "renormalize"
+        },
+        "expect": null,
+        "why": "only the nodata cell has weight"
+      },
+      {
+        "xy": [
+          2,
+          25
+        ],
+        "expect": null,
+        "why": "outside the outermost centres; edge nan"
+      },
+      {
+        "xy": [
+          2,
+          25
+        ],
+        "opts": {
+          "edge": "clamp"
+        },
+        "expect": 0,
+        "why": "clamped to cell (0,0)"
+      },
+      {
+        "xy": [
+          -100,
+          -100
+        ],
+        "opts": {
+          "edge": "clamp"
+        },
+        "expect": 60,
+        "why": "clamped to the bottom-left cell"
+      },
+      {
+        "xy": [
+          25,
+          5
+        ],
+        "expect": 80,
+        "why": "exactly the last centre"
+      }
     ],
-    "point_registration": { "spec": { "nx": 2, "ny": 2, "transform": { "x0": 0, "y0": 10, "dx": 10, "dy": 10 },
-      "registration": "point", "data": [0, 10, 20, 30] },
-      "samples": [ { "xy": [0, 10], "expect": 0 }, { "xy": [10, 0], "expect": 30 }, { "xy": [5, 5], "expect": 15 } ] }
+    "point_registration": {
+      "spec": {
+        "nx": 2,
+        "ny": 2,
+        "transform": {
+          "x0": 0,
+          "y0": 10,
+          "dx": 10,
+          "dy": 10
+        },
+        "registration": "point",
+        "data": [
+          0,
+          10,
+          20,
+          30
+        ]
+      },
+      "samples": [
+        {
+          "xy": [
+            0,
+            10
+          ],
+          "expect": 0
+        },
+        {
+          "xy": [
+            10,
+            0
+          ],
+          "expect": 30
+        },
+        {
+          "xy": [
+            5,
+            5
+          ],
+          "expect": 15
+        }
+      ]
+    }
   },
   "hillshade": {
     "_about": "A plane rising 1 m per m to the east, 3x3, 1 m cells. Its normal is (-1, 0, 1)/sqrt(2). A sun in the west at 45 deg altitude lights it head-on (1); from the east it grazes it (0); from the north it gives cos(45)/sqrt(2) = 0.5. A flat grid lit from anywhere at 45 deg gives sin(45) = 0.7071068.",
-    "plane": { "nx": 3, "ny": 3, "transform": { "x0": 0, "y0": 3, "dx": 1, "dy": 1 }, "data": [0, 1, 2, 0, 1, 2, 0, 1, 2] },
+    "plane": {
+      "nx": 3,
+      "ny": 3,
+      "transform": {
+        "x0": 0,
+        "y0": 3,
+        "dx": 1,
+        "dy": 1
+      },
+      "data": [
+        0,
+        1,
+        2,
+        0,
+        1,
+        2,
+        0,
+        1,
+        2
+      ]
+    },
     "cases": [
-      { "azimuth": 270, "altitude": 45, "expect": 1 },
-      { "azimuth": 90, "altitude": 45, "expect": 0 },
-      { "azimuth": 0, "altitude": 45, "expect": 0.5 }
+      {
+        "azimuth": 270,
+        "altitude": 45,
+        "expect": 1
+      },
+      {
+        "azimuth": 90,
+        "altitude": 45,
+        "expect": 0
+      },
+      {
+        "azimuth": 0,
+        "altitude": 45,
+        "expect": 0.5
+      }
     ],
     "flat_expect": 0.7071068,
-    "tolerance": 1e-6
+    "tolerance": 1e-06
   },
   "heightfield": {
-    "_about": "Encoding a 2x2 grid [10.25, -3.5, nodata, 0] at scale 0.01 with offset 0 gives raws [1025, -350, -32768, 0], little-endian.",
-    "spec": { "nx": 2, "ny": 2, "transform": { "x0": 0, "y0": 2, "dx": 1, "dy": 1 }, "data": [10.25, -3.5, null, 0],
-      "datum": "NAVD88", "provenance": "measured", "source": "fixture" },
-    "scale": 0.01,
-    "offset": 0,
-    "hex": "0104a2fe00800000"
+    "_about": "Byte-level contract for geo_heightfield. 'v1' is the phase-1 Int16 case and must keep its bytes. The others are worked by hand: square uint8 with scale 100 maps 25 to sqrt(0.25)*255 = 127.5 -> 128 (ties round away from zero) and 6.25 to 63.75 -> 64; uint16 linear with scale 0.1 and offset 8 maps 100 to 920 (0x0398) and 6561.5 to 65535.",
+    "cases": [
+      {
+        "name": "v1",
+        "spec": {
+          "nx": 2,
+          "ny": 2,
+          "transform": {
+            "x0": 0,
+            "y0": 2,
+            "dx": 1,
+            "dy": 1
+          },
+          "data": [
+            10.25,
+            -3.5,
+            null,
+            0
+          ],
+          "datum": "NAVD88",
+          "provenance": "measured",
+          "source": "fixture"
+        },
+        "opts": {
+          "scale": 0.01,
+          "offset": 0
+        },
+        "hex": "0104a2fe00800000"
+      },
+      {
+        "name": "square-u8",
+        "spec": {
+          "nx": 2,
+          "ny": 2,
+          "transform": {
+            "x0": 0,
+            "y0": 2,
+            "dx": 1,
+            "dy": 1
+          },
+          "data": [
+            0,
+            25,
+            100,
+            6.25
+          ],
+          "provenance": "inferred"
+        },
+        "opts": {
+          "dtype": "uint8",
+          "transfer": "square",
+          "scale": 100
+        },
+        "hex": "0080ff40",
+        "decoded": [
+          0,
+          25.19646289888504,
+          100,
+          6.29911572472126
+        ]
+      },
+      {
+        "name": "linear-u16",
+        "spec": {
+          "nx": 2,
+          "ny": 2,
+          "transform": {
+            "x0": 0,
+            "y0": 2,
+            "dx": 1,
+            "dy": 1
+          },
+          "data": [
+            8,
+            8.1,
+            100,
+            6561.5
+          ]
+        },
+        "opts": {
+          "dtype": "uint16le",
+          "scale": 0.1,
+          "offset": 8
+        },
+        "hex": "000001009803ffff",
+        "decoded": [
+          8,
+          8.1,
+          100,
+          6561.5
+        ]
+      }
+    ]
   }
 }
