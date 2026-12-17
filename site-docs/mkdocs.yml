@@ -100,6 +100,7 @@ nav:
       - Interactive: channels/interactive.md
       - Video: channels/video.md
       - Density viz (heatmaps): channels/heatmaps.md
+      - Maps and terrain: channels/maps.md
       - Gaze plots: channels/gaze.md
       - Terminal: channels/terminal.md
       - Polish: channels/polish.md

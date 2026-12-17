@@ -8,6 +8,14 @@ version numbers follow [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- **`ridgemap` no longer crashes on nodata.** One NaN in the field gave a
+  ridge point of NaN and `.svg()` raised `ValueError`; a NaN in the first
+  cell also corrupted the value range. Any real DEM has voids. Ridges now
+  break into `Ridge.segments` at non-finite samples, the occlusion fill sits
+  only under data, the range comes from finite samples, and an all-nodata
+  field is an error unless `vmin` and `vmax` are given. Hole-free fields
+  render byte-identically (the `--ridgemap` demo is unchanged).
+
 - **Impeccable bridge pins 4.9.2 and reports incomplete scans honestly.**
   Exit 1 with valid JSON no longer becomes a clean report. Partial findings,
   diagnostics, upstream status and version remain available; advisories are
@@ -18,6 +26,16 @@ version numbers follow [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **`channels/maps.md`** (partial-mvp): one channel for maps and terrain
+  over `muriel.geo`, `geo_layers` and `geo_heightfield` — what a `Grid`
+  must state (registration, nodata, provenance, scale), which drawing of one
+  field answers which question, rules for the figure (interval, datum,
+  exaggeration, scale bar, heading, attribution, modelled vs measured), and
+  what is not built yet. It replaces the `channels/topography.md` that
+  `spatial.md` had queued. Routed from `SKILL.md`, the README channel table,
+  the site nav and `docs-list` (two new journey tests); before this, a query
+  for terrain, contours and DEMs returned only the control-map reference.
+- **`ridgemap` takes a `muriel.geo.Grid`**, read north row first.
 - **`muriel.geo_heightfield` — `muriel.heightfield/2`** (`geo_heightfield.py`
   / `geo_heightfield.mjs`, zero dependencies). The on-disk grid moves out of
   `geo` into its own module and now covers what glacier-futures writes:

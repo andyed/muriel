@@ -52,6 +52,7 @@ A channel is one output medium. Each has a markdown file of recipes, tools, and 
 | [Video](plugins/muriel/skills/compose/channels/video.md) | Product demos, GIFs, HTML to MP4 (ffmpeg, hyperframes) |
 | [Terminal](plugins/muriel/skills/compose/channels/terminal.md) | Sparklines, bar charts, tables in Unicode (`muriel.chart`) |
 | [Heatmaps](plugins/muriel/skills/compose/channels/heatmaps.md) | Fixation density overlays (`muriel.typeset`) |
+| [Maps](plugins/muriel/skills/compose/channels/maps.md) | Terrain, DEMs, bathymetry, contours, hillshade, slope and drainage, stored heightfields (`muriel.geo`, `geo_layers`, `geo_heightfield`; Python and JS twins) |
 | [Gaze](plugins/muriel/skills/compose/channels/gaze.md) | Scanpaths, AOI timelines, saccade roses (Pillow) |
 | [README](plugins/muriel/skills/compose/channels/readme.md) | Repo front pages rendered by GitHub (`muriel.capture`, `muriel.squint`, `muriel.aiism`) |
 | [Prose](plugins/muriel/skills/compose/channels/prose.md) | Plain text people read: store listings, release notes, UI strings, explainers, reports (reader contract, registers, `muriel.aiism`) |

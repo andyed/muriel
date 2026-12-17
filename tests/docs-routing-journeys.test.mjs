@@ -39,6 +39,8 @@ const journeys = [
   ['async feedback recovery', `${canonical}references/interaction-contracts.md`],
   ['semantic zoom brushing', `${canonical}references/multiscale-coordination.md`],
   ['faceted filters counts', `${canonical}references/faceted-exploration.md`],
+  ['terrain contours DEM', `${canonical}channels/maps.md`],
+  ['bathymetry hillshade heightfield', `${canonical}channels/maps.md`],
   ['Wunderkammer collections', `${canonical}references/collections.md`],
   ['redline rendered revisions', `${canonical}references/redline-review.md`],
   ['design jury ballots', `${canonical}references/jury.md`],

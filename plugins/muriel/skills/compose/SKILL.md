@@ -269,6 +269,7 @@ Read the channel that matches the primary output:
 | motion, sequencing, or video | [`channels/video.md`](channels/video.md) |
 | terminal-rendered visual | [`channels/terminal.md`](channels/terminal.md) |
 | density map, attention map, or heatmap | [`channels/heatmaps.md`](channels/heatmaps.md) |
+| map, terrain, DEM, bathymetry, contours, hillshade, or a stored heightfield | [`channels/maps.md`](channels/maps.md) |
 | gaze or eye-tracking analysis | [`channels/gaze.md`](channels/gaze.md) |
 | scientific figure or paper-ready graphic | [`channels/science.md`](channels/science.md) |
 | export dimensions, social cards, or style guide | [`channels/dimensions.md`](channels/dimensions.md) |

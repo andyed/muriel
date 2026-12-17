@@ -615,11 +615,19 @@ class Ridge:
     (SVG convention). ``baseline_y`` is the y the curve sits on when
     the sample value equals ``vmin`` — the polygon close-line for the
     occlusion fill runs along it.
+
+    ``segments`` are the runs of consecutive finite samples. A field
+    with nodata (NaN, as a DEM has over voids and off its edge) breaks
+    the ridge there instead of drawing through the hole; a row with no
+    holes has one segment equal to ``points``. ``points`` holds the
+    finite samples only, so joining it across a hole draws a line the
+    data does not have: draw ``segments``.
     """
 
     row_index: int
     baseline_y: float
     points: Tuple[Tuple[float, float], ...]
+    segments: Tuple[Tuple[Tuple[float, float], ...], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -666,24 +674,30 @@ class RidgeMap:
             )
         out.append('  <g stroke-linejoin="round" stroke-linecap="round">')
         for r in self.ridges:
-            poly = " ".join(f"{_fmt(x)},{_fmt(y)}" for x, y in r.points)
-            if fill:
-                x0_pt, _ = r.points[0]
-                x1_pt, _ = r.points[-1]
-                close = (
-                    f" {_fmt(x1_pt)},{_fmt(r.baseline_y)}"
-                    f" {_fmt(x0_pt)},{_fmt(r.baseline_y)}"
-                )
+            # One polygon + polyline per run of data; a lone sample between
+            # two holes has no extent to draw. Occlusion fills only under data,
+            # so a void shows the ridges behind it.
+            for seg in (r.segments or (r.points,)):
+                if len(seg) < 2:
+                    continue
+                poly = " ".join(f"{_fmt(x)},{_fmt(y)}" for x, y in seg)
+                if fill:
+                    x0_pt, _ = seg[0]
+                    x1_pt, _ = seg[-1]
+                    close = (
+                        f" {_fmt(x1_pt)},{_fmt(r.baseline_y)}"
+                        f" {_fmt(x0_pt)},{_fmt(r.baseline_y)}"
+                    )
+                    out.append(
+                        f'    <polygon points="{poly}{close}" '
+                        f'fill="{fill}" stroke="none" '
+                        f'data-row="{r.row_index}"/>'
+                    )
                 out.append(
-                    f'    <polygon points="{poly}{close}" '
-                    f'fill="{fill}" stroke="none" '
+                    f'    <polyline points="{poly}" fill="none" '
+                    f'stroke="{stroke}" stroke-width="{_fmt(stroke_width)}" '
                     f'data-row="{r.row_index}"/>'
                 )
-            out.append(
-                f'    <polyline points="{poly}" fill="none" '
-                f'stroke="{stroke}" stroke-width="{_fmt(stroke_width)}" '
-                f'data-row="{r.row_index}"/>'
-            )
         out.append("  </g>")
         out.append("</svg>")
         return "\n".join(out) + "\n"
@@ -703,9 +717,13 @@ def ridgemap(
 
     Parameters
     ----------
-    field : 2D iterable of floats (numpy.ndarray works via duck typing)
-        Shape ``(n_rows, n_cols)``. All rows must have the same length
-        and at least 2 samples.
+    field : 2D iterable of floats, or a ``muriel.geo.Grid``
+        Shape ``(n_rows, n_cols)``; numpy.ndarray works via duck typing.
+        All rows must have the same length and at least 2 samples. A
+        ``Grid`` is read row by row, north first, so the top ridge is
+        the grid's north edge. NaN (or ±inf) is nodata: the ridge breaks
+        there (see ``Ridge.segments``) and the value range comes from
+        finite samples only. A field with no finite sample is an error.
     canvas : BBox
         Output viewport in SVG user units.
     amplitude : float, optional
@@ -727,6 +745,12 @@ def ridgemap(
         Back-to-front: ``ridges[0]`` is the topmost (drawn first),
         ``ridges[-1]`` the bottommost (drawn last, occludes all).
     """
+    from .geo import Grid  # local: geo is optional reading for spatial
+
+    if isinstance(field, Grid):
+        nx = field.nx
+        field = [field.data[r * nx:(r + 1) * nx] for r in range(field.ny)]
+
     row_lists: list[list[float]] = []
     flat: list[float] = []
     for ri, row in enumerate(field):
@@ -737,7 +761,7 @@ def ridgemap(
                 f"ridgemap: row {ri} is not iterable — field must be 2D"
             ) from exc
         row_lists.append(r)
-        flat.extend(r)
+        flat.extend(v for v in r if math.isfinite(v))
 
     n_rows = len(row_lists)
     if n_rows == 0:
@@ -751,6 +775,8 @@ def ridgemap(
                 f"ridgemap: row {ri} has length {len(r)}, expected {cols0}"
             )
 
+    if not flat and (vmin is None or vmax is None):
+        raise SpatialError("ridgemap: field has no finite samples")
     lo = float(min(flat) if vmin is None else vmin)
     hi = float(max(flat) if vmax is None else vmax)
     span = hi - lo
@@ -779,7 +805,14 @@ def ridgemap(
     for ri, row in enumerate(row_lists):
         baseline = baselines[ri]
         pts: list[Tuple[float, float]] = []
+        segs: list[Tuple[Tuple[float, float], ...]] = []
+        run: list[Tuple[float, float]] = []
         for ci, v in enumerate(row):
+            if not math.isfinite(v):
+                if run:
+                    segs.append(tuple(run))
+                    run = []
+                continue
             x = x_left + (ci / (cols0 - 1)) * x_span
             n = (v - lo) / span
             if n < 0:
@@ -788,8 +821,11 @@ def ridgemap(
                 n = 1.0
             y = baseline - n * amp
             pts.append((x, y))
+            run.append((x, y))
+        if run:
+            segs.append(tuple(run))
         ridges.append(
-            Ridge(row_index=ri, baseline_y=baseline, points=tuple(pts))
+            Ridge(row_index=ri, baseline_y=baseline, points=tuple(pts), segments=tuple(segs))
         )
 
     return RidgeMap(
