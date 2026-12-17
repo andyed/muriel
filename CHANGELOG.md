@@ -18,6 +18,18 @@ version numbers follow [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **`muriel.geo_layers` — slope, aspect, contours, depression fill, flow
+  accumulation** (`geo_layers.py` / `geo_layers.mjs`, zero dependencies).
+  Contours come back as stitched polylines in grid coordinates, flagged
+  open or closed, with saddles decided by the cell centre; snowmelt's
+  `contourSegments` returned loose segments. Lines end at nodata instead of
+  tracing a false 0 m shore. Fill and flow are ported from icemelt's drip
+  trail with 8-connected priority-flood, neighbour distances from the
+  grid's real dx and dy (the original assumed square cells), nodata as
+  outlets, and Float64 output so an `eps` slope survives at 4,000 m.
+  `gradient()` is now shared by `hillshade`, `slope` and `aspect`. The
+  Python suite runs the JS module on a 17 × 13 test terrain and compares
+  every layer.
 - **`muriel.geo` — frames and grids for maps and terrain** (`muriel/geo.py`
   and `muriel/geo.mjs`, zero dependencies, one contract held by
   `tests/fixtures/geo-parity.json`). Seeded from snowmelt's atlas and map

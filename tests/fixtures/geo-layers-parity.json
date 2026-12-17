@@ -1,0 +1,53 @@
+{
+  "_about": "Shared cases for muriel/geo_layers.mjs and .py. Expected values follow from the stated geometry. Grids are area-registered with 1 m cells unless noted, so cell (c, r) has its centre at (x0 + c + 0.5, y0 - r - 0.5). Closed contour lines repeat their first point at the end.",
+  "tolerance": 1e-6,
+  "slope_aspect": [
+    { "why": "plane rising 1 m per m to the east: 45 deg, faces west",
+      "grid": { "nx": 3, "ny": 3, "transform": { "x0": 0, "y0": 3, "dx": 1, "dy": 1 }, "data": [0, 1, 2, 0, 1, 2, 0, 1, 2] },
+      "slope": 45, "aspect": 270 },
+    { "why": "plane rising 2 m per 1 m to the north (rows run south): faces south",
+      "grid": { "nx": 3, "ny": 3, "transform": { "x0": 0, "y0": 3, "dx": 1, "dy": 1 }, "data": [4, 4, 4, 2, 2, 2, 0, 0, 0] },
+      "slope": 63.43494882292201, "aspect": 180 },
+    { "why": "10 m cells soften the same 1 m step: atan(0.1)",
+      "grid": { "nx": 3, "ny": 3, "transform": { "x0": 0, "y0": 30, "dx": 10, "dy": 10 }, "data": [0, 1, 2, 0, 1, 2, 0, 1, 2] },
+      "slope": 5.710593137499643, "aspect": 270 },
+    { "why": "flat: slope 0, no aspect",
+      "grid": { "nx": 3, "ny": 3, "transform": { "x0": 0, "y0": 3, "dx": 1, "dy": 1 }, "data": [7, 7, 7, 7, 7, 7, 7, 7, 7] },
+      "slope": 0, "aspect": null }
+  ],
+  "contours": [
+    { "why": "a 3x3 peak: one closed diamond through the edge midpoints around the centre",
+      "grid": { "nx": 3, "ny": 3, "transform": { "x0": 0, "y0": 3, "dx": 1, "dy": 1 }, "data": [0, 0, 0, 0, 10, 0, 0, 0, 0] },
+      "level": 5,
+      "lines": [ { "closed": true, "points": [[1.5, 2.0], [1.0, 1.5], [1.5, 1.0], [2.0, 1.5], [1.5, 2.0]] } ] },
+    { "why": "a ramp: one open north-south line halfway between the first two columns",
+      "grid": { "nx": 3, "ny": 2, "transform": { "x0": 0, "y0": 2, "dx": 1, "dy": 1 }, "data": [0, 1, 2, 0, 1, 2] },
+      "level": 0.5,
+      "lines": [ { "closed": false, "points": [[1.0, 1.5], [1.0, 0.5]] } ] },
+    { "why": "the peak with a nodata corner: the ring opens where the hole is, never closing along a false 0 m",
+      "grid": { "nx": 3, "ny": 3, "transform": { "x0": 0, "y0": 3, "dx": 1, "dy": 1 }, "data": [null, 0, 0, 0, 10, 0, 0, 0, 0] },
+      "level": 5,
+      "lines": [ { "closed": false, "points": [[1.5, 2.0], [2.0, 1.5], [1.5, 1.0], [1.0, 1.5]] } ] },
+    { "why": "saddle with a high centre (mean 5 >= 5): the two high corners join, the low corners are cut off",
+      "grid": { "nx": 2, "ny": 2, "transform": { "x0": 0, "y0": 2, "dx": 1, "dy": 1 }, "data": [10, 0, 0, 10] },
+      "level": 5,
+      "lines": [ { "closed": false, "points": [[1.0, 1.5], [1.5, 1.0]] }, { "closed": false, "points": [[0.5, 1.0], [1.0, 0.5]] } ] },
+    { "why": "saddle with a low centre (mean 4.975 < 5): the high corners are cut off instead",
+      "grid": { "nx": 2, "ny": 2, "transform": { "x0": 0, "y0": 2, "dx": 1, "dy": 1 }, "data": [10, 0, 0, 9.9] },
+      "level": 5,
+      "lines": [ { "closed": false, "points": [[1.0, 1.5], [0.5, 1.0]] }, { "closed": false, "points": [[1.5, 0.9949494949494948], [1.0050505050505052, 0.5]] } ] }
+  ],
+  "fill": {
+    "why": "a 5x5 bowl: rim 10 except one 8 m notch at the top middle, floor 5 with a 2 m pit. The nine floor cells fill to the notch at 8.",
+    "grid": { "nx": 5, "ny": 5, "transform": { "x0": 0, "y0": 5, "dx": 1, "dy": 1 },
+      "data": [10, 10, 8, 10, 10,  10, 5, 5, 5, 10,  10, 5, 2, 5, 10,  10, 5, 5, 5, 10,  10, 10, 10, 10, 10] },
+    "expect": [10, 10, 8, 10, 10,  10, 8, 8, 8, 10,  10, 8, 8, 8, 10,  10, 8, 8, 8, 10,  10, 10, 10, 10, 10],
+    "raised": 9
+  },
+  "flow": {
+    "why": "a 3x3 plane rising 1 m per cell to the east, 1 m cells. D8 sends each row west (drop 1 beats the diagonals' 1/sqrt 2), so columns hold 3, 2, 1. Nothing leaves the grid, so total water is conserved at 9 for both methods.",
+    "grid": { "nx": 3, "ny": 3, "transform": { "x0": 0, "y0": 3, "dx": 1, "dy": 1 }, "data": [0, 1, 2, 0, 1, 2, 0, 1, 2] },
+    "d8": [3, 2, 1, 3, 2, 1, 3, 2, 1],
+    "total": 9
+  }
+}
