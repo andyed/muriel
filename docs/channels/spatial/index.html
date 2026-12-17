@@ -1034,6 +1034,41 @@
   
   
     <li class="md-nav__item">
+      <a href="../maps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maps and terrain
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--partial-mvp"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../gaze/" class="md-nav__link">
         
   
@@ -2667,7 +2702,7 @@ is one element per item again, wearing a hybrid's clothes.</p>
 </code></pre></div>
 <p>The result objects (<code>PerspectiveGrid</code>, <code>VanishingPoint</code>, <code>GridLine</code>) are frozen dataclasses you can inspect before emit — the <code>lines</code> tuple carries every clipped segment with its <code>role</code> (<code>horizon</code>, <code>orthogonal-floor</code>, <code>transversal-ceiling</code>, <code>from-vp-z</code>, …) and <code>weight</code> (depth-driven opacity). That makes the grid composable into a larger SVG composition rather than only viewable as a standalone document.</p>
 <h2 id="the-ridgemap-path-murielspatialridgemap">The ridgemap path — <code>muriel.spatial.ridgemap</code><a class="headerlink" href="#the-ridgemap-path-murielspatialridgemap" title="Permanent link">&para;</a></h2>
-<p>Sibling primitive to <code>grid()</code>. Where the perspective grid scaffolds <em>space</em>, the ridgemap scaffolds <em>scalar fields</em>: any source that yields one value per (x, y) — terrain DEM, gaze density, image luminance, attention map, audio spectrogram, weather front — feeds the same emitter, and the rendering is just <em>which projection of the field you draw</em>. First shipped projection is the stacked 1D-slice form (Harold Craft's 1970 PSR B1919+21 successive-period chart, popularised by Peter Saville's 1979 Joy Division <em>Unknown Pleasures</em> sleeve, ported to statistical density plots by Wilke's <em>ggridges</em> in 2016). Filled-isoline, wireframe-protrusion, and hachured-relief projections are queued under the same module.</p>
+<p>Sibling primitive to <code>grid()</code>. Where the perspective grid scaffolds <em>space</em>, the ridgemap scaffolds <em>scalar fields</em>: any source that yields one value per (x, y) — terrain DEM, gaze density, image luminance, attention map, audio spectrogram, weather front — feeds the same emitter, and the rendering is just <em>which projection of the field you draw</em>. First shipped projection is the stacked 1D-slice form (Harold Craft's 1970 PSR B1919+21 successive-period chart, popularised by Peter Saville's 1979 Joy Division <em>Unknown Pleasures</em> sleeve, ported to statistical density plots by Wilke's <em>ggridges</em> in 2016). Filled-isoline, wireframe-protrusion, and hachured-relief projections are queued under the same module. <code>ridgemap</code> takes a <code>muriel.geo.Grid</code> directly and breaks a ridge at nodata (NaN), so terrain with voids draws as gaps; for real places — DEMs, bathymetry, contours, provenance and scale — read <a href="../maps/">channels/maps.md</a>.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">muriel.spatial</span><span class="w"> </span><span class="kn">import</span> <span class="n">ridgemap</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">muriel.layout</span><span class="w"> </span><span class="kn">import</span> <span class="n">BBox</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
@@ -2936,7 +2971,7 @@ fallback cannot carry the full choice.</p>
 <li><strong><code>muriel.spatial.typeset_scene()</code></strong> — Python emitter that takes a <code>PerspectiveGrid</code> + a list of DOM blocks (HTML strings + <code>("vp", "left", 3)</code> / <code>("grid", row, col, depth)</code> anchor names) and writes a runnable <code>&lt;scene&gt;/index.html</code> that wires the same coordinates into the JS lib. Closes the static-↔-interactive loop so a paper figure and a fly-through share their geometry by construction.</li>
 <li><strong>Reduced-motion fallback emitter.</strong> When a demo loads under <code>prefers-reduced-motion: reduce</code>, the lib should swap to a flat composition (the static SVG grid plus the cards laid out by row/col in the document order). One opt-in flag on <code>startRenderLoop</code>.</li>
 <li><strong><code>muriel.spatial.cone_tree()</code></strong> — Robertson-Mackinlay-Card (1993) hierarchical cone-tree primitive, both as static SVG and as a JS scene. Pairs with the <a href="../diagrams/"><code>diagrams.md</code></a> dendrogram / pyramid entries when the hierarchy is large enough that a flat tree falls off the page.</li>
-<li><strong>Further ridgemap projections.</strong> The <code>ridgemap</code> MVP ships only the stacked-1D-slice form. The same <code>(field, canvas, …)</code> signature should grow siblings that render the same scalar field as: filled isoline bands (USGS / Imhof quadrangle), wireframe protrusion from a grid (BYTE-cover / Tinney 3D mesh), and hachured / halftone relief. One extractor stage, several emitters — the unifier is <em>scalar field → topology</em>. Documenting the taxonomy in a <code>channels/topography.md</code> companion before the next emitter lands.</li>
+<li><strong>Further ridgemap projections.</strong> The <code>ridgemap</code> MVP ships only the stacked-1D-slice form. The same <code>(field, canvas, …)</code> signature should grow siblings that render the same scalar field as: filled isoline bands (USGS / Imhof quadrangle), wireframe protrusion from a grid (BYTE-cover / Tinney 3D mesh), and hachured / halftone relief. One extractor stage, several emitters — the unifier is <em>scalar field → topology</em>. The extractor already exists: <code>muriel.geo_layers</code> (<code>contours</code>, <code>slope</code>, <code>aspect</code>) and <code>muriel.geo.hillshade</code>, so the new emitters draw those layers rather than re-deriving them. The taxonomy lives in <a href="../maps/">channels/maps.md</a> (it replaces the planned <code>channels/topography.md</code>).</li>
 <li><strong>Field ingestion from pixels.</strong> Today <code>ridgemap</code> takes a 2D numeric array. A small <code>muriel.spatial.field_from_image(path, downsample=N, channel="luma")</code> helper would let raster sources (image luminance, video frame Δ, attention/saliency maps) feed the same primitive without callers needing to roll their own resampling. Crosses the channel's first input-is-pixels line — defer until a real artifact needs it.</li>
 </ul>
 <p>See <a href="https://github.com/andyed/muriel/blob/main/TODO.md"><code>TODO.md</code></a> for cross-channel queue context.</p>
