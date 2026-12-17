@@ -6,23 +6,9 @@ version numbers follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-### Fixed
+## [0.16.0] — 2026-12-17
 
-- **`ridgemap` no longer crashes on nodata.** One NaN in the field gave a
-  ridge point of NaN and `.svg()` raised `ValueError`; a NaN in the first
-  cell also corrupted the value range. Any real DEM has voids. Ridges now
-  break into `Ridge.segments` at non-finite samples, the occlusion fill sits
-  only under data, the range comes from finite samples, and an all-nodata
-  field is an error unless `vmin` and `vmax` are given. Hole-free fields
-  render byte-identically (the `--ridgemap` demo is unchanged).
-
-- **Impeccable bridge pins 4.9.2 and reports incomplete scans honestly.**
-  Exit 1 with valid JSON no longer becomes a clean report. Partial findings,
-  diagnostics, upstream status and version remain available; advisories are
-  separate, and finding IDs, line numbers and snippets survive presentation.
-  Unknown JSON shapes fail explicitly. Removed hard-coded rule-count claims.
-  Legacy `--fast` is rejected before launch because upstream now ignores it;
-  local targets select static analysis and URL targets require a browser.
+Release note: [`releases/v0.16.0.md`](releases/v0.16.0.md).
 
 ### Added
 
@@ -104,6 +90,30 @@ version numbers follow [Semantic Versioning](https://semver.org/).
   journey looked coherent, and the one moving readout the Walker saw was
   rated LOW. `references/control-map.md` says how to harvest a map and who
   acts on each line.
+- **`muriel redline`: an offline review of revisions and findings.**
+  `muriel redline review.json --output review.html` packages captured
+  revisions and authored findings into one HTML file: scrub revisions,
+  compare the original, inspect redlines and pixel distances, read each
+  finding's evidence. A revised capture never marks a finding resolved on
+  its own; the critic keeps its read-only contract and the calling agent
+  does the packaging. Includes a three-revision jury example.
+- **Flow patterns P13 and P14.** P13, a transient in the layout flow: a
+  timed message inserted into a panel's flow pushes the controls below it
+  while the person aims (Protoplasm, 2026-11-05). P14, shown but inert: a
+  control on screen in a state where it does nothing (El Niño Surfer's clip
+  render, 2026-12-09). The control map records liveness with each box.
+- **Affordances before instructions.** `SKILL.md` and design synthesis: a
+  concept that needs a paragraph to explain basic controls needs another
+  design pass.
+- **Demonstration storyboards and a marketing-pages reference.** Motion
+  craft gains a storyboard prompt for product demonstrations and
+  stationary-reconstruction, protected-region and loop checks;
+  `references/marketing-pages.md` covers visitor context, objections and
+  claim/evidence placement. Credited to elayadesign/ai-design-skills in
+  `PRIOR_ART.md`.
+- **Context routing.** `CLAUDE.md` / `AGENTS.md` hold the repository's
+  invariants, and `scripts/docs-list.mjs` returns a bounded list of source
+  summaries for a task (`CONTEXT_ROUTING.md`).
 - **`muriel route`: send an owner's complaint to the lens that can answer
   it.** Takes the complaint verbatim and names the first move, the seats and
   tools that can settle it, what closes it, and what will not settle it,
@@ -117,6 +127,10 @@ version numbers follow [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- **The jury social cards show one exhibit.** A dashboard panel a coding
+  agent drafted, the same panel after two jury rounds, and how many of six
+  seats would ship each; `assets/social/jury-case.md` records the reviews
+  and ballots behind the count.
 - **`muriel.collection` follows Wunderkammer 0.5.0.** `validate()` and
   `muriel collection validate` now check for 0.5.0 by default, so a clip's
   `video` passes without `--release`. The release that was called `next` is
@@ -155,6 +169,21 @@ version numbers follow [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- **`ridgemap` no longer crashes on nodata.** One NaN in the field gave a
+  ridge point of NaN and `.svg()` raised `ValueError`; a NaN in the first
+  cell also corrupted the value range. Any real DEM has voids. Ridges now
+  break into `Ridge.segments` at non-finite samples, the occlusion fill sits
+  only under data, the range comes from finite samples, and an all-nodata
+  field is an error unless `vmin` and `vmax` are given. Hole-free fields
+  render byte-identically (the `--ridgemap` demo is unchanged).
+
+- **Impeccable bridge pins 4.9.2 and reports incomplete scans honestly.**
+  Exit 1 with valid JSON no longer becomes a clean report. Partial findings,
+  diagnostics, upstream status and version remain available; advisories are
+  separate, and finding IDs, line numbers and snippets survive presentation.
+  Unknown JSON shapes fail explicitly. Removed hard-coded rule-count claims.
+  Legacy `--fast` is rejected before launch because upstream now ignores it;
+  local targets select static analysis and URL targets require a browser.
 - **One bad cover no longer stops a tile field.** `TileAtlas.draw` refuses
   an image that would taint the atlas canvas, such as an SVG holding a
   `<foreignObject>`, and the loader fails that one tile like a broken image
