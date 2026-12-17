@@ -1,6 +1,6 @@
 ---
 name: muriel
-description: Collaborative interaction and visual-design system for humans and AI agents, translating cognitive psychology and HCI research into working software and visual artifacts. Use for task analysis of interactive workflows, GOMS-informed workflow design, zooming user interfaces, semantic zooming, linked displays, brushing, faceted exploration, unsettled interaction grammar, information structure, spatial composition, or rendered visual audits, including invention and deliberate departures from convention. Do not invoke for backend-only work, routine component implementation or polish, or specialist media production without an unresolved design decision.
+description: Collaborative interaction and visual-design system for humans and AI agents, translating cognitive psychology and HCI research into working software and visual artifacts. Use for task analysis of interactive workflows, GOMS-informed workflow design, zooming user interfaces, semantic zooming, linked displays, brushing, faceted exploration, unsettled interaction grammar, information structure, spatial composition, Blender asset review, or rendered visual audits, including invention and deliberate departures from convention. Do not invoke for backend-only work, routine component implementation or polish, or specialist media production without an unresolved design decision.
 ---
 
 # muriel — science-informed interaction and visual craft
@@ -274,6 +274,7 @@ Read the channel that matches the primary output:
 | scientific figure or paper-ready graphic | [`channels/science.md`](channels/science.md) |
 | export dimensions, social cards, or style guide | [`channels/dimensions.md`](channels/dimensions.md) |
 | quantitative chart | [`channels/charts.md`](channels/charts.md) |
+| Blender or procedural 3D asset, silhouette, rig deformation, contact or export fidelity | [`channels/blender.md`](channels/blender.md) |
 | spatial or dimensional composition | [`channels/spatial.md`](channels/spatial.md) |
 | repo front page or markdown rendered by GitHub | [`channels/readme.md`](channels/readme.md) |
 | plain text people read: store listing, release notes, UI strings, explainer, a report to a person | [`channels/prose.md`](channels/prose.md) |

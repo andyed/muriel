@@ -90,6 +90,8 @@ nav:
   - Showcase: showcase/index.html
   - Channels:
       - Spatial: channels/spatial.md
+      - Blender: channels/blender.md
+      - El Niño asset reviews: examples/blender/README.md
       - Charts: channels/charts.md
       - Infographics: channels/infographics.md
       - Science: channels/science.md
