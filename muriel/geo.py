@@ -50,7 +50,7 @@ __all__ = [
     "metres_per_degree", "haversine", "lon_delta",
     "Frame", "fit_projection", "nice_scale_length",
     "cumulative_distance", "point_at", "slice_line", "snap_to_line", "simplify",
-    "Grid", "hillshade", "encode_heightfield", "decode_heightfield",
+    "Grid", "gradient", "hillshade", "encode_heightfield", "decode_heightfield",
 ]
 
 RAD = math.pi / 180
@@ -399,16 +399,13 @@ class Grid:
         return total / wsum if wsum > 0 else math.nan
 
 
-def hillshade(grid: Grid, azimuth: float = 315.0, altitude: float = 45.0, exaggeration: float = 1.0) -> List[float]:
-    """Hillshade 0..1 per cell from a grid whose dx, dy are metres. Sun at
-    compass ``azimuth`` (315 = north-west) and ``altitude`` degrees. Central
-    differences, one-sided at edges and beside nodata; a nodata cell, or one
-    with no valid neighbour on an axis, is NaN rather than a cliff to 0 m.
-    Pure Python: about a second per million cells."""
+def gradient(grid: Grid, exaggeration: float = 1.0) -> Tuple[List[float], List[float]]:
+    """Surface gradient per cell, ``(gx, gy)``: rise per metre east and north,
+    from a grid whose dx, dy are metres. Central differences, one-sided at the
+    edges and beside nodata. A nodata cell, or one with no valid neighbour on
+    an axis, is NaN in both lists."""
     nx, ny, data = grid.nx, grid.ny, grid.data
     dx, dy = grid.transform["dx"], grid.transform["dy"]
-    az, zen = azimuth * RAD, (90 - altitude) * RAD
-    lx, ly, lz = math.sin(zen) * math.sin(az), math.sin(zen) * math.cos(az), math.cos(zen)
     isf = math.isfinite
 
     def at(c: int, r: int) -> float:
@@ -423,18 +420,33 @@ def hillshade(grid: Grid, azimuth: float = 315.0, altitude: float = 45.0, exagge
             return (mid - lo) / step
         return math.nan
 
-    out = [math.nan] * (nx * ny)
+    gx = [math.nan] * (nx * ny)
+    gy = [math.nan] * (nx * ny)
     for r in range(ny):
         for c in range(nx):
             z = data[r * nx + c]
             if not isf(z):
                 continue
-            gx = exaggeration * diff(at(c - 1, r), z, at(c + 1, r), dx)
-            gy = exaggeration * diff(at(c, r + 1), z, at(c, r - 1), dy)
-            if not (isf(gx) and isf(gy)):
-                continue
-            v = (-gx * lx - gy * ly + lz) / math.sqrt(gx * gx + gy * gy + 1)
-            out[r * nx + c] = max(0.0, min(1.0, v))
+            ex = exaggeration * diff(at(c - 1, r), z, at(c + 1, r), dx)
+            ey = exaggeration * diff(at(c, r + 1), z, at(c, r - 1), dy)
+            if isf(ex) and isf(ey):
+                gx[r * nx + c], gy[r * nx + c] = ex, ey
+    return gx, gy
+
+
+def hillshade(grid: Grid, azimuth: float = 315.0, altitude: float = 45.0, exaggeration: float = 1.0) -> List[float]:
+    """Hillshade 0..1 per cell from a grid whose dx, dy are metres. Sun at
+    compass ``azimuth`` (315 = north-west) and ``altitude`` degrees. NaN
+    wherever ``gradient`` is NaN, rather than a cliff to 0 m. Pure Python:
+    about a second per million cells."""
+    gx, gy = gradient(grid, exaggeration)
+    az, zen = azimuth * RAD, (90 - altitude) * RAD
+    lx, ly, lz = math.sin(zen) * math.sin(az), math.sin(zen) * math.cos(az), math.cos(zen)
+    out = [math.nan] * len(gx)
+    for i, (ex, ey) in enumerate(zip(gx, gy)):
+        if math.isfinite(ex):
+            v = (-ex * lx - ey * ly + lz) / math.sqrt(ex * ex + ey * ey + 1)
+            out[i] = max(0.0, min(1.0, v))
     return out
 
 

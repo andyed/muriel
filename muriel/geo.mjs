@@ -280,7 +280,11 @@ export function makeGrid({
   provenance = 'measured', source = null,
 }) {
   if (!(Number.isInteger(nx) && nx > 0 && Number.isInteger(ny) && ny > 0)) throw new RangeError('nx and ny must be positive integers');
-  const values = data ? Float32Array.from(data) : new Float32Array(nx * ny).fill(NaN);
+  // Float32 by default (memory, GPU upload). A Float64Array stays Float64: derived
+  // layers such as an eps-sloped fill need steps finer than Float32 keeps at
+  // mountain elevations (about 2e-4 m at 4,000 m).
+  const values = data instanceof Float64Array ? Float64Array.from(data)
+    : data ? Float32Array.from(data) : new Float32Array(nx * ny).fill(NaN);
   if (values.length !== nx * ny) throw new RangeError(`data has ${values.length} values, expected nx × ny = ${nx * ny}`);
   const { x0, y0, dx, dy } = transform || {};
   if (![x0, y0, dx, dy].every(Number.isFinite) || !(dx > 0) || !(dy > 0)) throw new RangeError('transform needs finite x0, y0 and positive dx, dy');
@@ -357,22 +361,17 @@ export function sample(grid, x, y, { edge = 'nan', nodata = 'propagate' } = {}) 
 }
 
 /**
- * Hillshade, 0..1 per cell, from a grid whose dx, dy are metres. Sun at
- * compass `azimuth` (315 = north-west) and `altitude` degrees; `exaggeration`
- * multiplies relief. Central differences, falling back to one-sided at edges
- * and next to nodata. A cell that is nodata, or has no valid neighbour on an
- * axis, is NaN: the caller paints holes as holes, not as cliffs to sea level.
+ * Surface gradient per cell: { gx, gy } in grid units per metre (rise per
+ * metre east and north), from a grid whose dx, dy are metres. Central
+ * differences, one-sided at the edges and beside nodata. A nodata cell, or
+ * one with no valid neighbour on an axis, is NaN in both arrays: there is no
+ * honest gradient to report there.
  */
-export function hillshade(grid, { azimuth = 315, altitude = 45, exaggeration = 1 } = {}) {
+export function gradient(grid, { exaggeration = 1 } = {}) {
   const { nx, ny, data } = grid;
   const { dx, dy } = grid.transform;
-  const out = new Float32Array(nx * ny);
-  const az = azimuth * RAD;
-  const zen = (90 - altitude) * RAD;
-  // light direction in (east, north, up)
-  const lx = Math.sin(zen) * Math.sin(az);
-  const ly = Math.sin(zen) * Math.cos(az);
-  const lz = Math.cos(zen);
+  const gx = new Float64Array(nx * ny);
+  const gy = new Float64Array(nx * ny);
   const at = (c, r) => (c < 0 || r < 0 || c >= nx || r >= ny ? NaN : data[r * nx + c]);
   const diff = (lo, mid, hi, step) => {
     if (Number.isFinite(lo) && Number.isFinite(hi)) return (hi - lo) / (2 * step);
@@ -382,15 +381,42 @@ export function hillshade(grid, { azimuth = 315, altitude = 45, exaggeration = 1
   };
   for (let r = 0; r < ny; r++) {
     for (let c = 0; c < nx; c++) {
-      const z = at(c, r);
-      if (!Number.isFinite(z)) { out[r * nx + c] = NaN; continue; }
-      const dzdx = exaggeration * diff(at(c - 1, r), z, at(c + 1, r), dx); // east
-      const dzdy = exaggeration * diff(at(c, r + 1), z, at(c, r - 1), dy); // north (rows run south)
-      if (!Number.isFinite(dzdx) || !Number.isFinite(dzdy)) { out[r * nx + c] = NaN; continue; }
-      // surface normal (-dz/dx, -dz/dy, 1), normalised, dotted with the light
-      const v = (-dzdx * lx - dzdy * ly + lz) / Math.hypot(dzdx, dzdy, 1);
-      out[r * nx + c] = Math.max(0, Math.min(1, v));
+      const i = r * nx + c;
+      const z = data[i];
+      let ex = NaN;
+      let ey = NaN;
+      if (Number.isFinite(z)) {
+        ex = exaggeration * diff(at(c - 1, r), z, at(c + 1, r), dx); // east
+        ey = exaggeration * diff(at(c, r + 1), z, at(c, r - 1), dy); // north (rows run south)
+        if (!Number.isFinite(ex) || !Number.isFinite(ey)) ex = ey = NaN;
+      }
+      gx[i] = ex;
+      gy[i] = ey;
     }
+  }
+  return { gx, gy };
+}
+
+/**
+ * Hillshade, 0..1 per cell, from a grid whose dx, dy are metres. Sun at
+ * compass `azimuth` (315 = north-west) and `altitude` degrees; `exaggeration`
+ * multiplies relief. NaN wherever gradient() is NaN: the caller paints holes
+ * as holes, not as cliffs to sea level.
+ */
+export function hillshade(grid, { azimuth = 315, altitude = 45, exaggeration = 1 } = {}) {
+  const { gx, gy } = gradient(grid, { exaggeration });
+  const az = azimuth * RAD;
+  const zen = (90 - altitude) * RAD;
+  // light direction in (east, north, up)
+  const lx = Math.sin(zen) * Math.sin(az);
+  const ly = Math.sin(zen) * Math.cos(az);
+  const lz = Math.cos(zen);
+  const out = new Float32Array(gx.length);
+  for (let i = 0; i < gx.length; i++) {
+    if (!Number.isFinite(gx[i])) { out[i] = NaN; continue; }
+    // surface normal (-gx, -gy, 1), normalised, dotted with the light
+    const v = (-gx[i] * lx - gy[i] * ly + lz) / Math.hypot(gx[i], gy[i], 1);
+    out[i] = Math.max(0, Math.min(1, v));
   }
   return out;
 }

@@ -27,6 +27,10 @@ checks can import them instead of copy-pasting.
                          explicit nodata / edge / provenance rules,
                          hillshade, Int16 heightfields. Pure stdlib;
                          geo.mjs beside it is the JS half
+  - geo_layers         — slope, aspect, stitched contour lines,
+                         priority-flood depression fill, D8 / MFD flow
+                         accumulation over a geo Grid (JS twin:
+                         geo_layers.mjs)
 
 Usage
 -----
@@ -251,4 +255,5 @@ __all__ = [
     "palettes",
     "provenance",
     "geo",
+    "geo_layers",
 ]

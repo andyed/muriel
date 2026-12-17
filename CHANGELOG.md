@@ -18,20 +18,18 @@ version numbers follow [Semantic Versioning](https://semver.org/).
 
 ### Added
 
-- **`muriel rasterize` — SVG to PNG without Cairo.** The critique agent's
-  rasterize step called `cairosvg`, which on Windows installs and then fails
-  at import (no `libcairo-2.dll`). `muriel.rasterize` keeps cairosvg first
-  and falls back to ImageMagick 7 (`magick`), whose Windows build carries
-  librsvg and Cairo itself. Its librsvg reads only the first family of a
-  `font-family` stack and rounds weight 600 to Bold, so before the render
-  every stack is resolved against `magick -list font`. The CSS keywords muriel's
-  generators lead with (`ui-sans-serif`, `system-ui`, `ui-monospace`)
-  resolve to the faces a browser picks. On Windows, intermediate weights
-  become their named faces ("Segoe UI Semibold"), chosen by the CSS
-  weight-matching rule. Prints the backend, every substitution, leftover
-  font fallbacks, and a note when `<image>` elements are present, since
-  ImageMagick's librsvg drops them. The critique agent and the repo's
-  permission allowlist now point at it.
+- **`muriel.geo_layers` — slope, aspect, contours, depression fill, flow
+  accumulation** (`geo_layers.py` / `geo_layers.mjs`, zero dependencies).
+  Contours come back as stitched polylines in grid coordinates, flagged
+  open or closed, with saddles decided by the cell centre; snowmelt's
+  `contourSegments` returned loose segments. Lines end at nodata instead of
+  tracing a false 0 m shore. Fill and flow are ported from icemelt's drip
+  trail with 8-connected priority-flood, neighbour distances from the
+  grid's real dx and dy (the original assumed square cells), nodata as
+  outlets, and Float64 output so an `eps` slope survives at 4,000 m.
+  `gradient()` is now shared by `hillshade`, `slope` and `aspect`. The
+  Python suite runs the JS module on a 17 × 13 test terrain and compares
+  every layer.
 - **`muriel.geo` — frames and grids for maps and terrain** (`muriel/geo.py`
   and `muriel/geo.mjs`, zero dependencies, one contract held by
   `tests/fixtures/geo-parity.json`). Seeded from snowmelt's atlas and map
@@ -82,6 +80,20 @@ version numbers follow [Semantic Versioning](https://semver.org/).
   alone and came back "ship yes"; a discoverability finding was closed by
   adding text while the owner kept saying the jets were unclear; a sound
   sitting cleared 36 findings before the owner cut sound as "too pinbally".
+- **`muriel rasterize` — SVG to PNG without Cairo.** The critique agent's
+  rasterize step called `cairosvg`, which on Windows installs and then fails
+  at import (no `libcairo-2.dll`). `muriel.rasterize` keeps cairosvg first
+  and falls back to ImageMagick 7 (`magick`), whose Windows build carries
+  librsvg and Cairo itself. Its librsvg reads only the first family of a
+  `font-family` stack and rounds weight 600 to Bold, so before the render
+  every stack is resolved against `magick -list font`. The CSS keywords muriel's
+  generators lead with (`ui-sans-serif`, `system-ui`, `ui-monospace`)
+  resolve to the faces a browser picks. On Windows, intermediate weights
+  become their named faces ("Segoe UI Semibold"), chosen by the CSS
+  weight-matching rule. Prints the backend, every substitution, leftover
+  font fallbacks, and a note when `<image>` elements are present, since
+  ImageMagick's librsvg drops them. The critique agent and the repo's
+  permission allowlist now point at it.
 
 ### Changed
 
