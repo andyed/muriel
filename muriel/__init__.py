@@ -22,6 +22,11 @@ checks can import them instead of copy-pasting.
   - collection         — build and validate Wunderkammer collection
                          documents from a folder of images or a CSV
                          (module + CLI)
+  - geo                — map and terrain frames (WGS84 metres per
+                         degree, rotated local frames), grids with
+                         explicit nodata / edge / provenance rules,
+                         hillshade, Int16 heightfields. Pure stdlib;
+                         geo.mjs beside it is the JS half
 
 Usage
 -----
@@ -245,4 +250,5 @@ __all__ = [
     "motion",
     "palettes",
     "provenance",
+    "geo",
 ]

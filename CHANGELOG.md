@@ -18,6 +18,20 @@ version numbers follow [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **`muriel.geo` — frames and grids for maps and terrain** (`muriel/geo.py`
+  and `muriel/geo.mjs`, zero dependencies, one contract held by
+  `tests/fixtures/geo-parity.json`). Seeded from snowmelt's atlas and map
+  geometry after a survey of five games found metres-per-degree constants
+  of 110574, 110950, 111132, 111195 and 111320 in use, about 18 bilinear
+  samplers with three edge rules, and hillshades that read nodata as 0 m.
+  `metresPerDegree` defaults to WGS84 and matches pyproj Geod to 0.05 m.
+  A `Frame` (origin, compass heading, anchor, handedness) serializes to
+  JSON and reproduces mavericks' `toGame` and flint3d's reach frames
+  exactly. A `Grid` states its registration, nodata and provenance
+  (measured / inferred / generated), and `sample` takes its edge and
+  nodata rules as arguments. `hillshade` leaves holes as holes.
+  `encodeHeightfield` writes one Int16 form whose header carries scale,
+  offset and sentinel, and throws instead of clamping.
 - **`muriel import` reads prose-only DESIGN.md files.** Stitch's own
   `design-md` and `taste-design` skills still write DESIGN.md with no
   frontmatter, colours given as `**Name** (#hex) — role` bullets, and the
