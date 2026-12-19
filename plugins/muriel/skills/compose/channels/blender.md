@@ -4,7 +4,8 @@ read_when:
   - "Comparing a Blender model with reference images or setting a game asset triangle budget"
   - "Reviewing topology, skin weights, a rigged character pose or foot contact in motion"
   - "Checking a headless Blender bake, GLB export or Three.js handoff against the intended appearance"
-  - "Looking for the El Niño rider, surfboard and coastal landmark experiments"
+  - "Looking for the El Niño rider, surfboard and coastal landmark experiments or a synchronized 3D before and after viewer and cinematic flyby of Huntington Beach Pier"
+  - "Checking aerial footprint alignment or comparing triangles, draw calls and compressed bytes"
 channel: blender
 status: active
 requires:
@@ -30,7 +31,7 @@ the fix survives.
 
 Part of [muriel](../SKILL.md). Start with the
 [El Niño experiments](../examples/blender/README.md) for a rider bake,
-five surfboards and two shoreline landmarks.
+five surfboards, two shoreline landmarks and a Huntington Beach Pier flyby.
 
 ## When to use
 
@@ -51,6 +52,7 @@ coordinate frames, [interactive](interactive.md) for camera controls and
 | Blender | Inspect form and deformation | Match the reference camera, then check a second angle, flat shading and the posed wireframe. |
 | Project's headless build | Reproduce an export | Run a trusted driver in a fresh process and empty output directory. Record version, arguments, log, output size and hash. |
 | Three.js or the target engine | Check what ships | Load the delivered bytes with production materials, decoders, pose solver, lights, camera and terrain. |
+| [Static mesh review](../scripts/blender/review.mjs) | Inspect two revisions with one camera | Run the [Huntington example](../examples/blender/README.md#4-huntington-beach-pier) for an offline viewer, flight, aerial overlay and cost report. |
 | [Muriel redline](../references/redline-review.md) | Compare revisions offline | Pair matched PNGs, keep the finding ID stable and mark the visible region in capture pixels. |
 
 ## Patterns
@@ -122,6 +124,19 @@ the visible problem, change, observed result and remaining uncertainty.
 Separate measurements, visual judgment and evidence from people using the
 result. Retain the capture recipe with the files.
 
+For static meshes, start with the [review adapter](../examples/blender/README.md#4-huntington-beach-pier).
+
+1. **Match the cameras.** Orbit both models together. Switch between full views
+   without moving the camera. Check the same views in the host for occlusion.
+2. **Fly the approach.** Save a path of eyes, targets and vertical fields of
+   view. Scrub the turn, then render the same samples against the host clock.
+3. **Check placement.** Project the measured outline on a credited, north-up
+   image. Check independently marked points. Look for a consistent offset or a
+   drifting scale before moving individual parts.
+4. **Explain the cost.** Compare submitted triangles, draws and the same set of
+   deliverables in bytes. Open Costs to verify the mesh counts in WebGL. A
+   change in one of these numbers alone says little about frame time.
+
 ## Anti-patterns
 
 | Symptom | Next check |
@@ -134,8 +149,10 @@ result. Retain the capture recipe with the files.
 ## Reuse boundary
 
 Keep the project driver, models, reference images and captures with their
-owners. The example uses Python's standard library outside Blender. It ships
-no Blender add-on or third-party skill. Check the
+owners. The rider checker uses Python's standard library outside Blender.
+The optional static review uses the project's Three.js and esbuild. Video
+also needs a browser, Playwright and a separate FFmpeg executable. Muriel
+ships no add-on, third-party skill, media or codec. Check the
 [Blender licensing FAQ](https://www.blender.org/support/faq/) before
 distributing scripts that call Blender's Python API. Record asset permissions
 separately from tool licenses.

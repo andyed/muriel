@@ -1,8 +1,8 @@
 # El Niño — check the model, the pose and the scene
 
-Three reviews from *El Niño Surfer* (project snapshot `3aed120c`). Only the
-rider mesh was baked in Blender. The boards and coastal sets are procedural
-Three.js geometry. All three use the [Blender channel](../../channels/blender.md)
+Four reviews from *El Niño Surfer*. The first three use snapshot `3aed120c`.
+Only the rider mesh was baked in Blender. The boards and coastal sets use
+procedural Three.js geometry. Use the [Blender channel](../../channels/blender.md)
 to decide **which part of the pipeline needs a change**.
 
 | What looked wrong | Comparison that isolated it | Where the correction belonged |
@@ -10,6 +10,7 @@ to decide **which part of the pipeline needs a change**.
 | Rear sleeve disappeared into the vest | Same replay time, live pose and reconstructed pose | Arm solver and playback |
 | Toes extended past the narrowing tail | Overhead outline, then loaded deck with skinned feet | Stance and foot angle |
 | The museum looked right until placed on the coast | Isolated model, then the same landmark from the water | Neighbouring scenery |
+| The pier was hard to recognise from the water | Synchronized cameras, approach flight, aerial footprint and cost report | Deck profile, buildings and repeated supports |
 
 ## 1. Keep the rig, change the rider
 
@@ -91,6 +92,116 @@ gap between its widest point and the narrow drum. The smaller dome appeared
 to float. Check each foundation at its local terrain height. Move the camera
 to expose depth flicker between overlapping shells. A single tessellated
 surface with shared seams removed that source of flicker.
+
+## 4. Huntington Beach Pier
+
+Can you recognise Tower Zero from the surf and follow the widening deck to
+the restaurant? Does the restaurant still sit in the right place? Keep the
+camera, world transform and reference crop fixed while inspecting the edit.
+
+### Try the tools without the game
+
+Run these commands from this directory with Node 22.12+. Substitute a scratch
+location outside the checkout for `/path/to`. The [test jetty](jetty.mjs)
+is original geometry. It compares six
+individual posts with ten instanced posts. The deck stays fixed. Expect
+84 → 132 triangles and 7 → 2 draws.
+
+```sh
+npm install --prefix /path/to/review-deps --no-save --no-package-lock --ignore-scripts three@0.187.0 esbuild@0.28.2
+node ../../scripts/blender/review.mjs ./jetty.mjs --root /path/to/review-deps --out /path/to/jetty-check
+```
+
+Open `review.html` locally with WebGL 2.
+It includes both models and runs offline. Drag or use the arrow keys on the
+canvas to rotate. Choose **Both**, **Before** or **After** to keep the same
+camera. Use **Reset view** to restore the selected preset. Scrub or play the
+flight. Escape pauses it. **Costs** compares the inputs and checks submitted
+triangles and draws against WebGL with frustum culling off and the floor hidden.
+`report.json` keeps the recipe, byte hashes, counts and deltas.
+
+For a movie, install Playwright in the project, prepare Chromium or pass
+`--browser chrome` for installed Chrome, and have FFmpeg with libx264 on PATH
+or specify `--ffmpeg /path/to/ffmpeg`. Add `--video studio` to render the
+revised model against the studio floor. Choose a new output directory each run.
+To exercise the result in a local Muriel checkout, run
+`node tests/blender-browser.mjs /path/to/jetty-check /path/to/project-with-playwright chrome`
+from the repository root. Omit `chrome` for Playwright's Chromium.
+
+### Reproduce Huntington locally
+
+Use a trusted, prepared El Niño checkout with its Node dependencies and Git
+history. The [Huntington adapter](huntington.mjs) reads the earlier builder
+from `git show 4f4d3585:src/sets/huntington.js` and runs it with the current
+dependencies. The other side uses the working files at the supplied root.
+The example was measured at `5d1a5cac`. It never switches the project's branch.
+
+```sh
+node ../../scripts/blender/review.mjs ./huntington.mjs --root /path/to/mavericks --out /path/to/new-review
+```
+
+For the full review, prepare the optional inputs below. Run `npm run build -- --base ./`
+in the game checkout after the latest change for a fresh host preview.
+
+```sh
+node ../../scripts/blender/review.mjs ./huntington.mjs --root /path/to/mavericks --out /path/to/full-review --aerial /path/to/pier.jpg --frames /path/to/captures --video host --browser chrome
+```
+
+| Review | What to look for |
+|---|---|
+| 3D orbit and optional Captures | Switch among the restaurant, Tower Zero, southside, promenade, under-deck and terrace views. Check the rail silhouette against water and the shadows under the roof. `--frames` reads pairs such as `before-high.jpg` and `after-high.jpg` for each ID in `high rail peak walk span terrace`. PNG works too. Match camera, time and exposure yourself. The tool checks dimensions and records hashes. |
+| Flyby | Scrub the nine-key approach in 3D. `--video host` renders `flyby.mp4` through a local Vite preview with the game's ocean and lighting. Seed 7, four warm-up steps, one simulation step per frame, 660 frames over 22 seconds at 30 fps, 1600 × 900. Check railing flicker and the turn around the restaurant. |
+| Footprint | Toggle the deck outline. Circles mark centres derived from the widened parts of the mesh. Crosses are independent hand readings. The four gaps measured 6.41, 9.42, 3.85 and 1.44 px from shore outwards, or 6.06 px RMS. The tower bay has the largest offset. These are approximate checks on this crop. |
+| Costs | The extra buildings and supports increase submitted triangles. Instancing and batching reduce draws. Inspect the actual scene on the target device before making a performance claim. |
+
+The optional local aerial is a north-up [USGS NAIPPlus export](https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-118.00665,33.6528,-118.00195,33.6572&bboxSR=4326&imageSR=4326&size=1200,1340&format=jpg&f=image).
+The 1200 × 1340 raster keeps the requested centre and expands the latitude
+span to fit its aspect ratio. The adapter pins its SHA-256 and projects the
+actual deck edge into that returned extent. If the service changes, verify
+the bounds, orientation and pixel landmarks before updating the hash and
+calibration. Without `--aerial` the report compares against the recorded
+points and the image tab stays hidden. No imagery is fetched by the tool.
+
+| Full pier | Before | After | Change |
+|---|---:|---:|---:|
+| Submitted triangles | 11,700 | 30,792 | +19,092 |
+| Draws per colour pass | 23 | 8 | −15 |
+| Builder and facade source bytes | 7,687 | 29,850 | +22,163 |
+| Gzip bytes | 2,672 | 9,230 | +6,558 |
+
+The old builder stood alone. The current builder uses a separate facade
+file (3,578 gzip bytes). The tool compresses each named input separately
+at level 9. Line endings can affect these numbers. Measure bundled transfer
+size, textures and frame time separately.
+
+### Bring a different model
+
+Copy the jetty adapter to your project. Only run adapters and dependencies
+you trust. The runner calls its default export with `{ root, THREE, esbuild }`.
+Return a `title` and the following fields. Use the same world units and Y-up
+frame for every pose and mesh.
+
+- `before` and `after` each supply a `label`, a `model` (static Three.js mesh
+  or group) and `files` mapping display names to byte buffers. Use untextured
+  built-in materials. For a Blender model, load each export in the adapter
+  and pass its static meshes. Use host captures for skinning, effects and
+  custom materials. Keep the project-specific loader with the project.
+- `views` holds named presets with safe lowercase IDs, `eye`, `target` and
+  vertical `fov` in degrees. `flight` gives `keys` with the same pose fields,
+  `seconds`, `fps` and even `width` and `height`. Both movie modes use those
+  samples. Optional `studio` sets the floor, fog, light and clipping distances.
+- Optional `map` supplies `credit`, north-up `extent` [west, south, east, north],
+  `size` [width, height], an `outline` and `checks`. Each check gives a `name`,
+  a `model` point in the extent's coordinate system and an `observed` pixel
+  pair from the upper left. Set `expectedHash` to bind a calibrated image.
+- Optional `host(page, flight)` returns `frame(pose, index)` yielding a PNG
+  data URL at the requested size and `close()` for cleanup. Fix simulation time
+  yourself. The renderer receives each sample once in order.
+
+**Reuse.** Muriel's scripts and adapters are MIT. The review bundles the
+project's Three.js and its license into the local HTML. The game, imagery,
+captures, browser and encoder stay outside Muriel. Treat HTML, reports and
+videos as project material. Check input permissions before sharing them.
 
 ## Reproduce the runtime checks
 

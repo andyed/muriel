@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>3D review</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#101719;--paper:#fff7e6;--accent:#81ebe4;--light:#cbdbd8;--line:#647779}
+body{background:var(--ink);color:var(--paper);font:500 16px/1.45 system-ui,sans-serif;margin:0 auto;padding:18px clamp(14px,3vw,56px);max-width:1980px}
+header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.row{justify-content:flex-start;gap:6px}
+h1{font-size:clamp(23px,2.4vw,36px);font-weight:640;letter-spacing:-.035em;margin:0}
+h2{font-size:23px;margin:0 0 14px}
+b{color:var(--accent)}
+nav{border-top:1px solid var(--line);margin:16px 0 12px;padding-top:12px}
+button,select{font:inherit;min-height:44px;min-width:44px;background:var(--ink);color:var(--paper);padding:6px 13px;border:1px solid var(--line);border-radius:5px;cursor:pointer;max-width:100%}
+button:hover,select:hover{border-color:var(--accent)}
+button[aria-pressed=true]{background:#153638;border-color:var(--accent);color:var(--accent);box-shadow:inset 0 -3px var(--accent);font-weight:650}
+:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+[hidden]{display:none!important}
+#stage{position:relative;height:clamp(365px,calc(100dvh - 242px),62vw);background:#24383e}
+#orbit{width:100%;height:100%;display:block;cursor:grab;background:linear-gradient(#6595b4,#d6ecee)}
+#orbit:active{cursor:grabbing}
+#shots{display:flex;width:100%;height:100%;align-items:center;justify-content:center}
+#shots img{min-width:0;min-height:0;flex:1;width:100%;height:100%;object-fit:contain}
+#stage span{position:absolute;top:10px;left:10px;padding:5px 11px;background:var(--ink);color:var(--paper);border-radius:3px;pointer-events:none;font-weight:650}
+#stage #right{color:var(--accent)}
+#stage.pair #right{left:calc(50% + 10px)}
+#stage.pair:after{content:"";position:absolute;pointer-events:none;left:50%;top:0;bottom:0;width:2px;background:var(--ink)}
+#stage.pair.stack #right{left:10px;top:calc(50% + 10px)}
+#stage.pair.stack:after{top:50%;left:0;right:0;height:2px;width:auto}
+#stage.stack #shots{flex-direction:column}
+footer{margin:12px 0;color:var(--light)}
+#playback{flex:1;min-width:min(380px,100%);font-variant-numeric:tabular-nums}
+input{font:inherit;min-height:44px;min-width:50px;flex:1;accent-color:var(--accent);cursor:pointer}
+#map{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+#plan{width:min(100%,65vh);height:auto}
+#legend{flex:1;min-width:min(355px,100%)}
+#cost,#map{border-top:1px solid var(--line);padding:22px 0}
+section{overflow-x:auto}
+table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;margin-bottom:10px}
+td,th{text-align:right;padding:13px 8px;border-bottom:1px solid #526464}
+th:first-child,td:first-child{text-align:left}
+tr>*:last-child{color:var(--accent)}
+p{max-width:75ch;color:var(--light)}
+code{word-break:break-all;font-size:16px}
+#problem{color:var(--paper);padding:8px;border-left:3px solid var(--accent)}
+@media(max-width:720px){body{padding:12px}button,select{padding:6px 9px}nav{gap:8px;margin-top:10px}#stage{height:clamp(265px,73vw,410px)}#stage.pair.stack{height:clamp(410px,115vw,650px)}#stage span{top:4px;padding:1px 6px}td,th{padding:10px 4px}}
+</style>
+<header>
+<h1 id="title"></h1>
+<div class="row" id="modes" role="group" aria-label="Review mode">
+<button id="model">3D orbit</button><button id="capture" hidden>Captures</button>
+<button id="aerial" hidden>Footprint</button><button id="metrics">Costs</button>
+</div>
+</header>
+<nav id="tools" aria-label="Camera and revision">
+<div class="row"><select id="view" aria-label="View"></select>
+<div id="move" class="row"><button id="closer" aria-label="Zoom in">+</button><button id="farther" aria-label="Zoom out">−</button>
+<button id="reset">Reset view</button></div></div>
+<div id="revisions" class="row" role="group" aria-label="Revision">
+<button id="before">Before</button><button id="both">Both</button><button id="after">After</button>
+</div>
+</nav>
+<p id="problem" role="alert" hidden></p>
+<main id="stage">
+<canvas id="orbit" aria-label="Shared 3D camera, arrow keys rotate" tabindex="0"></canvas>
+<div id="shots" hidden><img alt="Before"><img alt="After"></div>
+<span id="left">Before</span><span id="right">After</span>
+</main>
+<footer id="status">
+<div id="playback" class="row"><button id="play">Play flyby</button>
+<input id="frame" type="range" min="0" value="0" aria-label="Flyby frame"><output id="time"></output></div>
+<div id="caption"></div>
+</footer>
+<section id="map" hidden>
+<canvas id="plan" aria-label="Aerial with projected footprint and control points"></canvas>
+<div id="legend"><h2>Footprint alignment</h2>
+<button id="toggle" aria-pressed="true">Model outline</button>
+<p id="credit"></p><p><b>Circles</b> mark the model. Crosses mark reference points.</p>
+<div style="overflow:auto"><table id="errors"></table></div><p id="rms"></p></div>
+</section>
+<section id="cost" hidden>
+<h2>Full model</h2>
+<table id="totals"></table>
+<p id="scope"></p><p id="audit"></p>
+<div id="files"></div>
+</section>
+<script type="application/json" id="payload">/* DATA */</script>
+<script>/* BUNDLE */</script>
+<!-- /* THREE LICENSE */ -->
+</html>

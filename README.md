@@ -48,7 +48,7 @@ A channel is one output medium. Each has a markdown file of recipes, tools, and 
 | [Web](plugins/muriel/skills/compose/channels/web.md) | Blog posts, magazine layouts, HTML to PNG or PDF (marginalia, pandoc, Playwright or WeasyPrint) |
 | [Interactive](plugins/muriel/skills/compose/channels/interactive.md) | Live demos with parameter controls (WebGL, Canvas, D3, PixiJS) |
 | [Polish](plugins/muriel/skills/compose/channels/polish.md) | UI detail: radii, press states, hit areas, icon motion (CSS, TSX, HTML) |
-| [Blender](plugins/muriel/skills/compose/channels/blender.md) | Review silhouettes, rigged poses and Three.js delivery with [El Niño examples](plugins/muriel/skills/compose/examples/blender/README.md) |
+| [Blender](plugins/muriel/skills/compose/channels/blender.md) | Review poses and delivery with [El Niño examples](plugins/muriel/skills/compose/examples/blender/README.md). Compare 3D revisions, fly over [Huntington Pier](plugins/muriel/skills/compose/examples/blender/README.md#4-huntington-beach-pier) and check its footprint and render costs. |
 | [Spatial](plugins/muriel/skills/compose/channels/spatial.md) | Perspective grids, layered typography, ridge plots (`muriel.spatial`, Three.js) |
 | [Video](plugins/muriel/skills/compose/channels/video.md) | Product demos, GIFs, HTML to MP4 (ffmpeg, hyperframes) |
 | [Terminal](plugins/muriel/skills/compose/channels/terminal.md) | Sparklines, bar charts, tables in Unicode (`muriel.chart`) |

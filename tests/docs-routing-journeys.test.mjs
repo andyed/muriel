@@ -42,6 +42,8 @@ const journeys = [
   ['Blender rig skin weights', `${canonical}channels/blender.md`],
   ['GLB export Three.js handoff', `${canonical}channels/blender.md`],
   ['El Niño surfboard foot contact', `${canonical}channels/blender.md`],
+  ['Huntington pier flyby', `${canonical}channels/blender.md`],
+  ['aerial footprint alignment', `${canonical}channels/blender.md`],
   ['terrain contours DEM', `${canonical}channels/maps.md`],
   ['bathymetry hillshade heightfield', `${canonical}channels/maps.md`],
   ['Wunderkammer collections', `${canonical}references/collections.md`],

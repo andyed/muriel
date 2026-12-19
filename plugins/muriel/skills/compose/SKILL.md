@@ -274,7 +274,7 @@ Read the channel that matches the primary output:
 | scientific figure or paper-ready graphic | [`channels/science.md`](channels/science.md) |
 | export dimensions, social cards, or style guide | [`channels/dimensions.md`](channels/dimensions.md) |
 | quantitative chart | [`channels/charts.md`](channels/charts.md) |
-| Blender or procedural 3D asset, silhouette, rig deformation, contact or export fidelity | [`channels/blender.md`](channels/blender.md) |
+| Blender or procedural 3D asset, silhouette, rig deformation, contact, export fidelity, 3D comparison, pier flyby or aerial footprint | [`channels/blender.md`](channels/blender.md) |
 | spatial or dimensional composition | [`channels/spatial.md`](channels/spatial.md) |
 | repo front page or markdown rendered by GitHub | [`channels/readme.md`](channels/readme.md) |
 | plain text people read: store listing, release notes, UI strings, explainer, a report to a person | [`channels/prose.md`](channels/prose.md) |
