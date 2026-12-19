@@ -569,6 +569,56 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#4-huntington-beach-pier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Huntington Beach Pier
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Huntington Beach Pier">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#try-the-tools-without-the-game" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Try the tools without the game
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reproduce-huntington-locally" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reproduce Huntington locally
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bring-a-different-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bring a different model
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#reproduce-the-runtime-checks" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2270,9 +2320,9 @@
 
 
 <h1 id="el-nino-check-the-model-the-pose-and-the-scene">El Niño — check the model, the pose and the scene<a class="headerlink" href="#el-nino-check-the-model-the-pose-and-the-scene" title="Permanent link">&para;</a></h1>
-<p>Three reviews from <em>El Niño Surfer</em> (project snapshot <code>3aed120c</code>). Only the
-rider mesh was baked in Blender. The boards and coastal sets are procedural
-Three.js geometry. All three use the <a href="../../channels/blender/">Blender channel</a>
+<p>Four reviews from <em>El Niño Surfer</em>. The first three use snapshot <code>3aed120c</code>.
+Only the rider mesh was baked in Blender. The boards and coastal sets use
+procedural Three.js geometry. Use the <a href="../../channels/blender/">Blender channel</a>
 to decide <strong>which part of the pipeline needs a change</strong>.</p>
 <table>
 <thead>
@@ -2297,6 +2347,11 @@ to decide <strong>which part of the pipeline needs a change</strong>.</p>
 <td>The museum looked right until placed on the coast</td>
 <td>Isolated model, then the same landmark from the water</td>
 <td>Neighbouring scenery</td>
+</tr>
+<tr>
+<td>The pier was hard to recognise from the water</td>
+<td>Synchronized cameras, approach flight, aerial footprint and cost report</td>
+<td>Deck profile, buildings and repeated supports</td>
 </tr>
 </tbody>
 </table>
@@ -2386,13 +2441,152 @@ gap between its widest point and the narrow drum. The smaller dome appeared
 to float. Check each foundation at its local terrain height. Move the camera
 to expose depth flicker between overlapping shells. A single tessellated
 surface with shared seams removed that source of flicker.</p>
+<h2 id="4-huntington-beach-pier">4. Huntington Beach Pier<a class="headerlink" href="#4-huntington-beach-pier" title="Permanent link">&para;</a></h2>
+<p>Can you recognise Tower Zero from the surf and follow the widening deck to
+the restaurant? Does the restaurant still sit in the right place? Keep the
+camera, world transform and reference crop fixed while inspecting the edit.</p>
+<h3 id="try-the-tools-without-the-game">Try the tools without the game<a class="headerlink" href="#try-the-tools-without-the-game" title="Permanent link">&para;</a></h3>
+<p>Run these commands from this directory with Node 22.12+. Substitute a scratch
+location outside the checkout for <code>/path/to</code>. The <a href="jetty.mjs">test jetty</a>
+is original geometry. It compares six
+individual posts with ten instanced posts. The deck stays fixed. Expect
+84 → 132 triangles and 7 → 2 draws.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>npm<span class="w"> </span>install<span class="w"> </span>--prefix<span class="w"> </span>/path/to/review-deps<span class="w"> </span>--no-save<span class="w"> </span>--no-package-lock<span class="w"> </span>--ignore-scripts<span class="w"> </span>three@0.187.0<span class="w"> </span>esbuild@0.28.2
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>node<span class="w"> </span>../../scripts/blender/review.mjs<span class="w"> </span>./jetty.mjs<span class="w"> </span>--root<span class="w"> </span>/path/to/review-deps<span class="w"> </span>--out<span class="w"> </span>/path/to/jetty-check
+</code></pre></div>
+<p>Open <code>review.html</code> locally with WebGL 2.
+It includes both models and runs offline. Drag or use the arrow keys on the
+canvas to rotate. Choose <strong>Both</strong>, <strong>Before</strong> or <strong>After</strong> to keep the same
+camera. Use <strong>Reset view</strong> to restore the selected preset. Scrub or play the
+flight. Escape pauses it. <strong>Costs</strong> compares the inputs and checks submitted
+triangles and draws against WebGL with frustum culling off and the floor hidden.
+<code>report.json</code> keeps the recipe, byte hashes, counts and deltas.</p>
+<p>For a movie, install Playwright in the project, prepare Chromium or pass
+<code>--browser chrome</code> for installed Chrome, and have FFmpeg with libx264 on PATH
+or specify <code>--ffmpeg /path/to/ffmpeg</code>. Add <code>--video studio</code> to render the
+revised model against the studio floor. Choose a new output directory each run.
+To exercise the result in a local Muriel checkout, run
+<code>node tests/blender-browser.mjs /path/to/jetty-check /path/to/project-with-playwright chrome</code>
+from the repository root. Omit <code>chrome</code> for Playwright's Chromium.</p>
+<h3 id="reproduce-huntington-locally">Reproduce Huntington locally<a class="headerlink" href="#reproduce-huntington-locally" title="Permanent link">&para;</a></h3>
+<p>Use a trusted, prepared El Niño checkout with its Node dependencies and Git
+history. The <a href="huntington.mjs">Huntington adapter</a> reads the earlier builder
+from <code>git show 4f4d3585:src/sets/huntington.js</code> and runs it with the current
+dependencies. The other side uses the working files at the supplied root.
+The example was measured at <code>5d1a5cac</code>. It never switches the project's branch.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>node<span class="w"> </span>../../scripts/blender/review.mjs<span class="w"> </span>./huntington.mjs<span class="w"> </span>--root<span class="w"> </span>/path/to/mavericks<span class="w"> </span>--out<span class="w"> </span>/path/to/new-review
+</code></pre></div>
+<p>For the full review, prepare the optional inputs below. Run <code>npm run build -- --base ./</code>
+in the game checkout after the latest change for a fresh host preview.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>node<span class="w"> </span>../../scripts/blender/review.mjs<span class="w"> </span>./huntington.mjs<span class="w"> </span>--root<span class="w"> </span>/path/to/mavericks<span class="w"> </span>--out<span class="w"> </span>/path/to/full-review<span class="w"> </span>--aerial<span class="w"> </span>/path/to/pier.jpg<span class="w"> </span>--frames<span class="w"> </span>/path/to/captures<span class="w"> </span>--video<span class="w"> </span>host<span class="w"> </span>--browser<span class="w"> </span>chrome
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Review</th>
+<th>What to look for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3D orbit and optional Captures</td>
+<td>Switch among the restaurant, Tower Zero, southside, promenade, under-deck and terrace views. Check the rail silhouette against water and the shadows under the roof. <code>--frames</code> reads pairs such as <code>before-high.jpg</code> and <code>after-high.jpg</code> for each ID in <code>high rail peak walk span terrace</code>. PNG works too. Match camera, time and exposure yourself. The tool checks dimensions and records hashes.</td>
+</tr>
+<tr>
+<td>Flyby</td>
+<td>Scrub the nine-key approach in 3D. <code>--video host</code> renders <code>flyby.mp4</code> through a local Vite preview with the game's ocean and lighting. Seed 7, four warm-up steps, one simulation step per frame, 660 frames over 22 seconds at 30 fps, 1600 × 900. Check railing flicker and the turn around the restaurant.</td>
+</tr>
+<tr>
+<td>Footprint</td>
+<td>Toggle the deck outline. Circles mark centres derived from the widened parts of the mesh. Crosses are independent hand readings. The four gaps measured 6.41, 9.42, 3.85 and 1.44 px from shore outwards, or 6.06 px RMS. The tower bay has the largest offset. These are approximate checks on this crop.</td>
+</tr>
+<tr>
+<td>Costs</td>
+<td>The extra buildings and supports increase submitted triangles. Instancing and batching reduce draws. Inspect the actual scene on the target device before making a performance claim.</td>
+</tr>
+</tbody>
+</table>
+<p>The optional local aerial is a north-up <a href="https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-118.00665,33.6528,-118.00195,33.6572&amp;bboxSR=4326&amp;imageSR=4326&amp;size=1200,1340&amp;format=jpg&amp;f=image">USGS NAIPPlus export</a>.
+The 1200 × 1340 raster keeps the requested centre and expands the latitude
+span to fit its aspect ratio. The adapter pins its SHA-256 and projects the
+actual deck edge into that returned extent. If the service changes, verify
+the bounds, orientation and pixel landmarks before updating the hash and
+calibration. Without <code>--aerial</code> the report compares against the recorded
+points and the image tab stays hidden. No imagery is fetched by the tool.</p>
+<table>
+<thead>
+<tr>
+<th>Full pier</th>
+<th style="text-align: right;">Before</th>
+<th style="text-align: right;">After</th>
+<th style="text-align: right;">Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Submitted triangles</td>
+<td style="text-align: right;">11,700</td>
+<td style="text-align: right;">30,792</td>
+<td style="text-align: right;">+19,092</td>
+</tr>
+<tr>
+<td>Draws per colour pass</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">−15</td>
+</tr>
+<tr>
+<td>Builder and facade source bytes</td>
+<td style="text-align: right;">7,687</td>
+<td style="text-align: right;">29,850</td>
+<td style="text-align: right;">+22,163</td>
+</tr>
+<tr>
+<td>Gzip bytes</td>
+<td style="text-align: right;">2,672</td>
+<td style="text-align: right;">9,230</td>
+<td style="text-align: right;">+6,558</td>
+</tr>
+</tbody>
+</table>
+<p>The old builder stood alone. The current builder uses a separate facade
+file (3,578 gzip bytes). The tool compresses each named input separately
+at level 9. Line endings can affect these numbers. Measure bundled transfer
+size, textures and frame time separately.</p>
+<h3 id="bring-a-different-model">Bring a different model<a class="headerlink" href="#bring-a-different-model" title="Permanent link">&para;</a></h3>
+<p>Copy the jetty adapter to your project. Only run adapters and dependencies
+you trust. The runner calls its default export with <code>{ root, THREE, esbuild }</code>.
+Return a <code>title</code> and the following fields. Use the same world units and Y-up
+frame for every pose and mesh.</p>
+<ul>
+<li><code>before</code> and <code>after</code> each supply a <code>label</code>, a <code>model</code> (static Three.js mesh
+  or group) and <code>files</code> mapping display names to byte buffers. Use untextured
+  built-in materials. For a Blender model, load each export in the adapter
+  and pass its static meshes. Use host captures for skinning, effects and
+  custom materials. Keep the project-specific loader with the project.</li>
+<li><code>views</code> holds named presets with safe lowercase IDs, <code>eye</code>, <code>target</code> and
+  vertical <code>fov</code> in degrees. <code>flight</code> gives <code>keys</code> with the same pose fields,
+  <code>seconds</code>, <code>fps</code> and even <code>width</code> and <code>height</code>. Both movie modes use those
+  samples. Optional <code>studio</code> sets the floor, fog, light and clipping distances.</li>
+<li>Optional <code>map</code> supplies <code>credit</code>, north-up <code>extent</code> [west, south, east, north],
+  <code>size</code> [width, height], an <code>outline</code> and <code>checks</code>. Each check gives a <code>name</code>,
+  a <code>model</code> point in the extent's coordinate system and an <code>observed</code> pixel
+  pair from the upper left. Set <code>expectedHash</code> to bind a calibrated image.</li>
+<li>Optional <code>host(page, flight)</code> returns <code>frame(pose, index)</code> yielding a PNG
+  data URL at the requested size and <code>close()</code> for cleanup. Fix simulation time
+  yourself. The renderer receives each sample once in order.</li>
+</ul>
+<p><strong>Reuse.</strong> Muriel's scripts and adapters are MIT. The review bundles the
+project's Three.js and its license into the local HTML. The game, imagery,
+captures, browser and encoder stay outside Muriel. Treat HTML, reports and
+videos as project material. Check input permissions before sharing them.</p>
 <h2 id="reproduce-the-runtime-checks">Reproduce the runtime checks<a class="headerlink" href="#reproduce-the-runtime-checks" title="Permanent link">&para;</a></h2>
 <p>From a prepared El Niño checkout, run the relevant group with Node. These
 checks cover specific geometry and motion invariants. Also review the pixels
 from the target camera.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>node<span class="w"> </span>--test<span class="w"> </span>tests/rider-body.test.js<span class="w"> </span>tests/towRope.test.js
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>node<span class="w"> </span>--test<span class="w"> </span>tests/surfboards.test.js<span class="w"> </span>tests/longboard-shape.test.js<span class="w"> </span>tests/longboard-crossstep.test.js
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>node<span class="w"> </span>--test<span class="w"> </span>tests/steamer-lane-set.test.js<span class="w"> </span>tests/steamer-lane-shore.test.js<span class="w"> </span>tests/terrain.test.js
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>node<span class="w"> </span>--test<span class="w"> </span>tests/rider-body.test.js<span class="w"> </span>tests/towRope.test.js
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>node<span class="w"> </span>--test<span class="w"> </span>tests/surfboards.test.js<span class="w"> </span>tests/longboard-shape.test.js<span class="w"> </span>tests/longboard-crossstep.test.js
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>node<span class="w"> </span>--test<span class="w"> </span>tests/steamer-lane-set.test.js<span class="w"> </span>tests/steamer-lane-shore.test.js<span class="w"> </span>tests/terrain.test.js
 </code></pre></div>
 <p>For an offline review, use the <a href="../../references/redline-review/">redline manifest</a>.
 Give both Peʻahi captures the same finding ID, such as <code>rear-sleeve</code>. Record

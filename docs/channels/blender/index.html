@@ -2345,7 +2345,7 @@ handoff. A close-up helps explain a failure. The target view decides whether
 the fix survives.</p>
 <p>Part of <a href="../../SKILL/">muriel</a>. Start with the
 <a href="../../examples/blender/">El Niño experiments</a> for a rider bake,
-five surfboards and two shoreline landmarks.</p>
+five surfboards, two shoreline landmarks and a Huntington Beach Pier flyby.</p>
 <h2 id="when-to-use">When to use<a class="headerlink" href="#when-to-use" title="Permanent link">&para;</a></h2>
 <p>Use this channel for a visible choice about shape, surface, deformation,
 placement or fidelity after export. It also applies when the asset is built
@@ -2379,6 +2379,11 @@ coordinate frames, <a href="../interactive/">interactive</a> for camera controls
 <td>Three.js or the target engine</td>
 <td>Check what ships</td>
 <td>Load the delivered bytes with production materials, decoders, pose solver, lights, camera and terrain.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/andyed/muriel/blob/main/plugins/muriel/skills/compose/scripts/blender/review.mjs">Static mesh review</a></td>
+<td>Inspect two revisions with one camera</td>
+<td>Run the <a href="../../examples/blender/#4-huntington-beach-pier">Huntington example</a> for an offline viewer, flight, aerial overlay and cost report.</td>
 </tr>
 <tr>
 <td><a href="../../references/redline-review/">Muriel redline</a></td>
@@ -2444,6 +2449,19 @@ motion, include neighbouring frames or a short loop. In the handoff, name
 the visible problem, change, observed result and remaining uncertainty.
 Separate measurements, visual judgment and evidence from people using the
 result. Retain the capture recipe with the files.</p>
+<p>For static meshes, start with the <a href="../../examples/blender/#4-huntington-beach-pier">review adapter</a>.</p>
+<ol>
+<li><strong>Match the cameras.</strong> Orbit both models together. Switch between full views
+   without moving the camera. Check the same views in the host for occlusion.</li>
+<li><strong>Fly the approach.</strong> Save a path of eyes, targets and vertical fields of
+   view. Scrub the turn, then render the same samples against the host clock.</li>
+<li><strong>Check placement.</strong> Project the measured outline on a credited, north-up
+   image. Check independently marked points. Look for a consistent offset or a
+   drifting scale before moving individual parts.</li>
+<li><strong>Explain the cost.</strong> Compare submitted triangles, draws and the same set of
+   deliverables in bytes. Open Costs to verify the mesh counts in WebGL. A
+   change in one of these numbers alone says little about frame time.</li>
+</ol>
 <h2 id="anti-patterns">Anti-patterns<a class="headerlink" href="#anti-patterns" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2473,8 +2491,10 @@ result. Retain the capture recipe with the files.</p>
 </table>
 <h2 id="reuse-boundary">Reuse boundary<a class="headerlink" href="#reuse-boundary" title="Permanent link">&para;</a></h2>
 <p>Keep the project driver, models, reference images and captures with their
-owners. The example uses Python's standard library outside Blender. It ships
-no Blender add-on or third-party skill. Check the
+owners. The rider checker uses Python's standard library outside Blender.
+The optional static review uses the project's Three.js and esbuild. Video
+also needs a browser, Playwright and a separate FFmpeg executable. Muriel
+ships no add-on, third-party skill, media or codec. Check the
 <a href="https://www.blender.org/support/faq/">Blender licensing FAQ</a> before
 distributing scripts that call Blender's Python API. Record asset permissions
 separately from tool licenses.</p>
