@@ -128,6 +128,33 @@ To exercise the result in a local Muriel checkout, run
 `node tests/blender-browser.mjs /path/to/jetty-check /path/to/project-with-playwright chrome`
 from the repository root. Omit `chrome` for Playwright's Chromium.
 
+### Plant the shore with WeedsJS
+
+[WeedsJS](https://github.com/maxliebscher/WeedsJS) by Max Liebscher (MIT)
+grows 174 seeded plants for Three.js. Its `weedsjs/geometry` entry needs no
+renderer, so its plants pass the static review as ordinary meshes with
+vertex colours. The [planted-shore adapter](jetty-shore.mjs) keeps the
+instanced jetty fixed and adds a sand bank with reeds, rush, sedge and
+yellow iris, and cattails in the shallows. Each species is one instanced
+mesh at the `mid` level of detail, placed from seed 2885.
+
+```sh
+npm install --prefix /path/to/review-deps --no-save --no-package-lock --ignore-scripts three@0.187.0 esbuild@0.28.2 github:maxliebscher/WeedsJS#61e8996336a2bcd4471cc1c79b4be88d381d1bb6
+node ../../scripts/blender/review.mjs ./jetty-shore.mjs --root /path/to/review-deps --out /path/to/shore-check
+```
+
+Expect 132 → 23,054 triangles and 2 → 8 draws: one draw for the bank and
+one per species. Check the **Low** and **From land** views for plants
+standing in the piles or floating off the bank. The review shows the plants
+in their neutral pose under a standard material. WeedsJS's own field adds
+wind, contact and a thin-leaf shader; judge those in the host.
+
+WeedsJS pairs with [AllWeatherJS](https://github.com/maxliebscher/AllWeatherJS)
+(MIT), the same author's procedural sky, rain, snow and lightning. Its
+weather is shader-driven and needs a live renderer, so the static review
+cannot carry it. Show it through a host capture (`--frames`, or `--video host`
+with a page that renders the scene).
+
 ### Reproduce Huntington locally
 
 Use a trusted, prepared El Niño checkout with its Node dependencies and Git
