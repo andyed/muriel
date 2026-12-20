@@ -603,6 +603,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#put-the-shore-under-an-allweatherjs-sky-as-stills-and-video" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Put the shore under an AllWeatherJS sky, as stills and video
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#reproduce-huntington-locally" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2483,34 +2494,79 @@ from the repository root. Omit <code>chrome</code> for Playwright's Chromium.</p
 <p><a href="https://github.com/maxliebscher/WeedsJS">WeedsJS</a> by Max Liebscher (MIT)
 grows 174 seeded plants for Three.js. Its <code>weedsjs/geometry</code> entry needs no
 renderer, so its plants pass the static review as ordinary meshes with
-vertex colours. The <a href="jetty-shore.mjs">planted-shore adapter</a> keeps the
-instanced jetty fixed and adds a sand bank with reeds, rush, sedge and
-yellow iris, and cattails in the shallows. Each species is one instanced
-mesh at the <code>mid</code> level of detail, placed from seed 2885.</p>
+vertex colours. The <a href="jetty-shore.mjs">planted-shore adapter</a> stands the
+instanced jetty on a sloped beach: one 80 × 70 m heightfield that runs from a
+shallow seabed up a wet band to dry sand, a berm and low dunes, with a
+wandering shoreline where the slope crosses the water plane. Both revisions
+share the beach. The revision adds reeds, rush, sedge and yellow iris on the
+sand and cattails in the shallows, each species one instanced mesh at the
+<code>mid</code> level of detail, placed from seed 2885 and set on the beach height at
+its own spot.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>npm<span class="w"> </span>install<span class="w"> </span>--prefix<span class="w"> </span>/path/to/review-deps<span class="w"> </span>--no-save<span class="w"> </span>--no-package-lock<span class="w"> </span>--ignore-scripts<span class="w"> </span>three@0.187.0<span class="w"> </span>esbuild@0.28.2<span class="w"> </span>github:maxliebscher/WeedsJS#61e8996336a2bcd4471cc1c79b4be88d381d1bb6
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>node<span class="w"> </span>../../scripts/blender/review.mjs<span class="w"> </span>./jetty-shore.mjs<span class="w"> </span>--root<span class="w"> </span>/path/to/review-deps<span class="w"> </span>--out<span class="w"> </span>/path/to/shore-check
 </code></pre></div>
-<p>Expect 132 → 23,054 triangles and 2 → 8 draws: one draw for the bank and
-one per species. Check the <strong>Low</strong> and <strong>From land</strong> views for plants
-standing in the piles or floating off the bank. The review shows the plants
+<p>Expect 11,332 → 34,242 triangles and 3 → 8 draws: the planting adds one
+draw per species. Check the <strong>Low</strong> and <strong>From land</strong> views for plants
+standing in the piles or floating above the sand. The review shows the plants
 in their neutral pose under a standard material. WeedsJS's own field adds
 wind, contact and a thin-leaf shader; judge those in the host.</p>
-<p>WeedsJS pairs with <a href="https://github.com/maxliebscher/AllWeatherJS">AllWeatherJS</a>
-(MIT), the same author's procedural sky, rain, snow and lightning. Its
-weather is shader-driven and needs a live renderer, so the static review
-cannot carry it. Show it through a host capture (<code>--frames</code>, or <code>--video host</code>
-with a page that renders the scene).</p>
+<h3 id="put-the-shore-under-an-allweatherjs-sky-as-stills-and-video">Put the shore under an AllWeatherJS sky, as stills and video<a class="headerlink" href="#put-the-shore-under-an-allweatherjs-sky-as-stills-and-video" title="Permanent link">&para;</a></h3>
+<p><a href="https://github.com/maxliebscher/AllWeatherJS">AllWeatherJS</a> by the same
+author (MIT) draws volumetric clouds, sun, rain and fog for Three.js. Its sky
+is a set of shaders updated against a live renderer, so the static studio
+cannot carry it. <a href="jetty-weather.mjs"><code>jetty-weather.mjs</code></a> renders it instead.
+It loads both planted-shore models into a page with the sky and a water
+surface, advances the weather only in fixed steps, and captures in headless
+Chrome on the GPU. It writes a still per named view and revision, for the
+review's <strong>Captures</strong> tab, and with <code>--video</code> a flyby of the planted revision
+along the adapter's camera path.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>npm<span class="w"> </span>install<span class="w"> </span>--prefix<span class="w"> </span>/path/to/review-deps<span class="w"> </span>--no-save<span class="w"> </span>--no-package-lock<span class="w"> </span>--ignore-scripts<span class="w"> </span>three@0.187.0<span class="w"> </span>esbuild@0.28.2<span class="w"> </span>playwright@1.60.0<span class="w"> </span>github:maxliebscher/WeedsJS#61e8996336a2bcd4471cc1c79b4be88d381d1bb6<span class="w"> </span>github:maxliebscher/AllWeatherJS#8e715ffa6f6e8761f96f9fff88a0ad16f54db00a
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>node<span class="w"> </span>jetty-weather.mjs<span class="w"> </span>--root<span class="w"> </span>/path/to/review-deps<span class="w"> </span>--out<span class="w"> </span>/path/to/weather<span class="w"> </span>--preset<span class="w"> </span>fair<span class="w"> </span>--hour<span class="w"> </span><span class="m">17</span>.5<span class="w"> </span>--seed<span class="w"> </span><span class="m">2885</span><span class="w"> </span>--video
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>node<span class="w"> </span>../../scripts/blender/review.mjs<span class="w"> </span>./jetty-shore.mjs<span class="w"> </span>--root<span class="w"> </span>/path/to/review-deps<span class="w"> </span>--out<span class="w"> </span>/path/to/shore-weather<span class="w"> </span>--frames<span class="w"> </span>/path/to/weather
+</code></pre></div>
+<p><code>--preset</code> takes any AllWeatherJS preset (<code>clear</code>, <code>fair</code>, <code>cloudy</code>, <code>fog</code>,
+<code>drizzle</code>, <code>rain</code>, <code>storm</code>, <code>snow</code>). The weather is created with its solar
+clock held and transitions snapped, then advanced by 90 fixed steps of 1/30 s.
+A still holds the weather (a zero step) while the sky settles for eight
+frames. Film frame <em>n</em> advances the weather and the waves by <em>n</em> steps of
+1/fps from that start, so it never depends on how long a frame took to draw.
+Lightning is off. Video needs FFmpeg with libx264 on <code>PATH</code> or <code>--ffmpeg</code>.</p>
+<p><strong>The water</strong> is a shader on a flat plane, so it appears only here, not in
+the static review. Five directional waves, evaluated at an explicit time,
+set its normals; each fades with distance in proportion to its wavelength
+so the far sea calms instead of aliasing. It reflects the live AllWeatherJS
+sky through the library's <code>sky.reflection</code> lookup with a Fresnel term, adds
+a sun glint, shows sand through the shallows using the beach's own seabed
+depth, and draws a thin swash line at the waterline. The reflection is of
+the sky only; the jetty and plants do not appear in it.</p>
+<p><code>weather.json</code> records the recipe, the GPU, the sun vector, package
+versions, a SHA-256 for each still and, for video, one hash over all decoded
+frames plus the MP4's hash. On an M3 Max (ANGLE on Metal, Chrome 159) two
+runs of the command above produced identical stills, identical frames for
+all 96 film frames, and the same MP4 bytes. Another GPU, driver, Chrome or
+FFmpeg build can change the result; compare hashes only between runs on the
+same machine, and prefer the frame hash over the MP4 hash. The script uses
+installed Chrome unless <code>--browser</code> names another Playwright channel, asks
+ANGLE for Metal, and warns if WebGL still lands on the SwiftShader CPU
+renderer. Keep this on a local machine with a GPU.</p>
+<p>The models are lit from the weather state (sun direction, tint, sunlight
+and ambient) with a standard directional and hemisphere light. AllWeatherJS's
+cloud shadows, aerial perspective and wet surfaces are not applied; see its
+<a href="https://github.com/maxliebscher/AllWeatherJS/blob/main/docs/sky.md#lighting-geometry">sky guide</a>.
+Rain and snow particles are not drawn, so precipitation presets show their
+sky only. The beach mesh ends 60 m inland, so a view looking inland shows
+a strip of water at the horizon.</p>
 <h3 id="reproduce-huntington-locally">Reproduce Huntington locally<a class="headerlink" href="#reproduce-huntington-locally" title="Permanent link">&para;</a></h3>
 <p>Use a trusted, prepared El Niño checkout with its Node dependencies and Git
 history. The <a href="huntington.mjs">Huntington adapter</a> reads the earlier builder
 from <code>git show 4f4d3585:src/sets/huntington.js</code> and runs it with the current
 dependencies. The other side uses the working files at the supplied root.
 The example was measured at <code>5d1a5cac</code>. It never switches the project's branch.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>node<span class="w"> </span>../../scripts/blender/review.mjs<span class="w"> </span>./huntington.mjs<span class="w"> </span>--root<span class="w"> </span>/path/to/mavericks<span class="w"> </span>--out<span class="w"> </span>/path/to/new-review
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>node<span class="w"> </span>../../scripts/blender/review.mjs<span class="w"> </span>./huntington.mjs<span class="w"> </span>--root<span class="w"> </span>/path/to/mavericks<span class="w"> </span>--out<span class="w"> </span>/path/to/new-review
 </code></pre></div>
 <p>For the full review, prepare the optional inputs below. Run <code>npm run build -- --base ./</code>
 in the game checkout after the latest change for a fresh host preview.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>node<span class="w"> </span>../../scripts/blender/review.mjs<span class="w"> </span>./huntington.mjs<span class="w"> </span>--root<span class="w"> </span>/path/to/mavericks<span class="w"> </span>--out<span class="w"> </span>/path/to/full-review<span class="w"> </span>--aerial<span class="w"> </span>/path/to/pier.jpg<span class="w"> </span>--frames<span class="w"> </span>/path/to/captures<span class="w"> </span>--video<span class="w"> </span>host<span class="w"> </span>--browser<span class="w"> </span>chrome
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>node<span class="w"> </span>../../scripts/blender/review.mjs<span class="w"> </span>./huntington.mjs<span class="w"> </span>--root<span class="w"> </span>/path/to/mavericks<span class="w"> </span>--out<span class="w"> </span>/path/to/full-review<span class="w"> </span>--aerial<span class="w"> </span>/path/to/pier.jpg<span class="w"> </span>--frames<span class="w"> </span>/path/to/captures<span class="w"> </span>--video<span class="w"> </span>host<span class="w"> </span>--browser<span class="w"> </span>chrome
 </code></pre></div>
 <table>
 <thead>
@@ -2616,9 +2672,9 @@ videos as project material. Check input permissions before sharing them.</p>
 <p>From a prepared El Niño checkout, run the relevant group with Node. These
 checks cover specific geometry and motion invariants. Also review the pixels
 from the target camera.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>node<span class="w"> </span>--test<span class="w"> </span>tests/rider-body.test.js<span class="w"> </span>tests/towRope.test.js
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>node<span class="w"> </span>--test<span class="w"> </span>tests/surfboards.test.js<span class="w"> </span>tests/longboard-shape.test.js<span class="w"> </span>tests/longboard-crossstep.test.js
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>node<span class="w"> </span>--test<span class="w"> </span>tests/steamer-lane-set.test.js<span class="w"> </span>tests/steamer-lane-shore.test.js<span class="w"> </span>tests/terrain.test.js
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>node<span class="w"> </span>--test<span class="w"> </span>tests/rider-body.test.js<span class="w"> </span>tests/towRope.test.js
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>node<span class="w"> </span>--test<span class="w"> </span>tests/surfboards.test.js<span class="w"> </span>tests/longboard-shape.test.js<span class="w"> </span>tests/longboard-crossstep.test.js
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>node<span class="w"> </span>--test<span class="w"> </span>tests/steamer-lane-set.test.js<span class="w"> </span>tests/steamer-lane-shore.test.js<span class="w"> </span>tests/terrain.test.js
 </code></pre></div>
 <p>For an offline review, use the <a href="../../references/redline-review/">redline manifest</a>.
 Give both Peʻahi captures the same finding ID, such as <code>rear-sleeve</code>. Record
