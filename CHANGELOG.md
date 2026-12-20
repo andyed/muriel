@@ -9,9 +9,10 @@ version numbers follow [Semantic Versioning](https://semver.org/).
 ### Added
 
 - **Planted-shore jetty** (`examples/blender/jetty-shore.mjs`): the test
-  jetty with a sand bank planted from [WeedsJS](https://github.com/maxliebscher/WeedsJS)
+  jetty on a sloped beach (shallow seabed, wet band, dry sand, dunes, one
+  heightfield) planted from [WeedsJS](https://github.com/maxliebscher/WeedsJS)
   (MIT, Max Liebscher), one instanced mesh per species from a fixed seed.
-  132 → 23,054 triangles, 2 → 8 draws. WeedsJS is installed by the reader
+  The bare beach is the before. 11,332 → 34,242 triangles, 3 → 8 draws. WeedsJS is installed by the reader
   beside Three.js and is not vendored. `PRIOR_ART.md` credits WeedsJS and its
   sibling AllWeatherJS, whose weather needs a live renderer and so goes
   through host captures rather than the static review.

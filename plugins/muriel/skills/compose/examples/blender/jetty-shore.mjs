@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// The test jetty with and without a planted shore. The plants come from
+// The test jetty on a sloped beach, with and without a planted shore. The plants come from
 // WeedsJS (MIT, github.com/maxliebscher/WeedsJS), installed beside Three.js
 // in --root; muriel ships none of its code. Its renderer-free geometry entry
 // returns static meshes with vertex colours, which the studio accepts.
@@ -18,14 +18,25 @@ function mulberry32(seed) {
   };
 }
 
-// Species, clump count, and where along the shore they grow (z from the deck end).
+// Species, clump count, and the band they grow in, as metres landward of the
+// waterline (negative is in the water). Heights come from the beach itself.
 const PLANTING = [
-  { species: 'reeds', count: 14, z: [5.2, 8.6], y: 0.4 },
-  { species: 'cattail', count: 9, z: [4.2, 5.6], y: 0 },   // in the shallows
-  { species: 'rush', count: 12, z: [5.4, 8.8], y: 0.4 },
-  { species: 'sedge', count: 16, z: [5.6, 8.8], y: 0.4 },
-  { species: 'yellowIris', count: 6, z: [5.0, 6.2], y: 0.4 },
+  { species: 'cattail', count: 9, d: [-1.2, 0.3] },     // in the shallows
+  { species: 'yellowIris', count: 6, d: [0.4, 2.0] },
+  { species: 'reeds', count: 14, d: [1.0, 6.0] },
+  { species: 'rush', count: 12, d: [2.0, 8.0] },
+  { species: 'sedge', count: 16, d: [3.0, 9.0] },
 ];
+
+// One beach for both revisions: a shallow seabed, a beach face, a berm and
+// low dunes. The shoreline wanders a little so it does not read as a ruler.
+const shoreline = x => 3 + .8*Math.sin(x*.21) + .4*Math.sin(x*.53 + 1);
+function beachHeight(x, z) {
+  const d = z - shoreline(x);
+  if (d < 0) return Math.max(-3, .12*d);
+  if (d < 8) return .09*d + .03*Math.sin(x*.9)*Math.sin(z*1.3);
+  return .72 + .6*(1 - Math.exp(-(d - 8)/6)) + .08*Math.sin(x*.4)*Math.sin(z*.3);
+}
 const SEED = 2885;
 
 export default async function jettyShore({ root, THREE: T }) {
@@ -52,13 +63,40 @@ export default async function jettyShore({ root, THREE: T }) {
     return model;
   }
 
-  function shore(model) {
-    const bank = new T.Mesh(new T.BoxGeometry(9, .4, 5),
-      new T.MeshStandardMaterial({ color: 0xd8c49a }));
-    bank.position.set(0, .2, 7);
-    model.add(bank);
+  // Sand colours by height: under water, wet, dry, and the greyer dune tops.
+  const SAND = [[-.05, 0x6f5f43], [.22, 0x8f7955], [.42, 0xd9c59a], [1.1, 0xe3d2a8], [1.4, 0xbfb88c]];
+  function sand(h, c) {
+    let i = 0;
+    while (i < SAND.length - 1 && h > SAND[i+1][0]) i++;
+    const [h0, a] = SAND[i], [h1, b] = SAND[Math.min(i+1, SAND.length-1)];
+    const t = h1 === h0 ? 0 : Math.min(1, Math.max(0, (h - h0)/(h1 - h0)));
+    return c.setHex(a).lerp(new T.Color(b), t);
+  }
+
+  function beach() {
+    const geo = new T.PlaneGeometry(80, 70, 80, 70);
+    geo.rotateX(-Math.PI/2);
+    geo.translate(0, 0, 25);                      // z from -10 (sea) to 60 (dunes)
+    const pos = geo.attributes.position, colors = [], c = new T.Color();
+    for (let i = 0; i < pos.count; i++) {
+      const h = beachHeight(pos.getX(i), pos.getZ(i));
+      pos.setY(i, h);
+      sand(h, c);
+      colors.push(c.r, c.g, c.b);
+    }
+    geo.setAttribute('color', new T.Float32BufferAttribute(colors, 3));
+    geo.computeVertexNormals();
+    const mesh = new T.Mesh(geo, new T.MeshStandardMaterial({ vertexColors: true, roughness: .95 }));
+    mesh.name = 'beach';
+    return mesh;
+  }
+
+  function scene(planted) {
+    const model = jetty();
+    model.add(beach());
+    if (!planted) return model;
     const rand = mulberry32(SEED);
-    for (const { species, count, z, y } of PLANTING) {
+    for (const { species, count, d } of PLANTING) {
       const geometry = weeds.createPlantGeometry(species, { variant: 0, lod: 'mid', maturity: 1, growth: 1 });
       const { roughness, metalness } = geometry.userData.material;
       const material = new T.MeshStandardMaterial({
@@ -67,10 +105,13 @@ export default async function jettyShore({ root, THREE: T }) {
       const clump = new T.InstancedMesh(geometry, material, count);
       const m = new T.Matrix4(), q = new T.Quaternion(), s = new T.Vector3();
       for (let i = 0; i < count; i++) {
-        // Keep clear of the deck footprint so nothing grows through the piles.
-        let x;
-        do x = (rand() - .5) * 8.4; while (Math.abs(x) < 1.3 && y === 0);
-        const at = new T.Vector3(x, y, z[0] + rand() * (z[1] - z[0]));
+        // Keep clear of the piles so nothing grows through the jetty.
+        let x, z;
+        do {
+          x = (rand() - .5) * 16;
+          z = shoreline(x) + d[0] + rand() * (d[1] - d[0]);
+        } while (Math.abs(x) < 1.3 && z < 5);
+        const at = new T.Vector3(x, beachHeight(x, z), z);
         q.setFromAxisAngle(new T.Vector3(0, 1, 0), rand() * Math.PI * 2);
         const k = .8 + rand() * .4;
         clump.setMatrixAt(i, m.compose(at, q, s.set(k, k, k)));
@@ -81,14 +122,14 @@ export default async function jettyShore({ root, THREE: T }) {
     return model;
   }
 
-  const layout = { posts: 5, pitch: 2, batch: true };
+  const layout = { posts: 5, pitch: 2, batch: true, beach: { size: [80, 70], segments: [80, 70] } };
   const planted = { ...layout, seed: SEED, lod: 'mid', planting: PLANTING };
   const keys = [[11,4,12],[9,2,3],[2,3,14],[-6,5,-8]].map(eye => ({ eye, target:[0,1,3], fov:42 }));
   return {
     title: 'Test jetty · planted shore',
-    before: { label: 'Before · bare jetty', model: jetty(),
+    before: { label: 'Before · bare beach', model: scene(false),
       files: { 'layout.json': Buffer.from(JSON.stringify(layout)) } },
-    after: { label: 'After · WeedsJS shore', model: shore(jetty()),
+    after: { label: 'After · WeedsJS planting', model: scene(true),
       files: { 'layout.json': Buffer.from(JSON.stringify(planted)) } },
     studio: { floor: { y: 0, size: 500, color: 0x31778b } },
     views: [

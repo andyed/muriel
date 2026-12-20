@@ -133,19 +133,23 @@ from the repository root. Omit `chrome` for Playwright's Chromium.
 [WeedsJS](https://github.com/maxliebscher/WeedsJS) by Max Liebscher (MIT)
 grows 174 seeded plants for Three.js. Its `weedsjs/geometry` entry needs no
 renderer, so its plants pass the static review as ordinary meshes with
-vertex colours. The [planted-shore adapter](jetty-shore.mjs) keeps the
-instanced jetty fixed and adds a sand bank with reeds, rush, sedge and
-yellow iris, and cattails in the shallows. Each species is one instanced
-mesh at the `mid` level of detail, placed from seed 2885.
+vertex colours. The [planted-shore adapter](jetty-shore.mjs) stands the
+instanced jetty on a sloped beach: one 80 × 70 m heightfield that runs from a
+shallow seabed up a wet band to dry sand, a berm and low dunes, with a
+wandering shoreline where the slope crosses the water plane. Both revisions
+share the beach. The revision adds reeds, rush, sedge and yellow iris on the
+sand and cattails in the shallows, each species one instanced mesh at the
+`mid` level of detail, placed from seed 2885 and set on the beach height at
+its own spot.
 
 ```sh
 npm install --prefix /path/to/review-deps --no-save --no-package-lock --ignore-scripts three@0.187.0 esbuild@0.28.2 github:maxliebscher/WeedsJS#61e8996336a2bcd4471cc1c79b4be88d381d1bb6
 node ../../scripts/blender/review.mjs ./jetty-shore.mjs --root /path/to/review-deps --out /path/to/shore-check
 ```
 
-Expect 132 → 23,054 triangles and 2 → 8 draws: one draw for the bank and
-one per species. Check the **Low** and **From land** views for plants
-standing in the piles or floating off the bank. The review shows the plants
+Expect 11,332 → 34,242 triangles and 3 → 8 draws: the planting adds one
+draw per species. Check the **Low** and **From land** views for plants
+standing in the piles or floating above the sand. The review shows the plants
 in their neutral pose under a standard material. WeedsJS's own field adds
 wind, contact and a thin-leaf shader; judge those in the host.
 
