@@ -1,0 +1,19 @@
+{
+  "name": "muriel-weather",
+  "version": "0.1.0",
+  "private": true,
+  "description": "muriel's weather: AllWeatherJS (vendored, MIT) plus a fixed-step film clock and a light-and-fog bridge for ordinary Three.js scenes.",
+  "type": "module",
+  "license": "MIT",
+  "sideEffects": false,
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./headless": "./headless.mjs",
+    "./allweatherjs/*": "./vendor/allweatherjs/src/*"
+  },
+  "files": ["index.mjs", "headless.mjs", "clock.mjs", "host.mjs", "README.md", "VENDORED.md", "vendor/allweatherjs"],
+  "peerDependencies": {
+    "three": ">=0.185.1 <0.188"
+  }
+}
