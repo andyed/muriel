@@ -592,6 +592,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#plant-the-shore-with-weedsjs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plant the shore with WeedsJS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#reproduce-huntington-locally" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2468,17 +2479,38 @@ revised model against the studio floor. Choose a new output directory each run.
 To exercise the result in a local Muriel checkout, run
 <code>node tests/blender-browser.mjs /path/to/jetty-check /path/to/project-with-playwright chrome</code>
 from the repository root. Omit <code>chrome</code> for Playwright's Chromium.</p>
+<h3 id="plant-the-shore-with-weedsjs">Plant the shore with WeedsJS<a class="headerlink" href="#plant-the-shore-with-weedsjs" title="Permanent link">&para;</a></h3>
+<p><a href="https://github.com/maxliebscher/WeedsJS">WeedsJS</a> by Max Liebscher (MIT)
+grows 174 seeded plants for Three.js. Its <code>weedsjs/geometry</code> entry needs no
+renderer, so its plants pass the static review as ordinary meshes with
+vertex colours. The <a href="jetty-shore.mjs">planted-shore adapter</a> keeps the
+instanced jetty fixed and adds a sand bank with reeds, rush, sedge and
+yellow iris, and cattails in the shallows. Each species is one instanced
+mesh at the <code>mid</code> level of detail, placed from seed 2885.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>npm<span class="w"> </span>install<span class="w"> </span>--prefix<span class="w"> </span>/path/to/review-deps<span class="w"> </span>--no-save<span class="w"> </span>--no-package-lock<span class="w"> </span>--ignore-scripts<span class="w"> </span>three@0.187.0<span class="w"> </span>esbuild@0.28.2<span class="w"> </span>github:maxliebscher/WeedsJS#61e8996336a2bcd4471cc1c79b4be88d381d1bb6
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>node<span class="w"> </span>../../scripts/blender/review.mjs<span class="w"> </span>./jetty-shore.mjs<span class="w"> </span>--root<span class="w"> </span>/path/to/review-deps<span class="w"> </span>--out<span class="w"> </span>/path/to/shore-check
+</code></pre></div>
+<p>Expect 132 → 23,054 triangles and 2 → 8 draws: one draw for the bank and
+one per species. Check the <strong>Low</strong> and <strong>From land</strong> views for plants
+standing in the piles or floating off the bank. The review shows the plants
+in their neutral pose under a standard material. WeedsJS's own field adds
+wind, contact and a thin-leaf shader; judge those in the host.</p>
+<p>WeedsJS pairs with <a href="https://github.com/maxliebscher/AllWeatherJS">AllWeatherJS</a>
+(MIT), the same author's procedural sky, rain, snow and lightning. Its
+weather is shader-driven and needs a live renderer, so the static review
+cannot carry it. Show it through a host capture (<code>--frames</code>, or <code>--video host</code>
+with a page that renders the scene).</p>
 <h3 id="reproduce-huntington-locally">Reproduce Huntington locally<a class="headerlink" href="#reproduce-huntington-locally" title="Permanent link">&para;</a></h3>
 <p>Use a trusted, prepared El Niño checkout with its Node dependencies and Git
 history. The <a href="huntington.mjs">Huntington adapter</a> reads the earlier builder
 from <code>git show 4f4d3585:src/sets/huntington.js</code> and runs it with the current
 dependencies. The other side uses the working files at the supplied root.
 The example was measured at <code>5d1a5cac</code>. It never switches the project's branch.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>node<span class="w"> </span>../../scripts/blender/review.mjs<span class="w"> </span>./huntington.mjs<span class="w"> </span>--root<span class="w"> </span>/path/to/mavericks<span class="w"> </span>--out<span class="w"> </span>/path/to/new-review
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>node<span class="w"> </span>../../scripts/blender/review.mjs<span class="w"> </span>./huntington.mjs<span class="w"> </span>--root<span class="w"> </span>/path/to/mavericks<span class="w"> </span>--out<span class="w"> </span>/path/to/new-review
 </code></pre></div>
 <p>For the full review, prepare the optional inputs below. Run <code>npm run build -- --base ./</code>
 in the game checkout after the latest change for a fresh host preview.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>node<span class="w"> </span>../../scripts/blender/review.mjs<span class="w"> </span>./huntington.mjs<span class="w"> </span>--root<span class="w"> </span>/path/to/mavericks<span class="w"> </span>--out<span class="w"> </span>/path/to/full-review<span class="w"> </span>--aerial<span class="w"> </span>/path/to/pier.jpg<span class="w"> </span>--frames<span class="w"> </span>/path/to/captures<span class="w"> </span>--video<span class="w"> </span>host<span class="w"> </span>--browser<span class="w"> </span>chrome
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>node<span class="w"> </span>../../scripts/blender/review.mjs<span class="w"> </span>./huntington.mjs<span class="w"> </span>--root<span class="w"> </span>/path/to/mavericks<span class="w"> </span>--out<span class="w"> </span>/path/to/full-review<span class="w"> </span>--aerial<span class="w"> </span>/path/to/pier.jpg<span class="w"> </span>--frames<span class="w"> </span>/path/to/captures<span class="w"> </span>--video<span class="w"> </span>host<span class="w"> </span>--browser<span class="w"> </span>chrome
 </code></pre></div>
 <table>
 <thead>
@@ -2584,9 +2616,9 @@ videos as project material. Check input permissions before sharing them.</p>
 <p>From a prepared El Niño checkout, run the relevant group with Node. These
 checks cover specific geometry and motion invariants. Also review the pixels
 from the target camera.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>node<span class="w"> </span>--test<span class="w"> </span>tests/rider-body.test.js<span class="w"> </span>tests/towRope.test.js
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>node<span class="w"> </span>--test<span class="w"> </span>tests/surfboards.test.js<span class="w"> </span>tests/longboard-shape.test.js<span class="w"> </span>tests/longboard-crossstep.test.js
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>node<span class="w"> </span>--test<span class="w"> </span>tests/steamer-lane-set.test.js<span class="w"> </span>tests/steamer-lane-shore.test.js<span class="w"> </span>tests/terrain.test.js
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>node<span class="w"> </span>--test<span class="w"> </span>tests/rider-body.test.js<span class="w"> </span>tests/towRope.test.js
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>node<span class="w"> </span>--test<span class="w"> </span>tests/surfboards.test.js<span class="w"> </span>tests/longboard-shape.test.js<span class="w"> </span>tests/longboard-crossstep.test.js
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>node<span class="w"> </span>--test<span class="w"> </span>tests/steamer-lane-set.test.js<span class="w"> </span>tests/steamer-lane-shore.test.js<span class="w"> </span>tests/terrain.test.js
 </code></pre></div>
 <p>For an offline review, use the <a href="../../references/redline-review/">redline manifest</a>.
 Give both Peʻahi captures the same finding ID, such as <code>rear-sleeve</code>. Record
