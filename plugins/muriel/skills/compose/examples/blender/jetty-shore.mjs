@@ -31,6 +31,12 @@ const PLANTING = [
 // One beach for both revisions: a shallow seabed, a beach face, a berm and
 // low dunes. The shoreline wanders a little so it does not read as a ruler.
 const shoreline = x => 3 + .8*Math.sin(x*.21) + .4*Math.sin(x*.53 + 1);
+// The same seabed in GLSL, for water that tints its shallows (jetty-weather.mjs).
+export const seabedGLSL = `
+float seabedDepth(vec2 p) {
+  float d = p.y - (3. + .8*sin(p.x*.21) + .4*sin(p.x*.53 + 1.));
+  return d < 0. ? min(3., -.12*d) : 0.;
+}`;
 function beachHeight(x, z) {
   const d = z - shoreline(x);
   if (d < 0) return Math.max(-3, .12*d);

@@ -16,13 +16,17 @@ version numbers follow [Semantic Versioning](https://semver.org/).
   beside Three.js and is not vendored. `PRIOR_ART.md` credits WeedsJS and its
   sibling AllWeatherJS, whose weather needs a live renderer and so goes
   through host captures rather than the static review.
-- **Planted shore under an AllWeatherJS sky** (`examples/blender/jetty-weather.mjs`):
-  still frames of both jetty revisions under an [AllWeatherJS](https://github.com/maxliebscher/AllWeatherJS)
-  sky (MIT, Max Liebscher), one PNG per named view for the review's
-  `--frames` Captures tab. The weather clock is held and stepped at a fixed
-  rate, with a preset, solar hour and seed on the command line;
-  `weather.json` records the recipe, GPU, versions and frame hashes. Two
-  runs on an M3 Max (ANGLE on Metal) gave byte-identical frames. Runs in
+- **Planted shore under an AllWeatherJS sky, as stills and video**
+  (`examples/blender/jetty-weather.mjs`): both jetty revisions under an
+  [AllWeatherJS](https://github.com/maxliebscher/AllWeatherJS) sky (MIT,
+  Max Liebscher), one PNG per named view for the review's `--frames`
+  Captures tab, and with `--video` an MP4 flyby along the adapter's camera
+  path. Wavy water reflects the sky through AllWeatherJS's reflection
+  lookup, glints in the sun, shows sand through the shallows and draws a
+  swash line. The weather and waves advance only in fixed steps from a
+  preset, solar hour and seed; `weather.json` records the recipe, GPU,
+  versions and frame hashes. Two runs on an M3 Max (ANGLE on Metal) gave
+  identical stills, identical film frames and the same MP4. Runs in
   headless Chrome on the GPU; AllWeatherJS and Playwright are installed by
   the reader, not vendored.
 

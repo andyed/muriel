@@ -153,43 +153,59 @@ standing in the piles or floating above the sand. The review shows the plants
 in their neutral pose under a standard material. WeedsJS's own field adds
 wind, contact and a thin-leaf shader; judge those in the host.
 
-### Put the shore under an AllWeatherJS sky
+### Put the shore under an AllWeatherJS sky, as stills and video
 
 [AllWeatherJS](https://github.com/maxliebscher/AllWeatherJS) by the same
 author (MIT) draws volumetric clouds, sun, rain and fog for Three.js. Its sky
 is a set of shaders updated against a live renderer, so the static studio
-cannot carry it. [`jetty-weather.mjs`](jetty-weather.mjs) renders it instead:
-it loads both planted-shore models into a page with the sky, holds the
-weather clock, and captures every named view in headless Chrome on the GPU.
-The PNGs feed the review's **Captures** tab.
+cannot carry it. [`jetty-weather.mjs`](jetty-weather.mjs) renders it instead.
+It loads both planted-shore models into a page with the sky and a water
+surface, advances the weather only in fixed steps, and captures in headless
+Chrome on the GPU. It writes a still per named view and revision, for the
+review's **Captures** tab, and with `--video` a flyby of the planted revision
+along the adapter's camera path.
 
 ```sh
 npm install --prefix /path/to/review-deps --no-save --no-package-lock --ignore-scripts three@0.187.0 esbuild@0.28.2 playwright@1.60.0 github:maxliebscher/WeedsJS#61e8996336a2bcd4471cc1c79b4be88d381d1bb6 github:maxliebscher/AllWeatherJS#8e715ffa6f6e8761f96f9fff88a0ad16f54db00a
-node jetty-weather.mjs --root /path/to/review-deps --out /path/to/weather-frames --preset fair --hour 17.5 --seed 2885
-node ../../scripts/blender/review.mjs ./jetty-shore.mjs --root /path/to/review-deps --out /path/to/shore-weather --frames /path/to/weather-frames
+node jetty-weather.mjs --root /path/to/review-deps --out /path/to/weather --preset fair --hour 17.5 --seed 2885 --video
+node ../../scripts/blender/review.mjs ./jetty-shore.mjs --root /path/to/review-deps --out /path/to/shore-weather --frames /path/to/weather
 ```
 
 `--preset` takes any AllWeatherJS preset (`clear`, `fair`, `cloudy`, `fog`,
-`drizzle`, `rain`, `storm`, `snow`). The weather is created with its clock
-held and transitions snapped, advanced by 90 fixed steps of 1/30 s, and then
-updated with a zero step while the sky settles for eight frames per view.
-Lightning is off. `weather.json` records the recipe, the GPU, the sun vector
-and package versions, and a SHA-256 for each frame.
+`drizzle`, `rain`, `storm`, `snow`). The weather is created with its solar
+clock held and transitions snapped, then advanced by 90 fixed steps of 1/30 s.
+A still holds the weather (a zero step) while the sky settles for eight
+frames. Film frame *n* advances the weather and the waves by *n* steps of
+1/fps from that start, so it never depends on how long a frame took to draw.
+Lightning is off. Video needs FFmpeg with libx264 on `PATH` or `--ffmpeg`.
 
-On an M3 Max (ANGLE on Metal, Chrome 159) two runs of the `fair` command
-above produced byte-identical frames for all six captures. Another GPU,
-driver or Chrome version can change the pixels; compare hashes only between
-runs on the same machine. The script uses installed Chrome unless
-`--browser` names another Playwright channel, asks ANGLE for Metal, and
-warns if WebGL still lands on the SwiftShader CPU renderer. Keep this on a
-local machine with a GPU.
+**The water** is a shader on a flat plane, so it appears only here, not in
+the static review. Five directional waves, evaluated at an explicit time,
+set its normals; each fades with distance in proportion to its wavelength
+so the far sea calms instead of aliasing. It reflects the live AllWeatherJS
+sky through the library's `sky.reflection` lookup with a Fresnel term, adds
+a sun glint, shows sand through the shallows using the beach's own seabed
+depth, and draws a thin swash line at the waterline. The reflection is of
+the sky only; the jetty and plants do not appear in it.
 
-The page lights the models from the weather state (sun direction, tint,
-sunlight and ambient) with a standard directional and hemisphere light. It
-does not apply AllWeatherJS's cloud shadows, aerial perspective or wet
-surfaces; see its [sky guide](https://github.com/maxliebscher/AllWeatherJS/blob/main/docs/sky.md#lighting-geometry)
-for those. Rain and snow particles are not drawn, so precipitation presets
-show their sky only.
+`weather.json` records the recipe, the GPU, the sun vector, package
+versions, a SHA-256 for each still and, for video, one hash over all decoded
+frames plus the MP4's hash. On an M3 Max (ANGLE on Metal, Chrome 159) two
+runs of the command above produced identical stills, identical frames for
+all 96 film frames, and the same MP4 bytes. Another GPU, driver, Chrome or
+FFmpeg build can change the result; compare hashes only between runs on the
+same machine, and prefer the frame hash over the MP4 hash. The script uses
+installed Chrome unless `--browser` names another Playwright channel, asks
+ANGLE for Metal, and warns if WebGL still lands on the SwiftShader CPU
+renderer. Keep this on a local machine with a GPU.
+
+The models are lit from the weather state (sun direction, tint, sunlight
+and ambient) with a standard directional and hemisphere light. AllWeatherJS's
+cloud shadows, aerial perspective and wet surfaces are not applied; see its
+[sky guide](https://github.com/maxliebscher/AllWeatherJS/blob/main/docs/sky.md#lighting-geometry).
+Rain and snow particles are not drawn, so precipitation presets show their
+sky only. The beach mesh ends 60 m inland, so a view looking inland shows
+a strip of water at the horizon.
 
 ### Reproduce Huntington locally
 
