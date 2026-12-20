@@ -149,11 +149,43 @@ standing in the piles or floating off the bank. The review shows the plants
 in their neutral pose under a standard material. WeedsJS's own field adds
 wind, contact and a thin-leaf shader; judge those in the host.
 
-WeedsJS pairs with [AllWeatherJS](https://github.com/maxliebscher/AllWeatherJS)
-(MIT), the same author's procedural sky, rain, snow and lightning. Its
-weather is shader-driven and needs a live renderer, so the static review
-cannot carry it. Show it through a host capture (`--frames`, or `--video host`
-with a page that renders the scene).
+### Put the shore under an AllWeatherJS sky
+
+[AllWeatherJS](https://github.com/maxliebscher/AllWeatherJS) by the same
+author (MIT) draws volumetric clouds, sun, rain and fog for Three.js. Its sky
+is a set of shaders updated against a live renderer, so the static studio
+cannot carry it. [`jetty-weather.mjs`](jetty-weather.mjs) renders it instead:
+it loads both planted-shore models into a page with the sky, holds the
+weather clock, and captures every named view in headless Chrome on the GPU.
+The PNGs feed the review's **Captures** tab.
+
+```sh
+npm install --prefix /path/to/review-deps --no-save --no-package-lock --ignore-scripts three@0.187.0 esbuild@0.28.2 playwright@1.60.0 github:maxliebscher/WeedsJS#61e8996336a2bcd4471cc1c79b4be88d381d1bb6 github:maxliebscher/AllWeatherJS#8e715ffa6f6e8761f96f9fff88a0ad16f54db00a
+node jetty-weather.mjs --root /path/to/review-deps --out /path/to/weather-frames --preset fair --hour 17.5 --seed 2885
+node ../../scripts/blender/review.mjs ./jetty-shore.mjs --root /path/to/review-deps --out /path/to/shore-weather --frames /path/to/weather-frames
+```
+
+`--preset` takes any AllWeatherJS preset (`clear`, `fair`, `cloudy`, `fog`,
+`drizzle`, `rain`, `storm`, `snow`). The weather is created with its clock
+held and transitions snapped, advanced by 90 fixed steps of 1/30 s, and then
+updated with a zero step while the sky settles for eight frames per view.
+Lightning is off. `weather.json` records the recipe, the GPU, the sun vector
+and package versions, and a SHA-256 for each frame.
+
+On an M3 Max (ANGLE on Metal, Chrome 159) two runs of the `fair` command
+above produced byte-identical frames for all six captures. Another GPU,
+driver or Chrome version can change the pixels; compare hashes only between
+runs on the same machine. The script uses installed Chrome unless
+`--browser` names another Playwright channel, asks ANGLE for Metal, and
+warns if WebGL still lands on the SwiftShader CPU renderer. Keep this on a
+local machine with a GPU.
+
+The page lights the models from the weather state (sun direction, tint,
+sunlight and ambient) with a standard directional and hemisphere light. It
+does not apply AllWeatherJS's cloud shadows, aerial perspective or wet
+surfaces; see its [sky guide](https://github.com/maxliebscher/AllWeatherJS/blob/main/docs/sky.md#lighting-geometry)
+for those. Rain and snow particles are not drawn, so precipitation presets
+show their sky only.
 
 ### Reproduce Huntington locally
 
