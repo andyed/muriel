@@ -6,6 +6,45 @@ version numbers follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.17.0] — 2026-12-20
+
+Release note: [`releases/v0.17.0.md`](releases/v0.17.0.md).
+
+### Added
+
+- **`channels/blender.md`** (active): judge a Blender or procedural 3D
+  asset in the view where it ships — reference silhouette, triangle budget
+  per asset and camera, topology and skin-weight checks, a reproducible
+  headless bake, and the Three.js or engine handoff. Routed from `SKILL.md`
+  (the skill description now names Blender asset review), the README
+  channel table, the site nav and `docs-list` (journey tests added).
+- **El Niño examples** (`examples/blender/`): the rider rebake checker
+  (`check_rider.py`, standard library only, JSON on stdout, nonzero on a
+  bad buffer, failed process or byte difference), five surfboards checked
+  with the feet attached, and two coastal landmarks matched from the water.
+- **Static mesh review on Three.js** (`scripts/blender/review.mjs`,
+  `viewer.mjs`, `flight.mjs`, `measure.mjs`, `movie.mjs`). An adapter
+  returns two revisions; the runner writes one offline `review.html` (the
+  project's own Three.js and its license bundled in, no network requests)
+  and a `report.json` with byte hashes, triangle and draw counts and
+  deltas. The viewer orbits both revisions under one camera, scrubs a
+  Catmull-Rom flyby, projects a deck outline over a credited north-up
+  aerial with control-point errors, and checks submitted triangles and
+  draws against WebGL. `--video host|studio` renders the flight to MP4
+  through Playwright and FFmpeg. Muriel ships no Three.js, browser, codec
+  or media.
+- **Two adapters:** `jetty.mjs`, original geometry for trying the tools
+  without a game (84 → 132 triangles, 7 → 2 draws), and `huntington.mjs`,
+  the Huntington Beach Pier rebuild in *El Niño Surfer* (11,700 → 30,792
+  triangles, 23 → 8 draws per colour pass, 6.06 px RMS footprint error).
+- Tests: `tests/blender.test.mjs`, `tests/test_blender_example.py`, and an
+  optional local browser check, `tests/blender-browser.mjs`.
+- `PRIOR_ART.md` credits EL4CTEO/blender-skills,
+  majidmanzarpour/blender-game-skills and cth9191/blender-to-web (all MIT,
+  workflow influence only; no code or assets taken).
+- `TODO.md` queues a Three.js scene stage built against procedural storms
+  and fields, with camera paths on Three.js.
+
 ## [0.16.0] — 2026-12-17
 
 Release note: [`releases/v0.16.0.md`](releases/v0.16.0.md).
