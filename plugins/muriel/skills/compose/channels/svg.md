@@ -66,6 +66,58 @@ Start a named diagram form (2×2, cycle, layer stack, swimlane, DAG, …) in [`d
 - **OSEC phase diagram** — multi-band horizontal timeline from a gaze sequence
 - **Wordmark generation** — a branded wordmark border at any size from one source (but defer to acme-brand-guide for actual asset generation)
 
+### Overlapping outlines
+
+Use this when an outlined logo, icon or illustration has one shape passing
+behind another and a painted patch would show on a different background. Mask
+the rear shape with the front one. The background then stays transparent, and
+the pieces can move later without a redraw.
+
+```svg
+<svg viewBox="0 0 240 160" role="img" fill="none" stroke="#e6e4d2" stroke-width="8">
+  <title>Two rings, the left one behind</title>
+  <defs>
+    <mask id="behind-front" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="160">
+      <rect width="240" height="160" fill="#fff" stroke="none"/>
+      <!-- Front shape: filled, stroke 8 - 2 x 0.5 so the rear line tucks under it. -->
+      <circle cx="150" cy="80" r="48" fill="#000" stroke="#000" stroke-width="7"/>
+    </mask>
+  </defs>
+  <g mask="url(#behind-front)">
+    <circle cx="90" cy="80" r="48"/>
+  </g>
+  <circle cx="150" cy="80" r="48"/>
+</svg>
+```
+
+1. **Keep the rear shape whole.** Draw its hidden edge as the real continuation
+   of the curve. Extend an open line along its tangent until its square end is
+   fully under the front stroke.
+2. **Cut with the front shape's painted area.** That means its interior plus its
+   stroke, even when the front shape has no fill. Leave real holes and slots
+   white in the mask. When several shapes sit in front, put each one in the mask.
+3. **Set the join with the mask's stroke width.** For front stroke `w`, use
+   `w - 2u` to tuck the rear line under by `u`, or `w + 2g` to leave an even gap
+   of `g`. Start with `u` near half a pixel at delivery size. Shifting the
+   cut-out sideways makes a gap that is wide on one side and closed on the other.
+   A widened stroke opens the gap everywhere, so where the source has both
+   gaps and touching joins, build an offset path that tapers to zero at the joins.
+   A translucent front stroke lets the tuck show, so use `w` there.
+4. **Use `maskUnits="userSpaceOnUse"` with explicit bounds.** The default region
+   follows the bounding box, which ignores stroke width. A horizontal or
+   vertical line has a box with no area, so Chrome drops the line entirely.
+   `rsvg-convert` still draws it, so check in a browser too.
+5. **Move the shape inside the mask.** Keep `mask` on an outer group and put the
+   transform on an inner one. If the front shape moves, give its copy in the
+   mask the same transform. Follow [motion craft](../references/motion-craft.md)
+   for timing and reduced motion.
+
+Check the result on a light and a dark background. Enlarge every join and look
+for a pale hairline, a notch, a line that stops in mid-air, or a corner poking
+through. When matching existing artwork, render both at the same size and
+inspect the difference: only thin antialiasing along the joins should remain.
+For motion, step through exported frames as well as the resting pose.
+
 ### Layered wave fields
 
 Use `muriel.patterns.wavefield()` when smooth contours carry one of two explicit
@@ -111,4 +163,5 @@ Same seed and parameters produce byte-identical geometry. Examples:
 - **Don't ship SMIL animations without a CSS fallback.** Browser support has diverged since Firefox 2015.
 - **Don't rely on `<tspan>` alone for multi-line text.** Measure bbox, fall back to multiple `<text>` elements if layout matters.
 - **Don't nest `<g>` beyond two levels without a reason you can state in one sentence.**
+- **Don't hide an overlap with a background-coloured patch.** It shows as soon as the background changes. Mask the rear shape; see [Overlapping outlines](#overlapping-outlines).
 - **Don't describe generated waves as data.** Use `series=` for semantic contours and preserve the caller's normalized scale.

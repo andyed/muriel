@@ -137,6 +137,29 @@ For static meshes, start with the [review adapter](../examples/blender/README.md
    deliverables in bytes. Open Costs to verify the mesh counts in WebGL. A
    change in one of these numbers alone says little about frame time.
 
+### 5. Diagnose metal, glass and water
+
+Polished and clear surfaces mostly show their surroundings, so a material edit
+is often the wrong first move. Keep the camera, exposure and geometry fixed,
+change one suspect at a time, and restore it before testing the next. These
+rows are starting hypotheses from production notes. Confirm them in your scene.
+
+| What you see | Test first | If the test confirms it |
+|---|---|---|
+| Metal is sharp but grey, almost satin | Hide the floor from glossy rays for one draft | Restore the floor. Reshape what the metal reflects with a broad, soft-edged dark card. |
+| Metal is soft everywhere | Lower roughness alone, then switch off bump and normal maps, then denoising | Correct the setting that restored the edge. |
+| A hard rectangle or a stripe that stops partway | Hide light panels and cards one at a time | Widen, feather, turn or move that source. Follow its reflection along the whole object. |
+| A hard shape inside clear water or glass, with nothing there in frame | Check sources outside the crop, including those hidden from the camera | Feather or enlarge the source. Reflected and refracted rays can still reach it. |
+| Facets or steps in a curved reflection | Render the crop at higher native density, then compare smooth normals with added geometry | Fix the mesh or normals. For water, also try a lower wave height. |
+| Fine grain, combing or missing droplets | Compare raw and denoised versions of the same render | If raw is noisy, add samples. If raw has the pattern too, look at the surface. |
+| A thin seam at a product edge after compositing | Compare the direct render with the composite at the same pixel density | If only the composite has it, fix the layer edge or its contribution. |
+| An edit changes nothing | Confirm which material the object uses, including overrides, and that the light is active | Edit the one in use. |
+
+Judge the fix in a crop rendered at native resolution, then in the whole frame.
+An enlarged preview adds no detail, and a good crop can hide a poor reflection
+elsewhere. Clear paths also need checking in the target engine: a real-time
+renderer may approximate the reflection or refraction that Cycles traces.
+
 ## Anti-patterns
 
 | Symptom | Next check |

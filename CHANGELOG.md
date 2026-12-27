@@ -8,6 +8,13 @@ version numbers follow [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **Overlapping outlines** (`channels/svg.md`): mask a rear shape with the
+  front shape's painted area, set a tucked join or even gap through the mask's
+  stroke width, and check the joins on light and dark backgrounds.
+- **Metal, glass and water diagnosis** (`channels/blender.md`): what to test
+  first for grey metal, hard reflections, faceting, grain and seams.
+  `PRIOR_ART.md` credits loouis/skills (MIT) for the ideas behind both; no
+  upstream code or media is included.
 - **Planted-shore jetty** (`examples/blender/jetty-shore.mjs`): the test
   jetty on a sloped beach (shallow seabed, wet band, dry sand, dunes, one
   heightfield) planted from [WeedsJS](https://github.com/maxliebscher/WeedsJS)
