@@ -1,0 +1,5 @@
+[
+  { "id": "Tow", "beat": "let-go-1", "phase": "tow", "camera": "Chase", "target": "Follow the rope from the ski to the board", "sound": "Engine under load", "requireMark": "let-go" },
+  { "id": "Drop", "beat": "drop-1", "phase": "riding", "camera": "SWELL override", "target": "Keep the board and the face together", "sound": "Listen across release" },
+  { "id": "Wall", "beat": "wall-1", "phase": "riding", "camera": "SWELL override", "target": "Hold the line along the face", "sound": "Water and spray" }
+]

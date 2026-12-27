@@ -8,6 +8,8 @@ version numbers follow [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- [Three.js cinematic stage](plugins/muriel/skills/compose/examples/stage/README.md) with seeded storm and field scenes, frame cues, rewind checks, GPU stills, silent H.264 export and contact sheets. The jetty weather review shares the runner. An optional ENS example adds chapters to an existing real-time ride and checks both encoded streams.
+
 - **Three.js handoff** (`vocabularies/threejs.md`, Blender review). Compare
   named anchors and mesh bounds in the shared frame. The optional Alignment
   view lists failures first. The new IceMelt tanker example compares a

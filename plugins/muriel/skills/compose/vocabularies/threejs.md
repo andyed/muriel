@@ -5,6 +5,8 @@ cue someone needs to see there. Now remove a layer. Does the sleeve come back
 when you restore the live pose? Does the tower clear the roof when you hide
 a neighbouring building? Each test should tell you where the next edit belongs.
 
+For seeded stills, timed effects and frame-by-frame film export, start with
+the [cinematic stage](../examples/stage/README.md).
 Use [Blender review](../channels/blender.md) for the asset and its delivery.
 Use [spatial](../channels/spatial.md) for depth and composition. For a flat
 diagram with selectable labels, try SVG first. For a moving camera, changing

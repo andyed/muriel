@@ -3,7 +3,7 @@ summary: "Review Blender and procedural 3D assets in the target renderer, from r
 read_when:
   - "Comparing a Blender model with reference images or setting a game asset triangle budget"
   - "Reviewing topology, skin weights, a rigged character pose or foot contact in motion"
-  - "Checking a headless Blender bake, GLB export or Three.js handoff, named anchors and mesh bounds, packed vertex data or a fixed camera"
+  - "Checking a headless Blender bake, GLB export or Three.js handoff, named anchors and mesh bounds, packed vertex data or a fixed camera for the Three.js cinematic stage"
   - "Looking for the El Niño rider, surfboard and coastal landmark experiments or a synchronized 3D before and after viewer and cinematic flyby of Huntington Beach Pier"
   - "Checking aerial footprint alignment or comparing triangles, draw calls and compressed bytes"
 channel: blender
@@ -51,6 +51,11 @@ Start a replacement brief with the opening view, the one pose most likely to
 break, and a short list of things the artist must leave alone.
 
 ## Tooling
+
+For a seeded film or a still at an exact frame, start with the
+[Three.js cinematic stage](../examples/stage/README.md). It shares the review
+camera and encoder. The storm and field examples render from code. The ENS
+example checks an existing game edit against direction cues and preserves its sound.
 
 | Tool | Strength | Recipe |
 |---|---|---|

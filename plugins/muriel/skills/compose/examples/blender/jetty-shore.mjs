@@ -43,9 +43,8 @@ function beachHeight(x, z) {
   if (d < 8) return .09*d + .03*Math.sin(x*.9)*Math.sin(z*1.3);
   return .72 + .6*(1 - Math.exp(-(d - 8)/6)) + .08*Math.sin(x*.4)*Math.sin(z*.3);
 }
-const SEED = 2885;
 
-export default async function jettyShore({ root, THREE: T }) {
+export default async function jettyShore({ root, THREE: T, seed = 2885 }) {
   let weeds;
   try {
     const req = createRequire(join(root, 'package.json'));
@@ -101,7 +100,7 @@ export default async function jettyShore({ root, THREE: T }) {
     const model = jetty();
     model.add(beach());
     if (!planted) return model;
-    const rand = mulberry32(SEED);
+    const rand = mulberry32(seed);
     for (const { species, count, d } of PLANTING) {
       const geometry = weeds.createPlantGeometry(species, { variant: 0, lod: 'mid', maturity: 1, growth: 1 });
       const { roughness, metalness } = geometry.userData.material;
@@ -129,7 +128,7 @@ export default async function jettyShore({ root, THREE: T }) {
   }
 
   const layout = { posts: 5, pitch: 2, batch: true, beach: { size: [80, 70], segments: [80, 70] } };
-  const planted = { ...layout, seed: SEED, lod: 'mid', planting: PLANTING };
+  const planted = { ...layout, seed, lod: 'mid', planting: PLANTING };
   const keys = [[11,4,12],[9,2,3],[2,3,14],[-6,5,-8]].map(eye => ({ eye, target:[0,1,3], fov:42 }));
   return {
     title: 'Test jetty · planted shore',

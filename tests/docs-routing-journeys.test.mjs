@@ -43,6 +43,7 @@ const journeys = [
   ['GLB export Three.js handoff', `${canonical}channels/blender.md`],
   ['Three.js named anchors mesh bounds', `${canonical}channels/blender.md`],
   ['El Niño surfboard foot contact', `${canonical}channels/blender.md`],
+  ['Three.js cinematic stage', `${canonical}channels/blender.md`],
   ['Huntington pier flyby', `${canonical}channels/blender.md`],
   ['aerial footprint alignment', `${canonical}channels/blender.md`],
   ['terrain contours DEM', `${canonical}channels/maps.md`],

@@ -188,22 +188,20 @@ a sun glint, shows sand through the shallows using the beach's own seabed
 depth, and draws a thin swash line at the waterline. The reflection is of
 the sky only; the jetty and plants do not appear in it.
 
-`weather.json` records the recipe, the GPU, the sun vector, package
-versions, a SHA-256 for each still and, for video, one hash over all decoded
-frames plus the MP4's hash. On an M3 Max (ANGLE on Metal, Chrome 159) two
-runs of the command above produced identical stills, identical frames for
-all 96 film frames, and the same MP4 bytes. Another GPU, driver, Chrome or
-FFmpeg build can change the result; compare hashes only between runs on the
-same machine, and prefer the frame hash over the MP4 hash. The script uses
-installed Chrome unless `--browser` names another Playwright channel, asks
-ANGLE for Metal, and warns if WebGL still lands on the SwiftShader CPU
-renderer. Keep this on a local machine with a GPU.
+This review now uses the [cinematic stage](../stage/README.md). It keeps
+`weather.json` alongside `stage.json` with the recipe, GPU, sun vector,
+package versions, still hashes and optional movie hashes. The frame digest
+covers concatenated PNG bytes before encoding. Compare on the same machine
+and toolchain. The stage uses installed Chrome unless `--browser` names
+another Playwright channel. It rejects SwiftShader and requires Metal
+on macOS. Use the stage's [storm shot](../stage/storm.mjs) to see rain,
+directed lightning and scene reflections.
 
 The models are lit from the weather state (sun direction, tint, sunlight
 and ambient) with a standard directional and hemisphere light. AllWeatherJS's
 cloud shadows, aerial perspective and wet surfaces are not applied; see its
 [sky guide](https://github.com/maxliebscher/AllWeatherJS/blob/main/docs/sky.md#lighting-geometry).
-Rain and snow particles are not drawn, so precipitation presets show their
+In this comparison rain and snow particles are off, so precipitation presets show their
 sky only. The beach mesh ends 60 m inland, so a view looking inland shows
 a strip of water at the horizon.
 
