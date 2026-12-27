@@ -8,6 +8,11 @@ version numbers follow [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **Three.js handoff** (`vocabularies/threejs.md`, Blender review). Compare
+  named anchors and mesh bounds in the shared frame. The optional Alignment
+  view lists failures first. The new IceMelt tanker example compares a
+  Blender GLB with the game’s JSON reconstruction.
+
 - **Overlapping outlines** (`channels/svg.md`): mask a rear shape with the
   front shape's painted area, set a tucked join or even gap through the mask's
   stroke width, and check the joins on light and dark backgrounds.

@@ -25,6 +25,7 @@ button[aria-pressed=true]{background:#153638;border-color:var(--accent);color:va
 #shots{display:flex;width:100%;height:100%;align-items:center;justify-content:center}
 #shots img{min-width:0;min-height:0;flex:1;width:100%;height:100%;object-fit:contain}
 #stage span{position:absolute;top:10px;left:10px;padding:5px 11px;background:var(--ink);color:var(--paper);border-radius:3px;pointer-events:none;font-weight:650}
+#stage.pair:not(.stack) span{max-width:calc(50% - 20px);overflow-wrap:anywhere}
 #stage #right{color:var(--accent)}
 #stage.pair #right{left:calc(50% + 10px)}
 #stage.pair:after{content:"";position:absolute;pointer-events:none;left:50%;top:0;bottom:0;width:2px;background:var(--ink)}
@@ -37,8 +38,13 @@ input{font:inherit;min-height:44px;min-width:50px;flex:1;accent-color:var(--acce
 #map{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
 #plan{width:min(100%,65vh);height:auto}
 #legend{flex:1;min-width:min(355px,100%)}
-#cost,#map{border-top:1px solid var(--line);padding:22px 0}
+#alignment,#cost,#map{border-top:1px solid var(--line);padding:22px 0}
 section{overflow-x:auto}
+#alignment th:first-child{overflow-wrap:anywhere}
+#alignment table{max-width:900px}
+#alignment th,#alignment td{padding-block:9px}
+#alignment tr.failed{border-left:3px solid #ffc39e}
+#alignment tr.failed>*{color:#ffc39e;font-weight:700}
 table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;margin-bottom:10px}
 td,th{text-align:right;padding:13px 8px;border-bottom:1px solid #526464}
 th:first-child,td:first-child{text-align:left}
@@ -52,7 +58,7 @@ code{word-break:break-all;font-size:16px}
 <h1 id="title"></h1>
 <div class="row" id="modes" role="group" aria-label="Review mode">
 <button id="model">3D orbit</button><button id="capture" hidden>Captures</button>
-<button id="aerial" hidden>Footprint</button><button id="metrics">Costs</button>
+<button id="aerial" hidden>Footprint</button><button id="checks" hidden>Alignment</button><button id="metrics">Costs</button>
 </div>
 </header>
 <nav id="tools" aria-label="Camera and revision">
@@ -80,6 +86,12 @@ code{word-break:break-all;font-size:16px}
 <button id="toggle" aria-pressed="true">Model outline</button>
 <p id="credit"></p><p><b>Circles</b> mark the model. Crosses mark reference points.</p>
 <div style="overflow:auto"><table id="errors"></table></div><p id="rms"></p></div>
+</section>
+<section id="alignment" hidden>
+<h2 id="summary"></h2>
+<p id="limit"></p>
+<table id="gaps"></table>
+<p>Anchors compare object origins. Bounds use the larger gap between matching minimum and maximum corners in world space. A pass leaves shape, shading and motion for visual review.</p>
 </section>
 <section id="cost" hidden>
 <h2>Full model</h2>

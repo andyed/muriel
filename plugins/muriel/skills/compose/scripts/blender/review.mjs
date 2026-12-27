@@ -6,6 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { compare, digest, measure, register } from './measure.mjs';
 import { flightFrames, validateCamera } from './flight.mjs';
+import { alignment } from './alignment.mjs';
 import { movie } from './movie.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -37,7 +38,7 @@ function snapshot(THREE, root) {
     }
     o.geometry = converted.get(src);
   });
-  return model.toJSON();
+  return model;
 }
 
 // Read encoded pixel sizes without fetching, resampling or writing the inputs.
@@ -111,7 +112,13 @@ async function main() {
     revisions, delta: compare(...revisions), views, studio, flight, frameCount: frames.length,
     scope: 'Visible static meshes, uncropped colour pass. Gzip level 9 per named input. No frame-time estimate.',
   };
-  const payload = { report, frames, models: [snapshot(THREE, before.model), snapshot(THREE, after.model)] };
+  const models = [before, after].map(r => snapshot(THREE, r.model));
+  if (spec.alignment !== undefined) {
+    if (revisions.some(r => typeof r.label !== 'string' || !r.label.trim()))
+      throw Error('Label both revisions for alignment');
+    report.alignment = alignment(THREE, models, spec.alignment);
+  }
+  const payload = { report, frames, models: models.map(model => model.toJSON()) };
   if (args.aerial && !map) throw Error('This adapter does not provide map coordinates');
   if (map) {
     report.map = register(map);
@@ -151,6 +158,11 @@ async function main() {
   writeFileSync(file, html);
   const save = () => writeFileSync(join(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
   save();
+  if (report.alignment && !report.alignment.pass) {
+    const { checks, tolerance, unit } = report.alignment;
+    const failed = checks.filter(c => !c.pass).map(c => c.name + ' ' + c.gap + ' ' + unit);
+    throw Error(`Alignment exceeds ${tolerance} ${unit}: ${failed.join(', ')}. Inspect ${file}`);
+  }
   if (args.video) {
     const { chromium } = req(dependency(req, 'playwright'));
     const browser = await chromium.launch({ channel: args.browser, headless: true,

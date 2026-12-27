@@ -253,6 +253,55 @@ file (3,578 gzip bytes). The tool compresses each named input separately
 at level 9. Line endings can affect these numbers. Measure bundled transfer
 size, textures and frame time separately.
 
+### Check a Blender handoff
+
+The [tanker adapter](tanker.mjs) compares two deliveries of the same IceMelt
+ship. One is a Blender GLB loaded by Three.js. The other is the game's
+`derelictTanker()` reconstructed from JSON. Use a trusted IceMelt checkout
+with its dependencies installed and the matching local J7 bake in
+`out/tanker/derelict-tanker.glb`. Neither project assets nor Blender are
+required for the simpler [test jetty](#try-the-tools-without-the-game).
+
+```sh
+node ../../scripts/blender/review.mjs ./tanker.mjs --root /path/to/icemelt --out /path/to/new-tanker-review
+```
+
+Choose **Alignment** for the tow point and hull parts, then **3D orbit**
+for the waterline stripe and the breach. The two models keep their own materials
+under shared studio lights, outside gameplay. The adapter borrows the
+driver's eyes and targets, with vertical fields of view chosen for this viewer.
+**Costs** compares the two data files alone. It excludes the loader code.
+
+Give each revision a short label for the viewer. Add just the invariants
+you intend to hold. A minimal
+example for the tanker is
+
+```js
+alignment: {
+  unit: 'm', tolerance: 0.0001,
+  anchors: ['tanker-tow'], bounds: ['tanker-hull'],
+},
+```
+
+- Use one shared Y-up frame. Include all parent transforms inside each supplied
+  root. The unit labels that frame. Muriel never scales or fits the models.
+  The tanker's JSON rounds metres to four decimals. A half step on each axis
+  gives a 0.087 mm diagonal allowance, rounded up here to 0.1 mm. Choose a
+  tolerance from your own export precision and the contact you need.
+- Each anchor is the origin of a uniquely named visible node. Each bounds
+  check uses all position entries of one named, non-instanced static mesh,
+  including unused vertices. It excludes children. Compare minimum corners
+  and maximum corners of the world-axis boxes. The larger Euclidean distance
+  is the gap. An anchor uses the direct distance between origins.
+- The CLI writes coordinates, gaps and verdicts to `report.json`. A gap above
+  tolerance returns exit 1 after saving the viewer and report, before video.
+  Missing or ambiguous names and invalid inputs stop the run before output.
+  Inspect the failed rows first. Changing just the tow node's height in one
+  model should fail even if the images and costs match.
+- This samples named invariants. It cannot establish complete part coverage,
+  identical surfaces, shader behavior or contact in motion. Check the
+  [runtime handoff](../../vocabularies/threejs.md) before accepting a revision.
+
 ### Bring a different model
 
 Copy the jetty adapter to your project. Only run adapters and dependencies
@@ -269,6 +318,7 @@ frame for every pose and mesh.
   vertical `fov` in degrees. `flight` gives `keys` with the same pose fields,
   `seconds`, `fps` and even `width` and `height`. Both movie modes use those
   samples. Optional `studio` sets the floor, fog, light and clipping distances.
+- Optional `alignment` checks [named anchors and bounds](#check-a-blender-handoff).
 - Optional `map` supplies `credit`, north-up `extent` [west, south, east, north],
   `size` [width, height], an `outline` and `checks`. Each check gives a `name`,
   a `model` point in the extent's coordinate system and an `observed` pixel

@@ -4,7 +4,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const $ = id => document.getElementById(id);
 const { report, models, frames, image, shots } = JSON.parse($('payload').textContent);
-const { title, views, studio, flight, revisions, map } = report;
+const { title, views, studio, flight, revisions, map, alignment } = report;
 const stage = $('stage'), canvas = $('orbit');
 const camera = new T.PerspectiveCamera(45, 1, studio.near ?? .05, studio.far ?? 5000);
 let mode = 'model', revision = 'both', renderer, controls, scenes;
@@ -30,7 +30,8 @@ function table(id, rows) {
 }
 
 const number = n => n.toLocaleString('en-US');
-table('totals', [['Cost', 'Before', 'After', 'Change'],
+const labels = alignment ? revisions.map(r => r.label) : ['Before', 'After'];
+table('totals', [['Cost', ...labels, 'Change'],
   ...Object.entries({ triangles: 'Triangles', draws: 'Draws per pass', rawBytes: 'Source bytes',
     gzipBytes: 'Gzip bytes' }).map(([key, text]) => {
     const delta = report.delta[key];
@@ -46,6 +47,32 @@ for (const r of revisions) {
     p.textContent = `${f.name} · ${number(f.rawBytes)} bytes · ${number(f.gzipBytes)} gzip bytes`;
     $('files').append(p);
   }
+}
+
+if (alignment) {
+  const { unit, tolerance, checks } = alignment;
+  const failed = checks.filter(c => !c.pass).length;
+  $('checks').hidden = false;
+  $('left').textContent = $('before').textContent = revisions[0].label;
+  $('right').textContent = $('after').textContent = revisions[1].label;
+  if (failed) $('checks').textContent = `Alignment · ${failed} failed`;
+  $('summary').textContent = `${checks.length - failed} of ${checks.length} alignment checks passed`;
+  const mm = unit === 'm' && tolerance < .01;
+  const display = n => mm ? n * 1000 : n;
+  const symbol = mm ? 'mm' : unit;
+  $('limit').textContent = `Allowed gap up to ${display(tolerance)} ${symbol} between ${revisions[0].label} and ${revisions[1].label}.`;
+  function showGap({ gap, pass }) {
+    const value = display(gap);
+    const rounded = Number(value.toPrecision(4));
+    // Don't round a failure down to the allowed limit.
+    return (rounded <= display(tolerance)) === pass ? rounded : value;
+  }
+  const sorted = [...checks].sort((a,b) => a.pass - b.pass || a.kind.localeCompare(b.kind) || b.gap - a.gap);
+  table('gaps', [['Part', 'Check', 'Gap (' + symbol + ')', 'Result'],
+    ...sorted.map(c => [c.name, c.kind, showGap(c), c.pass ? 'Pass' : 'Fail'])]);
+  sorted.forEach((c,i) => {
+    if (!c.pass) $('gaps').rows[i+1].classList.add('failed');
+  });
 }
 
 if (image) {
@@ -201,11 +228,12 @@ function resize() {
 function refresh() {
   if (mode === 'metrics') audit();
   const pair = revision === 'both';
-  for (const id of ['model','capture','metrics','aerial','before','both','after'])
+  for (const id of ['model','capture','checks','metrics','aerial','before','both','after'])
     $(id).setAttribute('aria-pressed', id === mode || id === revision);
+  $('alignment').hidden = mode !== 'checks';
   $('cost').hidden = mode !== 'metrics';
   $('map').hidden = mode !== 'aerial';
-  stage.hidden = $('tools').hidden = $('status').hidden = ['metrics','aerial'].includes(mode);
+  stage.hidden = $('tools').hidden = $('status').hidden = ['checks','metrics','aerial'].includes(mode);
   $('playback').hidden = $('move').hidden = canvas.hidden = mode !== 'model';
   $('shots').hidden = mode !== 'capture';
   $('left').hidden = revision === 'after';
@@ -224,7 +252,7 @@ function refresh() {
 views.forEach(v => $('view').add(new Option(v.name, v.id)));
 $('view').onchange = () => { resetView(); refresh(); };
 $('reset').onclick = resetView;
-for (const id of ['model','capture','metrics','aerial']) {
+for (const id of ['model','capture','checks','metrics','aerial']) {
   $(id).onclick = () => { pause(); mode = id; refresh(); };
 }
 for (const id of ['before','both','after']) {

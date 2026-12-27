@@ -41,6 +41,7 @@ const journeys = [
   ['faceted filters counts', `${canonical}references/faceted-exploration.md`],
   ['Blender rig skin weights', `${canonical}channels/blender.md`],
   ['GLB export Three.js handoff', `${canonical}channels/blender.md`],
+  ['Three.js named anchors mesh bounds', `${canonical}channels/blender.md`],
   ['El Niño surfboard foot contact', `${canonical}channels/blender.md`],
   ['Huntington pier flyby', `${canonical}channels/blender.md`],
   ['aerial footprint alignment', `${canonical}channels/blender.md`],

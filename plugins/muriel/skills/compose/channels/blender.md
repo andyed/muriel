@@ -3,7 +3,7 @@ summary: "Review Blender and procedural 3D assets in the target renderer, from r
 read_when:
   - "Comparing a Blender model with reference images or setting a game asset triangle budget"
   - "Reviewing topology, skin weights, a rigged character pose or foot contact in motion"
-  - "Checking a headless Blender bake, GLB export or Three.js handoff against the intended appearance"
+  - "Checking a headless Blender bake, GLB export or Three.js handoff, named anchors and mesh bounds, packed vertex data or a fixed camera"
   - "Looking for the El Niño rider, surfboard and coastal landmark experiments or a synchronized 3D before and after viewer and cinematic flyby of Huntington Beach Pier"
   - "Checking aerial footprint alignment or comparing triangles, draw calls and compressed bytes"
 channel: blender
@@ -44,6 +44,11 @@ Pick the channel by the question still open. Use [spatial](spatial.md) for
 depth and composition across a scene, [maps](maps.md) for measured terrain and
 coordinate frames, [interactive](interactive.md) for camera controls and
 [video](video.md) for sequencing.
+
+For Three.js, use the [handoff field guide](../vocabularies/threejs.md) to
+decide what to bake, what the host must keep and how to isolate a bad frame.
+Start a replacement brief with the opening view, the one pose most likely to
+break, and a short list of things the artist must leave alone.
 
 ## Tooling
 
@@ -114,6 +119,12 @@ frame time on the target device as relevant. Change one cost at a time. Try
 removing hidden faces, baking detail or compressing a copy. Recheck close and
 distant views, silhouettes and animated joints with the real loader. Record
 which cost improved and any visual loss. Leave unmeasured performance open.
+
+If two builds must agree on attachment points or extents, add
+[alignment checks](../examples/blender/README.md#check-a-blender-handoff).
+Pick the named parts before editing. A tow point can move without changing a
+single triangle. Conversely, a rail can disappear between two unchanged ends.
+Check placement numerically and inspect the whole span in the shared view.
 
 ### 4. Show the decision
 

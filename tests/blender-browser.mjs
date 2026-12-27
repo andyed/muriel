@@ -72,6 +72,16 @@ try {
   await page.keyboard.press('End');
   assert.equal(+await page.inputValue('#frame'), report.frameCount-1);
   await verify('flyby');
+  assert.equal(await page.isVisible('#checks'), !!report.alignment);
+  if (report.alignment) {
+    await page.focus('#checks');
+    await page.keyboard.press('Enter');
+    await verify('alignment');
+    const failures = report.alignment.checks.filter(c => !c.pass);
+    assert.equal(await page.locator('#gaps tr').count(), report.alignment.checks.length + 1);
+    assert.equal(await page.locator('#gaps .failed').count(), failures.length);
+    if (failures.length) assert.match(await page.textContent('#gaps tr:nth-child(2)'), /Fail/);
+  }
   await page.click('#metrics');
   await verify('costs');
   assert.match(await page.textContent('#audit'), /WebGL confirmed/);
@@ -94,6 +104,17 @@ try {
   }
   await page.click('#metrics');
   await verify('mobile-costs');
+  if (report.alignment) {
+    const touch = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
+    await touch.goto(page.url());
+    await touch.tap('#checks');
+    assert.ok(await touch.isVisible('#summary'));
+    await touch.tap('#model');
+    assert.ok(await touch.isVisible('#orbit'));
+    await touch.close();
+    await page.click('#checks');
+    await verify('mobile-alignment');
+  }
   assert.deepEqual(errors, []);
   console.log('Passed offline review, shared camera, keyboard, playback, controls and narrow layout', report.title);
 } finally { await browser.close(); }
