@@ -19,6 +19,9 @@ shared domains, timestamps, or gaps. Use it for finite, regularly spaced shape
 previews with nearby units/window/range, and use SVG or the host chart renderer
 when those limitations would change the interpretation.
 
+For layout sketches of a screen, not data, read
+[ASCII wireframes](../references/ascii-wireframes.md).
+
 ## Design rules
 
 - **Label every number.** Units and context required (the universal rule applies here too — a chart with unlabeled axes is worse than no chart).

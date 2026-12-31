@@ -289,6 +289,9 @@ Optional deep references:
   journeys before arranging a multi-step flow.
 - [`references/goms.md`](references/goms.md) — choose CMN-GOMS, KLM, NGOMSL, or
   CPM-GOMS when procedure structure or a timing prediction changes the design.
+- [`references/ascii-wireframes.md`](references/ascii-wireframes.md) — sketch
+  competing layouts or methods as text wireframes with a shared legend, each
+  with its method written underneath, before a mockup exists.
 - [`references/flow-patterns.md`](references/flow-patterns.md) — known failures
   that only show across a flow's states (relabel under the finger, one
   indicator for two quantities, stale results), each with a fix, a source, and

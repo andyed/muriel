@@ -8,6 +8,12 @@ version numbers follow [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **ASCII wireframes** (`references/ascii-wireframes.md`): sketch competing
+  layouts or methods for one screen as text, with a shared legend and size
+  envelope, and write each variant's method under its drawing. The legend,
+  sizes and hand-off notes are adapted from humbleteam/ascii-wireframes (MIT);
+  see `THIRD_PARTY_NOTICES.md`.
+
 - [Three.js cinematic stage](plugins/muriel/skills/compose/examples/stage/README.md) with seeded storm and field scenes, frame cues, rewind checks, GPU stills, silent H.264 export and contact sheets. The jetty weather review shares the runner. An optional ENS example adds chapters to an existing real-time ride and checks both encoded streams.
 
 - **Three.js handoff** (`vocabularies/threejs.md`, Blender review). Compare

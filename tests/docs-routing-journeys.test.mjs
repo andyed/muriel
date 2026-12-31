@@ -33,6 +33,7 @@ const journeys = [
   ['task observation', `${canonical}references/task-observation.md`],
   ['multi step workflow', `${canonical}references/task-analysis.md`],
   ['GOMS timing', `${canonical}references/goms.md`],
+  ['ASCII wireframes layout options', `${canonical}references/ascii-wireframes.md`],
   ['human evidence workload', `${canonical}references/human-capabilities.md`],
   ['information access costs', `${canonical}references/microstrategies.md`],
   ['design synthesis', `${canonical}references/design-synthesis.md`],

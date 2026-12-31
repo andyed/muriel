@@ -497,6 +497,57 @@ SOFTWARE.
 
 ---
 
+## ascii-wireframes (wireframe legend, size envelope, hand-off notes)
+
+`plugins/muriel/skills/compose/references/ascii-wireframes.md` adapts four
+parts of the `ascii-wireframes` skill's `SKILL.md`, reworded:
+
+- the control legend (primary and secondary buttons, link, input, checkbox,
+  radio, dropdown, toggle, named icon, image region, active tab, repeating
+  rows, below-the-fold marker, and the borrow-the-nearest-mark rule);
+- the size envelope (55–65 columns for a phone and as the default, 66–80 for
+  desktop, 8–20 lines, one width per set);
+- the rule that a variant differing only in colour, spacing or type is a
+  restyle, with the two-to-five range and the furthest-apart pick;
+- the hand-off notes on which marks are abbreviations, not measurements.
+
+muriel changed the frame and overlay characters to box-drawing, added the
+method line under each sketch with its link to task analysis and GOMS, and
+replaced the source's ban on rationale with a rule that a recommendation names
+its basis. The source's variant-count arbitration and its hand-off to the
+`html-mockup` and `extract-design-tokens` skills were not adopted. No file is
+copied verbatim.
+
+- Source: https://github.com/humbleteam/ascii-wireframes
+- Version: commit `e5a2a5d` (2026-12-27)
+- License: MIT
+
+```
+MIT License
+
+Copyright (c) 2026 Humbleteam
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+---
+
 ## stitch-skills (prose DESIGN.md fixtures, two named bans)
 
 Two test fixtures are **verbatim copies** of example DESIGN.md files from

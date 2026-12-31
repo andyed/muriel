@@ -163,6 +163,7 @@ review and media export.
 |---|---|
 | Which work should the interface support? | Goal and method analysis here; consult people or domain evidence for uncertain requirements |
 | Which routes exist, and when is each right? | Explicit methods and selection rules; formalize with [GOMS](goms.md) if needed |
+| Which layout carries each method? | [ASCII wireframes](ascii-wireframes.md), one per method, before a mockup |
 | Can a first-time user find their way? | [Walk first use](#walk-first-use), then observe representative first use |
 | Which specified routine is faster in practiced use? | [KLM or CPM-GOMS](goms.md), with stated assumptions and sensitivity |
 | Does overlap or repeated information access change the routine? | [Microstrategies](microstrategies.md); CPM-GOMS when dependencies are defensible |
