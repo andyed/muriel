@@ -14,6 +14,6 @@
   },
   "files": ["index.mjs", "headless.mjs", "clock.mjs", "host.mjs", "README.md", "VENDORED.md", "vendor/allweatherjs"],
   "peerDependencies": {
-    "three": ">=0.185.1 <0.188"
+    "three": ">=0.185.1 <0.189"
   }
 }

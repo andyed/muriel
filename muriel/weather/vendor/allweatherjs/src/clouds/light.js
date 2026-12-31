@@ -166,7 +166,7 @@ vec3 lightCloud(float depth,float localDensity,float h,float mu,float front,floa
   float rim=pow(facing,11.)*.455+pow(facing,132.)*1.52+pow(facing,690.)*1.67;
   float lobe=.74+.135*mu*mu+rim;${twoLobes?`
   // A second, backward lobe gives relief to clouds opposite the sun.
-  float behind=smoothstep(.2,-.8,mu);
+  float behind=1.-smoothstep(-.8,.2,mu);
   lobe+=.5*max(0.,.91/pow(1.09+.6*mu,1.5)-1.);`:''}
   float scatter=dot(penetration,vec3(2.1*lobe,.59+.224*rim,.095));
   float softened=.78+.22*smoothstep(.0,.48,localDensity);

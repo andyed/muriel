@@ -19,6 +19,8 @@ export function gpuTornado(u, volume) {
     values.push(image, sampler(image))
   }
   const material = new NodeMaterial()
+  // Like the WebGL material: the march applies its own haze.
+  material.fog = false
   const corner = uv().mul(2).sub(1)
   const position = input('planeCentre', 'vec3')
     .add(input('planeX', 'vec3').mul(corner.x)).add(input('planeY', 'vec3').mul(corner.y))

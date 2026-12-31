@@ -445,9 +445,18 @@ export function weatherMixer(rate, seed, initial) {
     render,
     update(state) { target = state },
     strike(flash) {
-      if (flash.strength > 0 && thunder.length < 8) {
-        thunder.push(discharge(flash, rate, (bolts() * 4294967296) | 0))
-      }
+      if (!flash || thunder.length >= 8) return
+      const { arrival, distance, pan, strength } = flash
+      // A non-finite arrival would never leave the queue and its envelope
+      // would turn every following sample into NaN. Ignore unusable events
+      // and clamp the rest like the controller does before posting them.
+      if (!Number.isFinite(arrival) || !Number.isFinite(strength) || strength <= 0) return
+      thunder.push(discharge({
+        arrival: Math.max(0, arrival),
+        distance: Number.isFinite(distance) ? Math.max(0, distance) : 1200,
+        pan: Number.isFinite(pan) ? Math.min(1, Math.max(-1, pan)) : 0,
+        strength: Math.min(1, strength)
+      }, rate, (bolts() * 4294967296) | 0))
     }
   }
 }

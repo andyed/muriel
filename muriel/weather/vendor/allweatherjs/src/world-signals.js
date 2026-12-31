@@ -56,7 +56,7 @@ export function createWeatherModule({
   cadence = 1,
   createWeatherState,
 } = {}) {
-  let state = null;
+  let state = null, retired = false;
 
   return {
     id,
@@ -74,10 +74,13 @@ export function createWeatherModule({
     ],
 
     init(ctx) {
+      if (state && typeof state.dispose === 'function') state.dispose();
+      retired = false;
       state = typeof createWeatherState === 'function' ? createWeatherState(ctx) : null;
     },
 
     update(dt, ctx) {
+      if (retired) return;
       if (!state && typeof createWeatherState === 'function') {
         state = createWeatherState(ctx);
       }
@@ -96,6 +99,7 @@ export function createWeatherModule({
         state.dispose();
       }
       state = null;
+      retired = true;
     },
   };
 }

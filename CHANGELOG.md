@@ -6,7 +6,19 @@ version numbers follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- **AllWeatherJS** (`muriel/weather/vendor/allweatherjs/`) updated from
+  `8e715ff` to `fcc75ac`, still 0.3.0 and unchanged from upstream. Fixes
+  local rain at start and on resampling, the thunder queue, lightning
+  contact, scene fog on WebGPU materials and per-frame allocations, and adds
+  input validation. The peer range now allows Three.js 0.188.
+
 ### Added
+
+- **Drag release rule** (`references/motion-craft.md`) and a render-metadata
+  note (`channels/blender.md`), from a re-review of loouis/skills (MIT) at
+  `d570fd8`; no upstream code is included.
 
 - **ASCII wireframes** (`references/ascii-wireframes.md`): sketch competing
   layouts or methods for one screen as text, with a shared legend and size

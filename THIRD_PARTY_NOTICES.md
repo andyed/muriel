@@ -586,7 +586,7 @@ runtime (`src/`), README, guides (`docs/*.md`) and LICENSE. Muriel's own code in
 and edits nothing under `vendor/`. See `muriel/weather/VENDORED.md`.
 
 - Source: https://github.com/maxliebscher/AllWeatherJS
-- Version: 0.3.0, commit `8e715ffa6f6e8761f96f9fff88a0ad16f54db00a`
+- Version: 0.3.0, commit `fcc75ac9be2605d47d7d13066182d4a1203cd855`
 - License: MIT
 
 ```

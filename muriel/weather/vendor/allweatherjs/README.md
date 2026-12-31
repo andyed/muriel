@@ -2,6 +2,16 @@
 <p align="center">Procedural skies, rain, snow and stereo sound for <strong>Three.js</strong> · WebGPU &amp; WebGL 2</p>
 
 <p align="center">
+  <a href="https://github.com/maxliebscher/AllWeatherJS/stargazers"><img src="https://img.shields.io/github/stars/maxliebscher/AllWeatherJS?style=flat-square&amp;labelColor=1e2433&amp;color=d9ae74" alt="GitHub stars"></a>
+  <a href="https://github.com/maxliebscher/AllWeatherJS/releases"><img src="https://img.shields.io/github/package-json/v/maxliebscher/AllWeatherJS?style=flat-square&amp;labelColor=1e2433&amp;color=434b63&amp;label=version" alt="Version"></a>
+  <a href="https://github.com/maxliebscher/AllWeatherJS/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-434b63?style=flat-square&amp;labelColor=1e2433" alt="License MIT"></a>
+  <a href="https://threejs.org"><img src="https://img.shields.io/badge/three.js-r185%E2%80%93r188-434b63?style=flat-square&amp;labelColor=1e2433&amp;logo=threedotjs" alt="three.js r185 to r188"></a>
+  <a href="https://maxliebscher.github.io/AllWeatherJS/"><img src="https://img.shields.io/badge/WebGL%202%20%2B%20WebGPU-434b63?style=flat-square&amp;labelColor=1e2433" alt="WebGL 2 and WebGPU"></a>
+  <a href="https://maxliebscher.github.io/AllWeatherJS/"><img src="https://img.shields.io/badge/live-demo-434b63?style=flat-square&amp;labelColor=1e2433" alt="Live demo"></a>
+  <a href="https://github.com/sponsors/maxliebscher"><img src="https://img.shields.io/badge/%E2%99%A5-sponsor-d9ae74?style=flat-square&amp;labelColor=1e2433" alt="Sponsor"></a>
+</p>
+
+<p align="center">
   <a href="https://maxliebscher.github.io/AllWeatherJS/"><img src="docs/media/open-lab.svg" width="328" alt="Launch live demo"></a>
 </p>
 
@@ -97,7 +107,7 @@ Install the source from GitHub with a compatible Three.js version. For reproduci
 npm install three@0.185.1 github:maxliebscher/AllWeatherJS
 ```
 
-The package is ESM. Use one copy of Three.js across the renderer, node materials and your application. The supported range is `>=0.185.1 <0.188`.
+The package is ESM. Use one copy of Three.js across the renderer, node materials and your application. The supported range is `>=0.185.1 <0.189`.
 
 ```js
 import * as THREE from 'three'

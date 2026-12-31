@@ -1,9 +1,9 @@
 # Vendored: AllWeatherJS
 
 - Upstream: https://github.com/maxliebscher/AllWeatherJS
-- Version 0.3.0, commit `8e715ffa6f6e8761f96f9fff88a0ad16f54db00a` (2026-12-20)
+- Version 0.3.0, commit `fcc75ac9be2605d47d7d13066182d4a1203cd855` (2026-12-31)
 - License: MIT, Copyright (c) 2026 Max Liebscher and AllWeatherJS contributors (`vendor/allweatherjs/LICENSE`; also in muriel's `THIRD_PARTY_NOTICES.md`)
-- Peer: three `>=0.185.1 <0.188`
+- Peer: three `>=0.185.1 <0.189`
 
 ## What is here
 

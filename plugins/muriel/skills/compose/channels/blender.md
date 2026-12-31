@@ -140,6 +140,9 @@ the visible problem, change, observed result and remaining uncertainty.
 Separate measurements, visual judgment and evidence from people using the
 result. Retain the capture recipe with the files.
 
+Before publishing a render, keep the working scene's path out of the image
+metadata: set `scene.render.use_stamp_filename = False`.
+
 For static meshes, start with the [review adapter](../examples/blender/README.md#4-huntington-beach-pier).
 
 1. **Match the cameras.** Orbit both models together. Switch between full views

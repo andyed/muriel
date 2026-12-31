@@ -1,5 +1,5 @@
 export {layerPath,airProfile,transmission,aerialPerspective} from './air.js';
-export {createWeather,createStormFront,createStrikeTimeline,presets,nextWeather,sunPosition} from './weather.js';
+export {createWeather,createStormFront,createStrikeTimeline,createVortex,presets,nextWeather,sunPosition} from './weather.js';
 export {stormFieldGLSL,stormBendGLSL,writeStormUniforms} from './storm-front.js';
 export {createLightning} from './lightning.js';
 export {createDirectedStrikes} from './directed-strikes.js';

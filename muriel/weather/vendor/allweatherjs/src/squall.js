@@ -232,19 +232,28 @@ const sprayCapacity={low:4600,medium:8200,high:12800};
 const leaves=246;
 const unit=value=>Number.isFinite(value)?Math.min(1,Math.max(0,value)):0;
 export async function createSquall(renderer){
+  if(!renderer||(!renderer.isWebGLRenderer&&!renderer.isWebGPURenderer&&!renderer.domElement))
+    throw new TypeError('Supply a Three.js renderer');
   const native=renderer.isWebGPURenderer;
+  if(native){
+    await renderer.init?.();
+    if(renderer.backend&&!renderer.backend.isWebGPUBackend)
+      throw new Error('Use WebGLRenderer when native WebGPU is unavailable');
+  }
   const material=native?(await import('./gpu/squall.js')).gpuSpray:glMaterial;
   const eye=new Vector3(),across=new Vector3(),upward=new Vector3(),back=new Vector3();
   const spray=new Vector4(),transport=new Vector4(),optic=new Vector4(),storm=new Vector4(),radiance=new Vector4(),surface=new Vector4();
   const spark=new Vector4();
   const u=Object.fromEntries(Object.entries({eye,across,upward,back,spray,transport,optic,storm,radiance,surface,spark})
     .map(([k,value])=>[k,{value}]));
-  let mesh,owner,windX=0,windZ=0,last;
+  let mesh,owner,windX=0,windZ=0,last,disposed=false;
   function attach(root){
+    if(!root?.isObject3D)throw new TypeError('Supply a Three.js scene or group');
     // Three caches a WebGPU uniform group per render scene. Release the
     // old scene binding before reparenting, keeping the seeded geometry.
     if(mesh&&owner!==root&&native)mesh.material.dispose();
     owner=root;
+    disposed=false;
     if(mesh)owner.add(mesh);
   }
   function prepare(){
@@ -270,11 +279,20 @@ export async function createSquall(renderer){
     owner.add(mesh);
   }
   function advect(s,dt){
+    if(!s||!Number.isFinite(s.windX)||!Number.isFinite(s.windZ))
+      throw new TypeError('Expected a weather state with finite windX and windZ');
+    if(!Number.isFinite(dt)||dt<0)throw new RangeError('Expected non-negative seconds');
     if(last!==s){windX=windZ=0;last=s}
     windX+=s.windX*dt;windZ+=s.windZ*dt;
   }
   function update(camera,s,theme,quality,optics){
+    if(disposed)return;
+    if(!camera?.isCamera)throw new TypeError('Supply a Three.js camera');
+    if(!s||typeof s!=='object'||!['rain','snow','wind','night','charge','time','windX','windZ'].every(key=>Number.isFinite(s[key])))
+      throw new TypeError('Expected a weather state with finite rain, snow, wind, night, charge, time, windX and windZ');
     if(!Object.hasOwn(capacity,quality))throw new RangeError('Unknown squall quality');
+    if(optics?.height!==undefined&&(!Number.isFinite(optics.height)||optics.height<=0))
+      throw new RangeError('Expected a positive output height in pixels');
     const rain=s.rain,snow=s.snow;
     const level=Math.max(rain,snow),cold=snow>rain?1:0;
     const intensity=Math.min(1,Math.max(0,(level-.14)/.86));
@@ -292,7 +310,10 @@ export async function createSquall(renderer){
       if(mesh)mesh.visible=false;
       return;
     }
-    if(!mesh)prepare();
+    if(!mesh){
+      if(!owner)throw new Error('Attach a scene or group before updating the squall');
+      prepare();
+    }
     mesh.visible=true;mesh.geometry.instanceCount=leaves+count+fresh;
     camera.updateMatrixWorld();
     eye.setFromMatrixPosition(camera.matrixWorld);
@@ -319,9 +340,11 @@ export async function createSquall(renderer){
     radiance.set(brightness*.88,brightness*.957,brightness,petals?-1:cold);
   }
   function dispose(){
+    disposed=true;
+    owner=last=undefined;
     if(!mesh)return;
     mesh.removeFromParent();mesh.geometry.dispose();mesh.material.dispose();
-    mesh=owner=last=undefined;
+    mesh=undefined;
   }
   return {advect,attach,update,dispose,get count(){return mesh?.visible?mesh.geometry.instanceCount:0}};
 }

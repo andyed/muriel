@@ -37,6 +37,7 @@ function makePass(renderer, refs, source, pass) {
   const material = new NodeMaterial()
   material.name = 'AllWeatherJS ' + pass
   material.depthWrite = material.depthTest = false
+  material.fog = false
   material.side = DoubleSide
   // Invert the offscreen raster once. UV (0,0) then addresses the first
   // texel on both APIs, including the smaller moving viewport at (0,0).

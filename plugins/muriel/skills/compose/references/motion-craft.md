@@ -107,6 +107,13 @@ currently visible position rather than restarting a clip. Do not add cosmetic
 lag to direct manipulation; any scheduled settling follows the existing motion
 policy. A horizontal sweep cannot also represent independent vertical variation.
 
+A drag that comes to rest on a stop, such as a carousel or a card stack, needs
+a release rule. Carry the last velocity a short, bounded distance, then settle
+on the nearest stop without overshoot. Damp by elapsed time so the settle does
+not depend on frame rate. Check a reversed flick, a hold before release, the
+wrap between last and first in both directions, and a resize in motion. Under
+reduced motion, snap on release.
+
 Keep product state in its canonical owner. A media manifest may describe frames,
 segment boundaries, and mappings to existing state IDs; it must not become a
 second application state machine. Derive media times from the processed output
@@ -262,7 +269,7 @@ smallest delivery size. Preserve the complete static alternative.
 
 ## Sources and adaptation
 
-Craft inspiration, reviewed 2026-10-16, 2026-10-24, and 2026-10-26; these are design
+Craft inspiration, reviewed 2026-10-16, 2026-10-24, 2026-10-26, and 2026-12-30; these are design
 precedents rather than empirical authority for numerical limits. The guidance
 above is written for Muriel; no upstream code, media, or dependencies are
 included.
@@ -293,6 +300,11 @@ included.
   device-ratio cap and per-figure ramps are not adopted; Muriel's timing comes
   from `muriel.motion`. The `inkFor` inversion is a three-line identity of
   normal compositing, restated here.
+
+- **loouis/skills — threejs-curved-deck:**
+  [gesture and check sections](https://github.com/loouis/skills/blob/d570fd8/skills/3d/threejs/threejs-curved-deck/SKILL.md)
+  inform the release rule for a drag that rests on a stop and its checks. Its
+  camera distance, mesh density, bend constants and shaders are not adopted.
 
 - **elayadesign/ai-design-skills — design-to-motion:**
   [story loops](https://github.com/elayadesign/ai-design-skills/blob/main/skills/design-to-motion/SKILL.md#b4-story-loops-the-main-act),

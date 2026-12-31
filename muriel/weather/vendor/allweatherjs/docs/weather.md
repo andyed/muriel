@@ -87,11 +87,11 @@ With `shower`, `rain` sets the regional strength even when `localRain` is false.
 
 ## Live controls
 
-`weather.set(name)` transitions to one of `clear`, `fair`, `cloudy`, `fog`, `drizzle`, `rain`, `storm` or `snow`. `weather.set({clouds: .55, speed: 6})` patches the current goal. The other targets keep their values. `weather.preset` is the name of the most recently requested goal or `'custom'`. The read-only preset definitions are exported as `presets`.
+`weather.set(name)` transitions to one of `clear`, `fair`, `cloudy`, `fog`, `drizzle`, `rain`, `storm` or `snow`. `weather.set({clouds: .55, speed: 6})` patches the current goal. The other targets keep their values. An empty patch changes nothing and leaves a running storm front in place. `weather.preset` is the name of the most recently requested goal or `'custom'`. The read-only preset definitions are exported as `presets`.
 
 - `clouds`, `rain`, `snow`, `fog` and `storm` are clamped to [0, 1]. `speed` is clamped to [0, 45] m/s. Rain and snow can coexist. Setting storm intensity alone controls lightning activity, without forcing a particular cloud cover.
 - The second argument `{immediate: true}` jumps the specified controls. Materials retain their moisture and snow history. Call `update(0, observer)` to resample local rain after an edit or a teleport.
-- `weather.setDirection(degrees)` changes the bearing without rotating or teleporting the entire cloud field. `setHour(hour)` changes the solar hour without rolling the day. Both are immediate.
+- `weather.setDirection(degrees)` changes the bearing without rotating or teleporting the entire cloud field. `setHour(hour)` changes the solar hour without rolling the day. Both are immediate; `setDirection` also resamples local rain at the last observer, as the cloud field's wind drift changes.
 - `weather.update(dt, observer)` accepts 0 to 86,400 seconds. Pass a world-space position with finite `x` and `z`. The default observer is the world origin. For parented cameras use `camera.getWorldPosition(eye)`.
 - `nextWeather({season, hour, day, weather}, index)` is the deterministic transition rule. Supply a changing integer index and the current named weather. A host with its own calendar can leave `forecastEvery` disabled and call this function explicitly.
 
@@ -145,7 +145,7 @@ const weatherModule = createWeatherModule({
 })
 ```
 
-The adapter passes the context to the wrapper, which passes only the position to the weather controller. Advance the clock once per tick. The bridge writes finite values to a `set(name, value)` target. It maps the observer's rain and snow to `rainIntensity` and `snowIntensity`, normalized snow cover to `snowDepth`, and the reference speed in m/s to `windSpeed`. It also forwards `wetness`. A host can supply `windDir` or `temperatureC` in a snapshot. Missing values leave existing signals untouched.
+The adapter passes the context to the wrapper, which passes only the position to the weather controller. Advance the clock once per tick. Calling `init` again disposes any state the module already holds, `dispose` releases the current state, and an update after `dispose` is ignored until `init` is called again. The bridge writes finite values to a `set(name, value)` target. It maps the observer's rain and snow to `rainIntensity` and `snowIntensity`, normalized snow cover to `snowDepth`, and the reference speed in m/s to `windSpeed`. It also forwards `wetness`. A host can supply `windDir` or `temperatureC` in a snapshot. Missing values leave existing signals untouched.
 
 ## Moving storm front
 

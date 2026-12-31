@@ -5,6 +5,7 @@ const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const ease=x=>x*x*(3-2*x);
 const gravity=9.81,rho=1.15;
 const flare=2.3;
+const axes=['x','z'],traits=['wind','radius','moisture'];
 
 function ordered(keys,names,label){
   if(!Array.isArray(keys)||!keys.length)throw new TypeError('Expected '+label+' keys');
@@ -43,7 +44,8 @@ export function createVortex({path=[{time:0,x:0,z:0}],life=[{time:0}],groundAt,c
     if(track.length===1){out.x=track[0].x;out.z=track[0].z;return}
     const i=bracket(track,time),a=track[i],b=track[i+1],d=b.time-a.time;
     const u=clamp((time-a.time)/d),u2=u*u,u3=u2*u;
-    for(const k of ['x','z']){
+    for(let n=0;n<axes.length;n++){
+      const k=axes[n];
       out[k]=(2*u3-3*u2+1)*a[k]+(u3-2*u2+u)*d*slope(i,k)+(3*u2-2*u3)*b[k]+(u3-u2)*d*slope(i+1,k);
     }
   }
@@ -55,7 +57,7 @@ export function createVortex({path=[{time:0,x:0,z:0}],life=[{time:0}],groundAt,c
     out.y=Number.isFinite(y)?y:0;
     const i=bracket(keys,time),a=keys[i],b=keys[i+1]??a;
     const u=b===a?0:ease(clamp((time-a.time)/(b.time-a.time)));
-    for(const k of ['wind','radius','moisture'])out[k]=a[k]+(b[k]-a[k])*u;
+    for(let n=0;n<traits.length;n++){const k=traits[n];out[k]=a[k]+(b[k]-a[k])*u}
     out.time=time;out.cloudBase=cloudBase;
     out.leanX=lean.x;out.leanZ=lean.z;out.sway=sway*out.radius;out.phase=phase;
     out.dust=ease(clamp((out.wind-24)/34));
@@ -117,26 +119,27 @@ function random(a,b){
   return ((x^x>>>15)>>>0)/4294967296;
 }
 const start={};
+// The numbers of one flight: a new seed for every cycle of a piece.
+const roll=(id,cycle,k)=>random(id+104729*(cycle&0xffff),k);
 /** One piece of debris at any time. Each piece repeats short flights with a
  * new seed: picked up at the ring, carried up, thrown outwards, dropped. */
 export function debrisAt(vortex,index,time,now,out={}){
   const id=vortex.seed*7919+index,life=3.2+4.6*random(id,1);
   const clock=time/life+random(id,2),cycle=Math.floor(clock),u=clock-cycle,age=u*life;
-  const roll=k=>random(id+104729*(cycle&0xffff),k);
   vortex.at(time-age,start);
-  out.live=roll(3)<start.dust;
+  out.live=roll(id,cycle,3)<start.dust;
   if(!out.live)return out;
-  const heavy=roll(4),top=start.radius*(.12+2.5*roll(5)**2.2*(1-.6*heavy));
+  const heavy=roll(id,cycle,4),top=start.radius*(.12+2.5*roll(id,cycle,5)**2.2*(1-.6*heavy));
   const height=top*4*u*(1-u)*(1.25-.5*u);
-  const spread=(.75+.5*roll(6))+u*u*(.5+2.6*roll(7));
+  const spread=(.75+.5*roll(id,cycle,6))+u*u*(.5+2.6*roll(id,cycle,7));
   // Pieces lag the air and slow down as they leave the ring.
   const turns=start.wind*(.82-.35*heavy)/start.radius*age/(1+.9*u*u);
-  const angle=2*Math.PI*roll(8)+turns;
+  const angle=2*Math.PI*roll(id,cycle,8)+turns;
   const c=column(now,height,probe),r=now.radius*spread;
   out.x=c.x+r*Math.cos(angle);out.z=c.z-r*Math.sin(angle);
   out.y=now.y+height;out.height=height;
-  out.heavy=heavy;out.pick=roll(9);out.size=roll(10);
-  out.spinA=roll(11)*6.3+age*(2+7*roll(12));out.spinB=roll(13)*6.3+age*(1+5*roll(14));
+  out.heavy=heavy;out.pick=roll(id,cycle,9);out.size=roll(id,cycle,10);
+  out.spinA=roll(id,cycle,11)*6.3+age*(2+7*roll(id,cycle,12));out.spinB=roll(id,cycle,13)*6.3+age*(1+5*roll(id,cycle,14));
   out.appear=clamp(u*14)*clamp((1-u)*14);
   return out;
 }

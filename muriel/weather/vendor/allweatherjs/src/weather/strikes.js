@@ -7,6 +7,7 @@ const ease=x=>x*x*(3-2*x);
 const finite=p=>p&&[p.x,p.y,p.z].every(Number.isFinite);
 const point=p=>Object.freeze({x:p.x,y:p.y,z:p.z});
 const hot=[.82,.89,1],cool=[.46,.5,1];
+const copied=['age','leader','bolt','returnStroke','impact','afterglow','charge'];
 
 function envelope(age,{ignition,discharge,afterglow},strength,out){
   const live=age>=-ignition&&age<discharge+afterglow;
@@ -115,7 +116,9 @@ export function createStrikeTimeline({strikes=[],lightPoints=3,groundAt}={}){
     envelope(seconds-event.time,event,event.strength,out);
     const fade=1-(1-out.cooling)**2;
     out.color??={};
-    for(const [i,k] of ['r','g','b'].entries())out.color[k]=hot[i]+(cool[i]-hot[i])*fade;
+    out.color.r=hot[0]+(cool[0]-hot[0])*fade;
+    out.color.g=hot[1]+(cool[1]-hot[1])*fade;
+    out.color.b=hot[2]+(cool[2]-hot[2])*fade;
     if(out.points)for(const p of out.points)p.intensity=out.intensity/out.points.length;
     if(out.contact)out.contact.intensity=out.impact;
     if(out.cloud)out.cloud.intensity=out.charge;
@@ -125,6 +128,7 @@ export function createStrikeTimeline({strikes=[],lightPoints=3,groundAt}={}){
   // Records are complete and dark before the first call to setTime().
   events.forEach((event,i)=>sample(event.from-1,i));
   function setTime(seconds){
+    if(!Number.isFinite(seconds))throw new TypeError('Expected finite seconds');
     for(let i=0;i<events.length;i++)sample(seconds,i);
     time=seconds;
     return lights;
@@ -136,7 +140,7 @@ export function createStrikeTimeline({strikes=[],lightPoints=3,groundAt}={}){
     for(let i=0;i<lights.length;i++)if(lights[i].active&&(best<0||lights[i].charge>lights[best].charge))best=i;
     if(best<0)return out;
     const light=lights[best],hit=hits[best];
-    for(const k of ['age','leader','bolt','returnStroke','impact','afterglow','charge'])hit[k]=light[k];
+    for(const k of copied)hit[k]=light[k];
     if(light.charge>=(state.charge??0)){
       out.strike=hit;
       out.flash=hit.source;

@@ -83,7 +83,7 @@ The trunk and forks keep their shape through all phases. Brightness falls withou
 | Member | Use |
 | --- | --- |
 | `setTime(seconds)` | Evaluate all strikes. Returns `lights` |
-| `update(camera, { height = 1080 })` | Turn the channels towards this camera. Call it for every camera and every motion-blur sample. `height` is the output height in pixels. It keeps distant channels at least `minPixels` wide and dims them to compensate |
+| `update(camera, { height = 1080 })` | Turn the channels towards this camera. Call it for every camera and every motion-blur sample. `height` is the positive output height in pixels. It keeps distant channels at least `minPixels` wide and dims them to compensate |
 | `lights` | One reused record per strike, described below |
 | `sample(seconds, index, out)` | Evaluate one strike. Pass your own object to leave `lights` unchanged |
 | `applyTo(state, out)` | Copy a weather state and add the strongest strike for the sky and `createSquall` |

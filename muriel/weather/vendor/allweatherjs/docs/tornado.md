@@ -57,7 +57,7 @@ Dust and debris start at 24 m/s and are complete at 58 m/s.
 | Member | Use |
 | --- | --- |
 | `setTime(seconds)` | Evaluate the storm. Returns the reused `state` with `x`, `y`, `z`, `wind`, `radius`, `moisture`, `dust` and `tip` |
-| `update(camera, state, { height = 1080, air })` | Draw for this camera. `state` is a weather state: sun, horizon colour and `strike` light the storm. `air` is an optional `FogExp2` |
+| `update(camera, state, { height = 1080, air })` | Draw for this camera. `height` is the positive output height in pixels. `state` is a weather state: sun, horizon colour and `strike` light the storm. `air` is an optional `FogExp2` |
 | `wind(x, y, z, out)` | Air velocity in m/s at a point, with `pressure` in Pa relative to the surroundings. Use it to bend plants and cables |
 | `applyTo(state, position, out)` | Copy a weather state and add `vortex` for the sky. With a position, also add the storm's wind there, for rain near the camera. Pass `null` for the state you give to the sky |
 | `dispose()` | Release the meshes, materials and noise texture |

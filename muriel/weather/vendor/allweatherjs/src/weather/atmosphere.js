@@ -141,9 +141,11 @@ export function airRadiance(tables,height,view,sun,cosine,{steps=64,higher=true,
 /** One exposure for a sun elevation. Follows part of the enormous range from
  * noon to dusk, like an eye. It scales all colours equally. */
 export function airExposure(tables,sun){
-  const meter=s=>{
-    const c=readBounce(tables.bounce,0,s,[0,0,0]),b=readBeam(tables.beam,0,s,[0,0,0]);
-    return .2126*c[0]+.7152*c[1]+.0722*c[2]+.02*(.2126*b[0]+.7152*b[1]+.0722*b[2])+1e-6;
-  };
-  return 7.5*Math.min(16,(meter(.75)/meter(sun))**.48);
+  return 7.5*Math.min(16,(meter(tables,.75)/meter(tables,sun))**.48);
+}
+// Scratch for the metering, which runs on every sky render.
+const metered=[0,0,0],direct=[0,0,0];
+function meter(tables,s){
+  const c=readBounce(tables.bounce,0,s,metered),b=readBeam(tables.beam,0,s,direct);
+  return .2126*c[0]+.7152*c[1]+.0722*c[2]+.02*(.2126*b[0]+.7152*b[1]+.0722*b[2])+1e-6;
 }

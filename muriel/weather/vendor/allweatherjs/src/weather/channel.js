@@ -245,7 +245,17 @@ export function buildStrike({start,end,via=[],branches=[],seed=1,forks=5,sway=.0
   for(const {height:[low,high],bearing,spread=(high-low)*.9,strength=.8} of branches){
     let j=trunk.points.findIndex(p=>p.y<=high)
     if(trunk.points[0].y<end.y)j=trunk.points.findLastIndex(p=>p.y<=high)
-    const a=trunk.points[j],heading=bearing===undefined?2*Math.PI*placed():bearing*Math.PI/180
+    let a=trunk.points[j];
+    if(a.y<low){
+      // The range falls between two trunk points. Leave the trunk at its
+      // upper height, on the segment, instead of pulling a trunk point.
+      const b=trunk.points[trunk.points[0].y<end.y?j+1:j-1]
+      if(b?.y>high){
+        const u=(high-a.y)/(b.y-a.y)
+        a={x:a.x+(b.x-a.x)*u,y:high,z:a.z+(b.z-a.z)*u}
+      }else a={...a}
+    }
+    const heading=bearing===undefined?2*Math.PI*placed():bearing*Math.PI/180
     const dx=Math.sin(heading),dz=-Math.cos(heading)
     const aim=(p,out,y)=>({x:p.x+out*dx,y,z:p.z+out*dz})
     const limb=(p,q,index,level,thick,power)=>{

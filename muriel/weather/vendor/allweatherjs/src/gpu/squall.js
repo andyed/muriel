@@ -8,6 +8,8 @@ import {assembleSkyShader} from './assemble.js';
 // an opacity alongside its world position, interpolated into the fragment.
 export function gpuSpray(u,flight,paint){
   const material=new NodeMaterial();
+  // Like the WebGL material, without scene fog.
+  material.fog=false;
   function stage(source,name,inputs){
     const {wgsl,controls}=assembleSkyShader('varying vec2 uvSky;\n'+source,name);
     return wgslFn(wgsl)(uv(),...controls.map(({name,type})=>inputs[name]??uniform(u[name].value,type)));

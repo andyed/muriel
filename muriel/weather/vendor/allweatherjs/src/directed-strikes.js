@@ -9,6 +9,8 @@ const sat=x=>Math.min(1,Math.max(0,x))
 // Half-width of a channel quad in channel radii. The profile holds the
 // white core and the first, saturated sheath of ionised air around it.
 const sheath=7
+// Shared loop values, so drawing creates no arrays.
+const sides=[-1,1],ends=[0,1]
 
 function profile(shade){
   const n=128,data=new Uint16Array(4*n*n)
@@ -112,14 +114,16 @@ export function createDirectedStrikes({
     const a=mesh.geometry.attributes
     write.position=a.position.array;write.color=a.color.array;write.uv=a.uv.array;write.k=0
   }
+  function upload(attribute){
+    attribute.clearUpdateRanges()
+    attribute.addUpdateRange(0,write.k*attribute.itemSize)
+    attribute.needsUpdate=true
+  }
   function close(mesh,vertices,indices){
     const quadsDrawn=write.k/vertices
     mesh.geometry.setDrawRange(0,quadsDrawn*indices)
-    for(const attribute of Object.values(mesh.geometry.attributes)){
-      attribute.clearUpdateRanges()
-      attribute.addUpdateRange(0,write.k*attribute.itemSize)
-      attribute.needsUpdate=true
-    }
+    const {position,color,uv}=mesh.geometry.attributes
+    upload(position);upload(color);upload(uv)
     mesh.visible=quadsDrawn>0
   }
   function vertex(u,v,r,g,b){
@@ -140,7 +144,7 @@ export function createDirectedStrikes({
     t.crossVectors(view,n)
     if(t.dot(up.subVectors(B,A))<0)t.negate()
     const wa=ra*sheath,wb=rb*sheath
-    for(let row=0;row<4;row++)for(const side of [-1,1]){
+    for(let row=0;row<4;row++)for(const side of sides){
       const first=row<2,w=first?wa:wb,k=first?ka:kb
       p.copy(first?A:B).addScaledVector(n,side*w)
       if(row===0)p.addScaledVector(t,-w)
@@ -159,7 +163,7 @@ export function createDirectedStrikes({
     A.addScaledVector(view,lift)
     right.crossVectors(Math.abs(view.y)<.95?up.set(0,1,0):up.set(1,0,0),view).normalize()
     n.crossVectors(view,right)
-    for(const v of [0,1])for(const u of [0,1]){
+    for(const v of ends)for(const u of ends){
       p.copy(A).addScaledVector(right,(2*u-1)*size).addScaledVector(n,(2*v-1)*size)
       vertex(u,v,k*r,k*g,k*b)
     }
@@ -178,7 +182,8 @@ export function createDirectedStrikes({
       const fade=level?weak:1,body=1-.45*cooling
       let previousRadius=0,previousK=0
       for(let i=0;i<points.length;i++){
-        const reached=level===3?1:sat((light.leader-times[i])*24)
+        // After contact the leader has arrived everywhere.
+        const reached=level===3||light.age>=0?1:sat((light.leader-times[i])*24)
         p.copy(points[i])
         const r=half*thick[i]*body
         // A channel thinner than a pixel keeps its energy, not its width.
@@ -221,6 +226,7 @@ export function createDirectedStrikes({
   function update(camera,{height=1080}={}){
     if(disposed)return
     if(!camera?.isCamera)throw new TypeError('Supply a Three.js camera')
+    if(!Number.isFinite(height)||height<=0)throw new RangeError('Expected a positive output height in pixels')
     camera.getWorldPosition(eye)
     group.updateWorldMatrix(true,false)
     inverse.copy(group.matrixWorld).invert()
